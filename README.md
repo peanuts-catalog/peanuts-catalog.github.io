@@ -19,6 +19,7 @@ There is no framework and no server. A Node script collects the data once a day 
 |---|---|
 | Games, status and kit tests | [peanuts-kits](https://github.com/davdxpx/peanuts-kits) |
 | Player reports | [peanuts-native.dev](https://peanuts-native.dev/games) |
+| Size of the game version each kit needs | [titledb](https://github.com/blawar/titledb), matched by the build ID in each kit |
 | Descriptions, covers and screenshots | [titledb](https://github.com/blawar/titledb) and Nintendo |
 | Tags and reviews | Steam |
 | Scores | Metacritic |

@@ -13194,9 +13194,22 @@
    ]
   },
   "0100152000022000": {
-   "n": 13,
-   "visto": 1798436432873,
+   "n": 14,
+   "visto": 1798462624265,
    "lista": [
+    {
+     "num": 403,
+     "r": "Perfect",
+     "disp": "Retroid Pocket 6",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "TurnipZ · v0.5.0",
+     "app": "0.2.3",
+     "juego": "4.0.1",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-28"
+    },
     {
      "num": 365,
      "r": "Perfect",
@@ -13587,9 +13600,22 @@
    ]
   },
   "0100B04011742000": {
-   "n": 2,
-   "visto": 1798436432873,
+   "n": 3,
+   "visto": 1798462624265,
    "lista": [
+    {
+     "num": 401,
+     "r": "Perfect",
+     "disp": "Retroid pocket 6",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "StevenMXZ Turnip and Qualcomm · Turnip v27.0.0-R4-patched",
+     "app": "0.2.3",
+     "juego": "16.0.2",
+     "kit": "",
+     "fps": 45,
+     "problema": "",
+     "fecha": "2026-12-28"
+    },
     {
      "num": 362,
      "r": "Perfect",
@@ -15631,9 +15657,22 @@
    ]
   },
   "0100F2C0115B6000": {
-   "n": 9,
-   "visto": 1798436432873,
+   "n": 10,
+   "visto": 1798462624265,
    "lista": [
+    {
+     "num": 400,
+     "r": "Perfect",
+     "disp": "Retroid Pocket 6",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "TurnipZ · v0.5.0",
+     "app": "0.2.3",
+     "juego": "1.4.3",
+     "kit": "",
+     "fps": 50,
+     "problema": "",
+     "fecha": "2026-12-28"
+    },
     {
      "num": 376,
      "r": "Perfect",
@@ -15865,6 +15904,25 @@
      "fps": 60,
      "problema": "Something else (say what in the notes)",
      "fecha": "2026-12-23"
+    }
+   ]
+  },
+  "0100C8E01DD16000": {
+   "n": 1,
+   "visto": 1798462624265,
+   "lista": [
+    {
+     "num": 402,
+     "r": "Perfect",
+     "disp": "Retroid Pocket 6",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "TurnipZ · v0.5.0",
+     "app": "0.2.3",
+     "juego": "1.4.0",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-28"
     }
    ]
   }

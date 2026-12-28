@@ -282,6 +282,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (min-width: 620px) { .reporte { grid-template-columns: 9.5rem minmax(0, 1fr); } }
 summary { cursor: pointer; font-weight: 700; min-height: 48px; display: flex; align-items: center; text-decoration: underline; text-underline-offset: .2em; }
 .datos > div { display: grid; grid-template-columns: 8.25rem minmax(0, 1fr); gap: 1rem; padding-block: .4rem; }
+.datos .peso { display: block; color: var(--tinta-2); font-size: .9375rem; }
 .datos dt { color: var(--tinta-2); } .datos dd { overflow-wrap: anywhere; }
 code { font: .9em ui-monospace, Consolas, monospace; }
 .como { display: grid; gap: 1rem; margin-bottom: 1.75rem; }

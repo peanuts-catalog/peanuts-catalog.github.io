@@ -9,6 +9,7 @@ import * as fuentes from './lib/fuentes.mjs';
 import { clasificar, GENEROS, GENERO_MC } from './lib/clasificar.mjs';
 import { reportes } from './lib/reportes.mjs';
 import { llegadas } from './lib/llegadas.mjs';
+import { versiones } from './lib/versiones.mjs';
 import { medidos, origen } from './lib/fps.mjs';
 import { clave, leerJSON, sinRegion } from './lib/util.mjs';
 
@@ -44,13 +45,14 @@ const gpuDe = r => gpuDeChip.get(r.chip) ?? (/^Other|^$/.test(r.chip) ? gpuDeOtr
 const potencia = Object.fromEntries(Object.entries(PROCESADORES).map(([g, p]) => [g, p.p]));
 const porId = grupo => Object.fromEntries(juegos.filter(j => fijo(grupo, j) !== undefined).map(j => [j.id, fijo(grupo, j)]));
 
-const [tienda, europa, { fichas: steam, nombres }, meta, pruebas, alta] = await Promise.all([
+const [tienda, europa, { fichas: steam, nombres }, meta, pruebas, alta, pesos] = await Promise.all([
   fuentes.eshop(juegos.map(j => j.id), '.cache/eshop.json', rapido),
   fuentes.nintendoEuropa('.cache/eu.json', rapido),
   fuentes.steam(juegos, 'data/cache/steam.json', porId('steam'), rapido ? 0 : tope),
   fuentes.metacritic(juegos, 'data/cache/metacritic.json', porId('metacritic'), rapido ? 0 : tope),
   reportes(juegos.map(j => j.id), 'data/cache/reportes.json', rapido),
-  llegadas('data/cache/llegadas.json', rapido)
+  llegadas('data/cache/llegadas.json', rapido),
+  versiones(juegos.map(j => j.id), 'data/cache/versiones.json', rapido)
 ]);
 
 const euPorNsu = new Map(europa.flatMap(d => (d.nsuid_txt ?? []).map(n => [n, d])));
@@ -63,6 +65,12 @@ const IDIOMAS = { es: 'Spanish', en: 'English', fr: 'French', de: 'German', it: 
 const entidades = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" };
 const texto = s => (s ?? '').replace(/&(?:amp|lt|gt|quot|#39);/g, m => entidades[m]).replace(/\r/g, '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
 const fecha = n => n ? String(n).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3') : '';
+
+// El kit y la lista casi siempre llaman igual a cada versión. Si solo hay una y el nombre no coincide ("?" y "851968"), es la misma.
+function pesosDe(j, p) {
+  const v = Object.keys(p ?? {});
+  return v.length === 1 && j.versiones.length === 1 ? { [j.versiones[0].v]: p[v[0]] } : p;
+}
 
 function reunir(j) {
   const hermanos = (grupos.get(clave(sinRegion(j.nombre))) ?? []).filter(h => h.id !== j.id);
@@ -93,7 +101,7 @@ function reunir(j) {
     subgenero: GENERO_MC[mc?.genero] ?? '',
     jugadores: max ? [eu?.players_from ?? 1, max] : null,
     pegi: Number(eu?.pretty_agerating_s?.match(/PEGI (\d+)/)?.[1]) || null,
-    lanzado, idiomas, tamano: campo('size', f => f.propia) ?? null,
+    lanzado, idiomas, tamano: campo('size', f => f.propia) ?? null, pesos: pesosDe(j, pesos[j.id]),
     desarrolla: [...new Set((st?.desarrolla ?? []).map(texto))].slice(0, 3).join(', ') || texto(eu?.developer ?? campo('developer')),
     edita: texto(eu?.publisher ?? campo('publisher')),
     mc: mc ? { nota: mc.nota, criticas: mc.criticas, usuarios: mc.usuarios, votos: mc.votos ?? 0, nombre: mc.nombre, url: mc.url, otra: clave(mc.nombre) !== clave(sinRegion(j.nombre)), switch: mc.plataformas.some(p => /switch/i.test(p)) } : null,
@@ -169,7 +177,7 @@ cuenta('portada', f => f.portada); cuenta('capturas', f => f.capturas.length); c
  cuenta('géneros', f => f.generos.length); cuenta('perfil', f => Object.keys(f.perfil).length >= 2);
 cuenta('cómo se juega', f => f.como.length); cuenta('Metascore', f => f.mc?.nota); cuenta('nota de usuarios', f => f.mc?.usuarios); cuenta('Steam', f => f.steam?.positivas);
 cuenta('reportes en peanuts-kits', f => f.reportes.kits.length); cuenta('reportes en peanuts-native.dev', f => f.reportes.web.length);
-cuenta('fecha de llegada', f => f.llegada); cuenta('fps medidos', f => f.fps); cuenta('popularidad', f => f.popular); cuenta('alguna nota', f => f.mc?.nota || f.mc?.usuarios || f.steam?.positivas);
+cuenta('fecha de llegada', f => f.llegada); cuenta('peso exacto de alguna versión', f => Object.values(f.pesos ?? {}).some(p => p[0] && p[1] !== null)); cuenta('fps medidos', f => f.fps); cuenta('popularidad', f => f.popular); cuenta('alguna nota', f => f.mc?.nota || f.mc?.usuarios || f.steam?.positivas);
 const sinUso = [...SIN_FALLO.map(s => ['played', s]), ...FALLO_INICIO.map(s => ['badstart', s])]
   .filter(([v, s]) => !fichas.some(f => f.id === s.id && f.reportes.kits.some(r => r.r === v && r.nota === limpiaNota(s.nota)))).map(([, s]) => s.juego);
 if (sinUso.length) console.log('  Revisiones a mano que ya no coinciden con su reporte (config/sin-fallo.json, config/fallo-inicio.json):', sinUso.join(' | '));
