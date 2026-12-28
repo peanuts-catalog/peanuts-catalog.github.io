@@ -4,7 +4,8 @@
   var h = Comun.h, $ = function (id) { return document.getElementById(id); };
   var GEN = CATALOGO.generos, juegos = CATALOGO.juegos;
   var RANGO = { Verified: 0, Supported: 1, Works: 1.5, Experimental: 2, Untested: 3, Broken: 4, Next: 5 };
-  var form = $('filtros'), rejilla = $('rejilla');
+  var form = $('filtros'), rejilla = $('rejilla'), gpu = ''; // gpu: el procesador elegido, leído una vez en cada pintada
+  var alfabeto = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
   var CAMPOS = ['gpu', 'players', 'score', 'difficulty', 'sort'];
 
   function preparar(j) {
@@ -16,12 +17,6 @@
   function opcion(tipo, valor, texto) {
     return h('label.opcion', {}, h('input', { type: 'checkbox', name: tipo, value: valor }), typeof texto === 'string' ? h('span', {}, texto) : texto, h('output', {}));
   }
-  Object.keys(Comun.ESTADOS).forEach(function (e) {
-    if (e === 'Experimental') $('estados').append(h('label.opcion.placa.e-Works', {}, h('input', { type: 'checkbox', name: 'e', value: 'Works' }), h('output', {}), h('span', {}, Pruebas.FUNCIONA.nombre)));
-    $('estados').append(h('label.opcion.placa.e-' + e, {}, h('input', { type: 'checkbox', name: 'e', value: e }), h('output', {}), h('span', {}, Comun.ESTADOS[e].nombre)));
-  });
-  $('estados').append(h('label.opcion.placa.e-Problems', { id: 'problemas' }, h('input', { type: 'checkbox', name: 'e', value: 'Problems' }), h('output', {}), h('span', {}, 'Problems on yours')));
-  $('estados').append(h('label.opcion.placa.e-Estimated', { id: 'estimados' }, h('input', { type: 'checkbox', name: 'e', value: 'Estimated' }), h('output', {}), h('span', {}, 'Estimated, not tested')));
   var nGpu = {};
   juegos.forEach(function (j) { if (j.r) Object.keys(j.r.g).forEach(function (g) { nGpu[g] = (nGpu[g] || 0) + 1; }); });
   Object.keys(nGpu).sort(function (a, b) { return nGpu[b] - nGpu[a] || a.localeCompare(b, 'en', { numeric: true }); }).forEach(function (g) {
@@ -54,7 +49,7 @@
   function deduce(j, g) { return Pruebas.estimado(j, g); }
   function estadoDe(j, f) { return deduce(j, f.gpu) ? 'Estimated' : Pruebas.problemas(j, f.gpu) ? 'Problems' : base(j); }
   // El estado oficial, salvo los Experimental que funcionan a los jugadores.
-  function base(j) { return Pruebas.funciona(j, $('gpu').value) ? 'Works' : j.e; }
+  function base(j) { return Pruebas.funciona(j, gpu) ? 'Works' : j.e; }
   function nombreEstado(e) { return e === 'Works' ? Pruebas.FUNCIONA.nombre : Comun.ESTADOS[e].nombre; }
   function pasa(j, f, palabras, sinEstado) {
     return palabras.every(function (p) { return j.b.indexOf(p) >= 0; }) &&
@@ -64,12 +59,12 @@
       (!f.difficulty || j.d === f.difficulty) && (!f.english.length || j.en) && (!f.web.length || j.w) && (!f.gpu || enEl(j, f.gpu) || deduce(j, f.gpu));
   }
   // Dentro de cada estado, primero los más populares. Con un procesador elegido, antes los que mejor fueron en él.
-  function enGpu(j) { var g = $('gpu').value; return g && j.r && j.r.g[g] ? Pruebas.rango(Pruebas.junto(j.r.g[g])) : 0; }
+  function enGpu(j) { return gpu && j.r && j.r.g[gpu] ? Pruebas.rango(Pruebas.junto(j.r.g[gpu])) : 0; }
   // Lo que acaba de salir en la lista en vivo va lo primero; lo que aún no ha salido, lo último.
   function llego(j) { return j.i || (j.e === 'Next' ? '' : '9999'); }
   function fechaDe(i) { return new Date(i).toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric' }); }
   function probado(j) { return j.r ? j.r.k + j.r.w : 0; }
-  var porNombre = function (a, b) { return a.n.localeCompare(b.n, 'en', { numeric: true, sensitivity: 'base' }); };
+  var porNombre = function (a, b) { return alfabeto.compare(a.n, b.n); };
   var ORDEN = {
     '': function (a, b) { return RANGO[base(a)] - RANGO[base(b)] || enGpu(a) - enGpu(b) || (b.o || 0) - (a.o || 0) || probado(b) - probado(a) || (b.m || 0) - (a.m || 0) || porNombre(a, b); },
     tests: function (a, b) { return probado(b) - probado(a) || porNombre(a, b); },
@@ -106,8 +101,19 @@
     return !r ? '' : r === n ? ' All of these were added in the last 7 days.' : ' ' + r + ' of these ' + n + ' were added in the last 7 days.';
   }
 
+  // Se pintan ya las filas que se ven; el resto se rellena en ratos libres, por tandas, para no bloquear la página.
+  var PRIMERAS = 24, TANDA = 40, pendientes = [], turno = 0;
+  var enRato = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 300 }); } : function (f) { setTimeout(f, 16); };
+  function llenar(x) { if (!x.li.firstChild) x.li.append(Pruebas.fila(x.j, x.g)); }
+  function rellenar(mio) {
+    if (mio !== turno) return;
+    pendientes.splice(0, TANDA).forEach(llenar);
+    if (pendientes.length) enRato(function () { rellenar(mio); });
+  }
+
   var tarjetas = new Map(), tocada = false;
   function pintar() {
+    gpu = $('gpu').value;
     // Las placas de problemas y estimados solo existen con un procesador que tenga juegos en ellas.
     var g0 = $('gpu').value, extras = [['problemas', Pruebas.problemas], ['estimados', deduce]].filter(function (x) {
       var hay = Boolean(g0) && juegos.some(function (j) { return x[1](j, g0); });
@@ -125,10 +131,13 @@
     if (!f.sort) malos.sort(function (a, b) { return enGpu(a) - enGpu(b); });
     var enOrden = lista.filter(function (j) { return malos.indexOf(j) < 0 && deducidos.indexOf(j) < 0; }).concat(malos, deducidos);
     var grupos = new Map(), nombreDe = GRUPO[f.sort] || GRUPO[''];
+    pendientes = []; turno++;
     enOrden.forEach(function (j, i) {
       var g = i >= lista.length - deducidos.length ? SIN : i >= lista.length - deducidos.length - malos.length ? MAL : nombreDe(j);
       var k = j.id + (f.gpu || '');
-      if (!tarjetas.has(k)) tarjetas.set(k, h('li', {}, Pruebas.fila(j, f.gpu)));
+      if (!tarjetas.has(k)) tarjetas.set(k, h('li'));
+      var x = { li: tarjetas.get(k), j: j, g: f.gpu };
+      if (i < PRIMERAS) llenar(x); else if (!x.li.firstChild) pendientes.push(x);
       if (!grupos.has(g)) grupos.set(g, []);
       grupos.get(g).push(tarjetas.get(k));
     });
@@ -138,6 +147,7 @@
     }));
     $('cuenta').textContent = malos.length && malos.length === lista.length ? cuantos(lista.length) + ' with problems on ' + Pruebas.procesador(f.gpu) : deducidos.length && deducidos.length === lista.length ? cuantos(lista.length) + ' not tested on ' + Pruebas.procesador(f.gpu) + ', with estimated fps' : cuantos(lista.length - deducidos.length) + (deducidos.length ? ' tested on ' + Pruebas.procesador(f.gpu) + ', and ' + deducidos.length + ' more not tested, with estimated fps' : f.sort || lista.length < 2 ? '' : f.gpu ? ', best results on ' + Pruebas.procesador(f.gpu) + ' first in each status' : ', most popular first in each status');
     $('vacio').hidden = lista.length > 0;
+    if (pendientes.length) { var mio = turno; enRato(function () { rellenar(mio); }); }
 
     var nE = {}, nG = {};
     juegos.forEach(function (j) { if (pasa(j, f, palabras, true)) { var e = estadoDe(j, f); nE[e] = (nE[e] || 0) + 1; } });

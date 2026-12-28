@@ -38,7 +38,8 @@
     var caja = h('div.portada');
     function sinImagen() { caja.replaceChildren(h('span.sin-portada', { 'aria-hidden': 'true' }, nombre)); }
     if (!url) { sinImagen(); return caja; }
-    var img = h('img', { src: url, alt: '', width: 500, height: 500, loading: ansiosa ? 'eager' : 'lazy', decoding: 'async' });
+    // "loading" va antes que "src": si no, algunos navegadores empiezan a bajar la imagen sin esperar.
+    var img = h('img', { loading: ansiosa ? 'eager' : 'lazy', decoding: 'async', width: 168, height: 168, alt: '', src: url });
     img.addEventListener('error', sinImagen);
     caja.append(img);
     return caja;

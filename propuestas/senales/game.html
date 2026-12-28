@@ -6,9 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Game · Peanuts Catalog</title>
 <link rel="icon" href="assets/icono.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="propuestas/senales/estilos.css">
+<script>
+// Pide ya los datos de este juego, sin esperar a los demás archivos.
+(function () { var m = /[?&]id=([0-9A-Fa-f]{16})(&|$)/.exec(location.search); if (!m) return; var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = 'data/juegos/' + m[1].toUpperCase() + '.js'; document.head.append(l); })();
+</script>
 </head>
 <body class="pagina-ficha">
 <header class="barra">
@@ -57,7 +59,7 @@
       <li><strong>No games here.</strong> There are no games, keys or firmware to download. You need your own copy of each game, dumped from your own console.</li>
       <li><strong>No guarantees.</strong> A status shows what others saw in their tests. The same game can run differently on your device, and estimated fps may not be reached.</li>
       <li><strong>Images and names.</strong> Game titles, images, descriptions and scores belong to their owners and are shown only to identify each game.</li>
-      <li><strong>Privacy.</strong> This site has no accounts, ads or trackers of its own. The processor you choose is saved only in your browser. Images, fonts and the live list load from Nintendo, Steam, Google and GitHub.</li>
+      <li><strong>Privacy.</strong> This site has no accounts, ads or trackers of its own. The processor you choose is saved only in your browser. Screenshots and the live list load from Nintendo, Steam and GitHub.</li>
     </ul>
   </section>
 </footer>

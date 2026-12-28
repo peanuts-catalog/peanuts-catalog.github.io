@@ -270,7 +270,7 @@
     visor.onkeydown = function (e) { if (e.key === 'ArrowLeft') ver(i - 1); if (e.key === 'ArrowRight') ver(i + 1); };
     return seccion('Screenshots', 'suelto', h('div.galeria.n' + f.capturas.length, {}, f.capturas.map(function (c, n) {
       return h('button', { type: 'button', 'aria-label': 'Enlarge screenshot ' + (n + 1), onclick: function () { ver(n); visor.showModal(); } },
-        h('img', { src: c, alt: '', loading: n < 2 ? 'eager' : 'lazy', decoding: 'async', width: 1280, height: 720 }));
+        h('img', { loading: 'lazy', decoding: 'async', width: 1280, height: 720, alt: '', src: c }));
     })));
   }
 

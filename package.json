@@ -1,0 +1,13 @@
+{
+  "name": "peanuts-catalog",
+  "private": true,
+  "type": "module",
+  "description": "Static catalog of the games that Peanuts Native can run",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "update": "node scripts/actualizar.mjs && node scripts/miniaturas.mjs",
+    "check": "node scripts/comprobar.mjs",
+    "build": "node scripts/sitio.mjs"
+  },
+  "dependencies": { "sharp": "^0.35.6" }
+}

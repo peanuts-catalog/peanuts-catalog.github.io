@@ -1,60 +1,83 @@
-# Catálogo Peanuts
+# Peanuts Catalog
 
-Página estática con todos los juegos de [peanuts-kits](https://github.com/davdxpx/peanuts-kits): de qué tipo son, qué nota tienen y si funcionan en Android con Peanuts Native.
+**https://peanuts-catalog.github.io**
 
-- `index.html`: catálogo con buscador y filtros.
-- `game.html?id=<Title ID>`: ficha de cada juego.
+A static site with every game in [peanuts-kits](https://github.com/davdxpx/peanuts-kits): what kind of game it is, how it scores, and whether it runs on Android with [Peanuts Native](https://peanuts-native.dev/).
 
-La página está en inglés; el código y esta guía, en español. Se puede abrir con doble clic en `index.html`; no hay que compilar ni instalar nada.
+- `index.html`: the catalog, with search and filters.
+- `game.html?id=<Title ID>`: one page per game.
 
-## Actualizar los datos
+This is an unofficial fan project. It is not affiliated with Peanuts Native or Nintendo, and there are no games, keys or firmware here.
 
-```
-node scripts/actualizar.mjs            # descarga todo (unos 300 MB) y refresca notas de más de 30 días
-node scripts/actualizar.mjs --rapido   # reutiliza lo descargado, para probar cambios
-```
+## How it works
 
-Hace falta Node 22 o posterior.
+There is no framework and no server. A Node script collects the data once a day and saves it as plain files, and the browser does the rest. When it opens, the site also checks the live list in peanuts-kits, so status changes show up before the next daily update.
 
-## Publicar en GitHub Pages
-
-La dirección depende del nombre del repositorio:
-
-| Repositorio | Dirección |
+| Data | Source |
 |---|---|
-| `NOMBRE/NOMBRE.github.io`, con NOMBRE = una organización gratuita | `https://NOMBRE.github.io` |
-| `tu-usuario/catalogo` | `https://tu-usuario.github.io/catalogo` |
+| Games, status and kit tests | [peanuts-kits](https://github.com/davdxpx/peanuts-kits) |
+| Player reports | [peanuts-native.dev](https://peanuts-native.dev/games) |
+| Descriptions, covers and screenshots | [titledb](https://github.com/blawar/titledb) and Nintendo |
+| Tags and reviews | Steam |
+| Scores | Metacritic |
+| Popularity (sort order only) | Our own estimate, from the number of Steam reviews and Metacritic votes |
 
-1. Crea el repositorio, público, y sube la carpeta a la rama `main`.
-2. En **Settings › Pages › Source**, elige **GitHub Actions**.
+Player reports link to the original, and user names are not copied. Metacritic is asked for each game once every 30 days at most. Screenshots load from their original servers; covers are small copies.
 
-`.github/workflows/actualizar.yml` hace el resto:
+Code comments, script names and the workflow are in Spanish. Everything visitors see is in English.
 
-- **Cada día a las 07:17 UTC** (GitHub puede retrasarlo) descarga los datos, los comprueba, los guarda en el repositorio y publica. También se puede lanzar a mano en **Actions › Actualizar y publicar › Run workflow**.
-- **Con cada push** a `main` publica la página con los datos que ya hay.
-- **Si una fuente no responde**, usa lo último descargado de ella.
-- **Si los datos nuevos pierden más de un 10 %** de juegos, portadas, notas o reportes (`scripts/comprobar.mjs`), no guarda ni publica nada: sigue en línea la versión anterior. Si la bajada es correcta, lánzalo a mano marcando la casilla.
+## Run it locally
 
-Como el flujo guarda datos en el repositorio, haz `git pull` antes de subir cambios tuyos.
+You need Node 22 or later.
 
-`config/sitio.json` dice qué diseño de `propuestas/` se publica. `node scripts/sitio.mjs` lo prepara en `_site/`, para verlo antes de subirlo.
+```
+npm install        # only for the cover thumbnails
+npm run update     # downloads everything (about 300 MB) and refreshes scores older than 30 days
+npm run build      # puts the site in _site/, exactly as it is published
+```
 
-## Corregir un juego
+To try a code change without downloading everything again, run `node scripts/actualizar.mjs --rapido`.
 
-Edita `config/correcciones.json` si un juego sale con la nota de otro, o para clasificar uno que no está en Steam. La clave es el nombre tal como aparece en el README de peanuts-kits.
+`propuestas/` holds the designs that were compared. `config/sitio.json` says which one is published. Each one also opens with a double click on its `index.html`.
 
-`config/procesadores.json` dice qué procesador lleva cada GPU y qué dispositivos poner de ejemplo. Si sale un procesador nuevo, añádelo ahí. `p` es su potencia gráfica: los de gama alta salen de la mediana de 3DMark (UL) y el resto de la lista de Notebookcheck, igualadas en la Adreno 750.
+## Updates and publishing
 
-`config/sin-fallo.json` es una lista revisada a mano de reportes que peanuts-kits marca como `ingame` (con un fallo serio) aunque su nota no cuenta ninguno. La página los muestra como «Played, no fault described». Si la nota cambia, la entrada deja de aplicarse y el generador lo avisa.
+`.github/workflows/actualizar.yml` publishes to GitHub Pages:
 
-`config/fallo-inicio.json` hace lo contrario con `boots` y `menus`, que solo dicen que la prueba cubrió el arranque. La página los muestra como «Only the start tested», salvo los de esta lista, cuya nota ya cuenta un fallo: «Problems at the start».
+- **Every day at 07:17 UTC** (GitHub may delay it), it downloads the data, checks it, commits it and publishes. You can also start it by hand from **Actions › Actualizar y publicar › Run workflow**.
+- **On every push** to `main`, it publishes the site with the data already in the repository.
+- **If a source is down**, it uses the last data downloaded from it.
+- **If the new data loses more than 10%** of the games, covers, scores or reports (`scripts/comprobar.mjs`), it stops and the previous version stays online. If the drop is correct, run it by hand and tick the box.
 
-La propuesta C tiene un grupo propio, «Works for players»: juegos oficialmente Experimental que funcionan (Perfect o Playable) a más de la mitad de los jugadores de peanuts-native.dev. Con un procesador elegido, solo cuentan los jugadores que lo tienen. La ficha sigue mostrando el estado oficial. La regla está en `funciona()` de `propuestas/senales/pruebas.js`.
+The workflow commits data, so run `git pull --rebase` before you push.
 
-## Fuentes
+To publish your own copy, create a public repository, push to `main`, and choose **GitHub Actions** in **Settings › Pages › Source**.
 
-Lista, compatibilidad y pruebas de cada kit (`tests.toml`): peanuts-kits. Valoraciones de jugadores: [peanuts-native.dev](https://peanuts-native.dev/games), con enlace a cada reporte y sin copiar los nombres de usuario. Descripciones y capturas: titledb y Nintendo Europa. Etiquetas y reseñas: Steam. Notas: páginas públicas de Metacritic, una petición por juego como mucho cada 30 días. Popularidad: estimación propia con el número de reseñas de Steam y de votos en Metacritic. Imágenes y textos pertenecen a sus dueños y se enlazan desde los servidores originales.
+## Speed
 
-## Diseño
+- Covers in the list are 168 px WebP thumbnails (about 7 KB instead of 95 KB), made by `scripts/miniaturas.mjs`. They load only as you scroll near them.
+- Fonts are served from the site itself, with a fallback of the same width, so the text does not move when they arrive.
+- The first rows are drawn at once and the rest in the background.
 
-Las decisiones están en `.better-web-ui.md`. Se usaron las skills de [jakubkrehel/skills](https://github.com/jakubkrehel/skills) y [aladicf/better-web-ui](https://github.com/aladicf/better-web-ui), que no se incluyen en el repositorio. No forman parte de la página publicada.
+## Correcting a game
+
+These files are edited by hand:
+
+| File | What it is for |
+|---|---|
+| `config/correcciones.json` | A game that shows another game's score, or that is not on Steam and needs a type. The key is the name as written in the peanuts-kits README. |
+| `config/procesadores.json` | Which processor each GPU belongs to, example devices, and `p`, its graphics power. High-end values are the 3DMark (UL) median, and the rest come from Notebookcheck, matched at the Adreno 750. Add new processors here. |
+| `config/sin-fallo.json` | `ingame` reports whose note describes no fault. The site shows them as “Played, no fault described”. |
+| `config/fallo-inicio.json` | `boots` and `menus` reports whose note does describe a fault. The site shows them as “Problems at the start”, and all others as “Only the start tested”. |
+
+Entries in the last two files stop applying if the note changes, and the script says so.
+
+## “Works for players”
+
+This group belongs to this site, not to peanuts-kits. It holds games that are officially Experimental but work (Perfect or Playable) for more than half of their players on peanuts-native.dev. When a processor is chosen, only players with that processor count. The game page still shows the official status. The rule is `funciona()` in `propuestas/senales/pruebas.js`.
+
+## Credits
+
+- Fonts: [Barlow](https://github.com/jpt/barlow), under the SIL Open Font License (`assets/letras/OFL.txt`).
+- Design guidance: [jakubkrehel/skills](https://github.com/jakubkrehel/skills) and [aladicf/better-web-ui](https://github.com/aladicf/better-web-ui).
+- Game names, images, descriptions and scores belong to their owners.

@@ -38,11 +38,15 @@ jobs:
           key: descargas-${{ github.run_id }}
           restore-keys: descargas-
       # Con cada push solo se rehace la página; los datos se descargan una vez al día o al lanzarlo a mano.
+      - name: Instalar la librería de imágenes
+        if: github.event_name != 'push'
+        run: npm ci --no-audit --no-fund
       - name: Actualizar datos
         if: github.event_name != 'push'
         run: |
           cp data/catalogo.js "$RUNNER_TEMP/anterior.js"
           node --max-old-space-size=6000 scripts/actualizar.mjs --notas=60
+          node scripts/miniaturas.mjs
           if [ "$ACEPTAR_BAJADA" = true ]; then node scripts/comprobar.mjs; else node scripts/comprobar.mjs "$RUNNER_TEMP/anterior.js"; fi
         env:
           GITHUB_TOKEN: ${{ github.token }}

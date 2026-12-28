@@ -7,8 +7,6 @@
 <title>Peanuts Catalog: games for Peanuts Native</title>
 <meta name="description" content="Every game with a kit for Peanuts Native: what it is like, how it scores and whether it runs on Android.">
 <link rel="icon" href="assets/icono.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="propuestas/senales/estilos.css">
 </head>
 <body>
@@ -18,7 +16,17 @@
     <h1>Peanuts Catalog</h1>
     <p>Does it run on your Android device with Peanuts Native? Start there, then see what kind of game it is.</p>
   </header>
-  <fieldset class="tablero"><legend class="oculto">Does it run on Android?</legend><div id="estados"></div></fieldset>
+  <fieldset class="tablero"><legend class="oculto">Does it run on Android?</legend><div id="estados">
+    <label class="opcion placa e-Verified"><input type="checkbox" name="e" value="Verified"><output></output><span>Verified</span></label>
+    <label class="opcion placa e-Supported"><input type="checkbox" name="e" value="Supported"><output></output><span>Supported</span></label>
+    <label class="opcion placa e-Works"><input type="checkbox" name="e" value="Works"><output></output><span>Works for players</span></label>
+    <label class="opcion placa e-Experimental"><input type="checkbox" name="e" value="Experimental"><output></output><span>Experimental</span></label>
+    <label class="opcion placa e-Untested"><input type="checkbox" name="e" value="Untested"><output></output><span>Untested</span></label>
+    <label class="opcion placa e-Broken"><input type="checkbox" name="e" value="Broken"><output></output><span>Broken</span></label>
+    <label class="opcion placa e-Next"><input type="checkbox" name="e" value="Next"><output></output><span>Coming soon</span></label>
+    <label class="opcion placa e-Problems" id="problemas" hidden><input type="checkbox" name="e" value="Problems"><output></output><span>Problems on yours</span></label>
+    <label class="opcion placa e-Estimated" id="estimados" hidden><input type="checkbox" name="e" value="Estimated"><output></output><span>Estimated, not tested</span></label>
+  </div></fieldset>
   <div class="mandos-lista">
     <label class="buscar"><span>Search</span><input id="q" type="search" placeholder="Zelda, Snapdragon 865, horror…" autocomplete="off"></label>
     <label><span>Your processor</span><select id="gpu" name="gpu"><option value="">Any processor</option></select></label>
@@ -88,7 +96,7 @@
       <li><strong>No games here.</strong> There are no games, keys or firmware to download. You need your own copy of each game, dumped from your own console.</li>
       <li><strong>No guarantees.</strong> A status shows what others saw in their tests. The same game can run differently on your device, and estimated fps may not be reached.</li>
       <li><strong>Images and names.</strong> Game titles, images, descriptions and scores belong to their owners and are shown only to identify each game.</li>
-      <li><strong>Privacy.</strong> This site has no accounts, ads or trackers of its own. The processor you choose is saved only in your browser. Images, fonts and the live list load from Nintendo, Steam, Google and GitHub.</li>
+      <li><strong>Privacy.</strong> This site has no accounts, ads or trackers of its own. The processor you choose is saved only in your browser. Screenshots and the live list load from Nintendo, Steam and GitHub.</li>
     </ul>
   </section>
   <p id="frescura"></p>
