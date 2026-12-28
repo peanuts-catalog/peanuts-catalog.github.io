@@ -55,5 +55,11 @@
     return juegos;
   }
 
-  raiz.ListaPeanuts = { leer: leer, URL: 'https://raw.githubusercontent.com/davdxpx/peanuts-kits/HEAD/README.md' };
+  // Lo que pesa un juego: [menor, mayor] si se sabe el de todas sus versiones; si no, el número de la eShop, aproximado.
+  function peso(f) {
+    var t = f.versiones.map(function (v) { var p = f.pesos && f.pesos[v.v]; return p && p[0] && p[1] !== null ? p[0] + p[1] : 0; });
+    return t.length && t.indexOf(0) < 0 ? [Math.min.apply(null, t), Math.max.apply(null, t)] : f.tamano || null;
+  }
+
+  raiz.ListaPeanuts = { ORDEN: ORDEN, peso: peso, leer: leer, URL: 'https://raw.githubusercontent.com/davdxpx/peanuts-kits/HEAD/README.md' };
 })(globalThis);

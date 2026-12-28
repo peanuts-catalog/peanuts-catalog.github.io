@@ -35,27 +35,19 @@
     return dl;
   }
   function numero(n) { return Number(n).toLocaleString('en'); }
-  function tamano(b) { return b >= 1e9 ? (b / 1e9).toLocaleString('en', { maximumFractionDigits: 1 }) + ' GB' : Math.max(1, Math.round(b / 1e6)) + ' MB'; }
+  var tamano = Pruebas.tamano;
   function fecha(f) {
     var d = new Date(f + 'T12:00:00');
     return isNaN(d) ? f : d.toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric' });
   }
   function jugadores(j) { return !j ? '' : j[0] === j[1] ? (j[1] === 1 ? '1 player' : j[1] + ' players') : j[0] + ' to ' + j[1] + ' players'; }
 
-  // Versión del juego que pide el kit y lo que pesa: [juego base, actualización], según los archivos de Nintendo.
-  function version(v) { return v === '?' ? 'Not specified' : /^\d{5,}$/.test(v) ? 'v' + v : v; }
-  function exacto(f, v) { var p = f.pesos && f.pesos[v]; return p && p[0] && p[1] !== null ? p[0] + p[1] : 0; }
+  // Lo que pesa cada versión: [juego base, actualización], según los archivos de Nintendo.
   function desglose(f, v) {
     var p = f.pesos && f.pesos[v];
     if (!p) return '';
     if (p[1] === 0) return p[0] ? tamano(p[0]) + ', no update needed' : '';
     return p[0] && p[1] ? tamano(p[0]) + ' game + ' + tamano(p[1]) + ' update' : p[1] ? tamano(p[1]) + ' update, plus the game' : '';
-  }
-  function pesa(f) {
-    var t = f.versiones.map(function (v) { return exacto(f, v.v); });
-    if (!t.length || t.indexOf(0) >= 0) return f.tamano ? 'About ' + tamano(f.tamano) : '';
-    var a = tamano(Math.min.apply(null, t)), b = tamano(Math.max.apply(null, t));
-    return a === b ? a : a + ' to ' + b;
   }
 
   function tipo(f) {
@@ -171,8 +163,8 @@
         [Pruebas.termino('added', 'Added'), f.llegada ? Pruebas.tiempo(f.llegada.f) + ' ago' : ''],
         [mia && f.estado !== 'Next' ? 'Speed on ' + Pruebas.procesador(mia) : '', velocidad],
         ['Frame rate', fps ? 'Up to ' + fps + ' fps' : ''],
-        [Pruebas.termino('version', 'Game version needed'), f.versiones.filter(function (v) { return v.v !== '?'; }).map(function (v) { return version(v.v); }).join(', ').replace(/, ([^,]*)$/, ' or $1')],
-        [Pruebas.termino('size', 'Game size'), pesa(f)],
+        [Pruebas.termino('version', 'Game version needed'), Pruebas.versiones(f.versiones).join(', ').replace(/, ([^,]*)$/, ' or $1')],
+        [Pruebas.termino('size', 'Game size'), Pruebas.pesa(ListaPeanuts.peso(f))],
         ['App required', f.minApp && f.estado !== 'Next' ? 'Peanuts Native ' + f.minApp + ' or later' : ''],
         [Pruebas.termino('kit', 'Kit version'), f.kit]
       ].filter(function (p) { return p[0]; }))));
@@ -228,7 +220,7 @@
       ['Added', f.llegada ? h('span', {}, new Date(f.llegada.f).toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric' }), ', in ', fuera(f.llegada.u, f.llegada.n)) : ''],
       [f.versiones.length > 1 ? 'Game versions' : 'Game version', h('ul.lista', {}, f.versiones.map(function (v) {
         var d = desglose(f, v.v);
-        return h('li', {}, version(v.v), f.versiones.length > 1 ? h('span.tenue', {}, ', ' + (Comun.ESTADOS[v.e] || Comun.ESTADOS.Untested).nombre.toLowerCase()) : null, d ? h('span.peso', {}, d) : null);
+        return h('li', {}, Pruebas.version(v.v), f.versiones.length > 1 ? h('span.tenue', {}, ', ' + (Comun.ESTADOS[v.e] || Comun.ESTADOS.Untested).nombre.toLowerCase()) : null, d ? h('span.peso', {}, d) : null);
       }))],
       [Pruebas.termino('driver', 'Drivers tried'), gpus.size ? h('ul.lista', {}, Array.from(gpus, function (g) { return h('li', {}, g[0], g[1].length ? h('span.tenue', {}, ', ' + g[1].join(' and ')) : null); })) : ''],
       ['It includes', hechas.length ? h('ul.lista', {}, hechas.map(function (x) { return h('li', {}, x); })) : ''],

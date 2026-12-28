@@ -160,7 +160,7 @@ const indice = {
   generado: new Date().toISOString(), generos: Object.fromEntries(Object.entries(GENEROS).map(([k, g]) => [k, g.nombre])),
   procesadores: Object.fromEntries(Object.entries(PROCESADORES).map(([g, { n, d, p }]) => [g, { n, d, p }])),
   juegos: fichas.map(f => ({
-    id: f.id, n: f.nombre, p: f.portada, e: f.estado, v: f.versiones, k: f.kit, c: f.companion, g: f.generos,
+    id: f.id, n: f.nombre, p: f.portada, e: f.estado, v: f.versiones, z: globalThis.ListaPeanuts.peso(f), k: f.kit, c: f.companion, g: f.generos,
     s: f.subgenero || f.como[0]?.[0] || f.generos.slice(0, 2).map(g => GENEROS[g].nombre).join(', '), j: f.jugadores?.[1] ?? 0, m: f.mc?.nota ?? null, u: f.mc?.usuarios ?? null, st: f.steam?.positivas ?? null,
     w: f.reportes.web.filter(r => r.r === 'Perfect').length * 2 > f.reportes.web.length, o: f.popular, l: f.lanzado, i: f.llegada?.f, r: resumenPruebas(f.reportes), h: f.fps, d: f.dificultad, en: f.idiomas.includes('English'), t: [...new Set(Object.values(f.perfil).flat())].join(' ')
   }))

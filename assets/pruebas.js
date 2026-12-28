@@ -117,6 +117,24 @@
     return (j.e === 'Untested' ? 'Tried by players on ' : 'Tested on ') + n + (gpu ? ' other' : '') + (n === 1 ? ' processor' : ' processors');
   }
 
+  function tamano(b) { return b >= 1e9 ? (b / 1e9).toLocaleString('en', { maximumFractionDigits: 1 }) + ' GB' : Math.max(1, Math.round(b / 1e6)) + ' MB'; }
+  function version(v) { return v === '?' ? 'Not specified' : /^\d{5,}$/.test(v) ? 'v' + v : v; }
+  /** Versiones del juego que admite el kit, la mejor probada primero. */
+  function versiones(lista) {
+    function puesto(v) { return ListaPeanuts.ORDEN.indexOf(v.e); }
+    return (lista || []).filter(function (v) { return v.v !== '?'; }).sort(function (a, b) { return puesto(a) - puesto(b); }).map(function (v) { return version(v.v); });
+  }
+  function pesa(z) {
+    if (!z) return '';
+    if (!Array.isArray(z)) return 'About ' + tamano(z);
+    var a = tamano(z[0]), b = tamano(z[1]);
+    return a === b ? a : a + ' to ' + b;
+  }
+  function queVersion(j) {
+    var l = versiones(j.v), t = l.length > 2 ? l[0] + ' or ' + (l.length - 1) + ' more' : l.join(' or ');
+    return [t && (/^base/i.test(t) ? '' : 'Version ') + t, pesa(j.z).replace('About', t ? 'about' : 'About')].filter(Boolean).map(function (x) { return h('span', {}, x); });
+  }
+
   function fila(j, gpu) {
     var p = resumen(j, gpu);
     var est = estimado(j, gpu), mal = problemas(j, gpu);
@@ -125,7 +143,8 @@
       h('p.gpus', {}, est ? enOtros(j) : mal ? Comun.ESTADOS[j.e].nombre + ' in general' : dondeSeProbo(j, gpu)),
       h('p.alta' + (esNuevo(j.i) ? '.nueva' : ''), {}, j.i ? (esNuevo(j.i) ? 'New, added ' : 'Added ') + tiempo(j.i) + ' ago' : ''),
       h('p.tipo', {}, j.s || 'Type unknown'),
+      h('p.pesa', {}, queVersion(j)),
       h('p.critica', {}, j.m ? [h('b', {}, String(j.m)), h('span', {}, 'Metascore')] : ''));
   }
-  raiz.Pruebas = { ESCALA: ESCALA, RESULTADO: RESULTADO, procesador: procesador, junto: junto, rango: rango, falla: falla, mayoria: mayoria, COMO: COMO, FUNCIONA: FUNCIONA, funciona: funciona, placaFunciona: placaFunciona, detalle: detalle, medidos: medidos, deducidos: deducidos, aviso: aviso, PROBLEMAS: PROBLEMAS, problemas: problemas, placaProblemas: placaProblemas, ESTIMADO: ESTIMADO, estimado: estimado, placaEstimado: placaEstimado, cuenta: cuenta, tiempo: tiempo, esNuevo: esNuevo, jugadores: jugadores, placa: placa, fila: fila };
+  raiz.Pruebas = { ESCALA: ESCALA, RESULTADO: RESULTADO, procesador: procesador, junto: junto, rango: rango, falla: falla, mayoria: mayoria, COMO: COMO, FUNCIONA: FUNCIONA, funciona: funciona, placaFunciona: placaFunciona, detalle: detalle, medidos: medidos, deducidos: deducidos, aviso: aviso, PROBLEMAS: PROBLEMAS, problemas: problemas, placaProblemas: placaProblemas, ESTIMADO: ESTIMADO, estimado: estimado, placaEstimado: placaEstimado, cuenta: cuenta, tiempo: tiempo, esNuevo: esNuevo, jugadores: jugadores, placa: placa, tamano: tamano, version: version, versiones: versiones, pesa: pesa, fila: fila };
 })(window);

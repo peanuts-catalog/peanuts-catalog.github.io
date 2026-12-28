@@ -210,8 +210,9 @@
     var antes = new Map(juegos.map(function (j) { return [j.id, j]; })), nuevos = 0, cambios = 0;
     juegos = lista.map(function (v) {
       var j = antes.get(v.id);
-      if (!j) { nuevos++; return preparar({ id: v.id, n: v.nombre, p: '', e: v.estado, g: [], s: 'Just added, details pending', j: 0, m: null, u: null, st: null, l: '9999', d: '', en: false, t: '' }); }
+      if (!j) { nuevos++; return preparar({ id: v.id, n: v.nombre, p: '', e: v.estado, v: v.versiones, g: [], s: 'Just added, details pending', j: 0, m: null, u: null, st: null, l: '9999', d: '', en: false, t: '' }); }
       if (j.e !== v.estado) { j.e = v.estado; tarjetas.clear(); cambios++; }
+      if (JSON.stringify(j.v) !== JSON.stringify(v.versiones)) { j.v = v.versiones; if (Array.isArray(j.z)) j.z = null; tarjetas.clear(); cambios++; } // el peso era de las versiones de antes
       return j;
     });
     if (nuevos || cambios || juegos.length !== antes.size) repintar();

@@ -139,8 +139,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .fila .prueba { line-height: 1.35; }
 .prueba .resultado { display: table; padding: .1rem .5rem; border-radius: 4px; font-size: .9375rem; color: var(--texto); margin-bottom: .15rem; }
 .prueba strong { display: block; font-weight: 600; }
-.prueba span:not(.resultado), .gpus, .alta, .tipo, .critica span { color: var(--tinta-2); font-size: .9688rem; line-height: 1.35; }
-.gpus:empty, .alta:empty, .critica:empty { display: none; }
+.prueba span:not(.resultado), .gpus, .alta, .tipo, .pesa, .critica span { color: var(--tinta-2); font-size: .9688rem; line-height: 1.35; }
+.gpus:empty, .alta:empty, .pesa:empty, .critica:empty { display: none; }
+.pesa span + span::before { content: ', '; }
 .fila .nueva { color: var(--tinta); font-weight: 600; }
 .critica b { font-variant-numeric: tabular-nums; }
 .portada { aspect-ratio: 1; background: var(--papel-2); overflow: hidden; }
@@ -169,6 +170,22 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   .fila .critica { grid-column: 6; text-align: right; line-height: 1; }
   .critica b { display: block; margin-right: 0; font: 700 1.75rem/1 var(--titulos); }
   .critica span { font-size: .8125rem; }
+}
+/* Versión y peso: columna propia si cabe; si no, tercera línea bajo el título */
+@media (min-width: 860px) and (max-width: 1119px) {
+  .fila { grid-template-rows: auto auto auto; }
+  .fila .tipo { padding-bottom: 0; }
+  .fila .pesa { grid-column: 3; grid-row: 3; align-self: start; padding-bottom: .6rem; }
+  .fila .gpus { padding-top: .5rem; }
+  .fila .alta { grid-row: 2 / span 2; }
+}
+@media (min-width: 1120px) {
+  .fila { grid-template-columns: 9.25rem 76px minmax(0, 1.5fr) minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .8fr) 4.75rem; }
+  .fila .pesa { grid-column: 6; padding-block: .5rem; }
+  .pesa span { display: block; }
+  .pesa span::first-letter { text-transform: uppercase; }
+  .pesa span + span::before { content: none; }
+  .fila .critica { grid-column: 7; }
 }
 @media (hover: hover) { .fila:hover { background: var(--papel-2); } .fila:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; } }
 
