@@ -51,6 +51,8 @@
     var m = x && x.m[g];
     return !m ? '' : m[1] - m[0] > 5 ? m[0] + ' to ' + m[1] + ' fps' : (m[2] > 1 || m[1] < 55 ? 'About ' : '') + m[1] + ' fps';
   }
+  /** Lo más rápido que se ha visto con cualquier procesador, lo digan los jugadores o los kit tests. */
+  function tope(web, x) { return Math.max.apply(null, [web || 0].concat(x ? Object.keys(x.m).map(function (g) { return x.m[g][1]; }) : [])); }
   function deducidos(x, g, probado) {
     if (!x || x.m[g] || !PROC[g] || !/^Adreno/.test(g) || (probado && falla(probado))) return null;
     for (var i = 0; i < 2; i++) if (x.d[i] && PROC[g].p >= PROC[x.d[i]].p * 1.1) return { fps: i ? 30 : 60, de: x.d[i] };
@@ -66,10 +68,6 @@
   var ESTIMADO = { nombre: 'Estimated', icono: '≈', texto: 'Nobody has tested it on the processor you chose. A slower one already reaches the speed shown, but the game may run slower on yours, or not run at all.' };
   function estimado(j, g) { return Boolean(g) && j.e !== 'Next' && !(j.r && j.r.g[g]) && Boolean(deducidos(j.h, g)); }
   function placaEstimado() { return h('span.estado.e-Estimated', {}, h('span.icono', { 'aria-hidden': 'true' }, ESTIMADO.icono), ESTIMADO.nombre); }
-  function enOtros(j) {
-    var g = j.r ? j.r.g : {}, conKit = Object.keys(g).some(function (k) { return g[k][1]; });
-    return j.e === 'Untested' ? 'Only player reports, on other processors' : funciona(j) ? 'Works for players on other processors' : Comun.ESTADOS[j.e].nombre + (conKit ? ' on other processors' : ', processor not recorded');
-  }
 
   // Grupo propio de esta página: oficialmente Experimental (ningún kit test pasó del arranque), pero a la mayoría de los jugadores le funciona.
   // Con un procesador elegido, solo cuentan los jugadores que lo tienen.
@@ -96,28 +94,9 @@
     return h('p.aviso', {}, h('strong', {}, 'These fps are estimates, not tests. '), 'Keep that in mind before you play on ' + donde + ': the game may run slower than this, or not run at all. About 16.67% of games that run well on a slower processor fail on a faster one. ', Pruebas.termino('fps', 'How they are estimated'));
   }
 
-  // Frase de prueba de un juego en la lista. Con un procesador elegido, solo cuenta lo que pasó en él.
-  function resumen(j, gpu) {
-    var r = j.r;
-    if (!r) return j.e === 'Next' ? ['Kit in preparation', ''] : [j.e !== 'Untested' ? 'No reports published' : j.i && !esNuevo(j.i) ? 'No reports in ' + tiempo(j.i) : 'No reports yet', ''];
-    var t = j.e === 'Next' ? 'early test' : 'kit test';
-    if (gpu && r.g[gpu]) { var v = medidos(j.h, gpu); return ['', (v ? v + '. ' : '') + detalle(r.g[gpu], t)]; }
-    var d = gpu && deducidos(j.h, gpu);
-    if (d) return [(d.fps === 60 ? 'Estimated 60 fps, if it runs' : 'Estimated 30 fps or more, if it runs'), 'As on the slower ' + procesador(d.de)];
-    var fps = r.f ? ', up to ' + r.f + ' fps' : '';
-    if (r.w) return [jugadores(r.w, r.p, r.q), (r.k ? cuenta(r.k, t, t + 's') : 'No kit tests') + fps];
-    return [r.k === 1 ? RESULTADO[r.b][0] + ' in 1 ' + t : RESULTADO[r.b][0] + (soloInicio(r.b) ? ' in ' : ' at best in ') + r.k + ' ' + t + 's', j.e === 'Next' ? 'Not in the app yet' : 'No player reports'];
-  }
 
-  // En cuántos procesadores hay pruebas, sin nombrarlos: con un nombre delante parecía que solo funcionaba en ese.
-  function dondeSeProbo(j, gpu) {
-    var g = j.r ? j.r.g : {}, enEste = Boolean(gpu && g[gpu]), n = Object.keys(g).length - (enEste ? 1 : 0);
-    if (!n) return '';
-    if (enEste) return 'Also tested on ' + n + ' more';
-    return (j.e === 'Untested' ? 'Tried by players on ' : 'Tested on ') + n + (gpu ? ' other' : '') + (n === 1 ? ' processor' : ' processors');
-  }
 
-  function tamano(b) { return b >= 1e9 ? (b / 1e9).toLocaleString('en', { maximumFractionDigits: 1 }) + ' GB' : Math.max(1, Math.round(b / 1e6)) + ' MB'; }
+  function tamano(b) { return b >= 1e9 ? (b / 1e9).toFixed(1).replace('.0', '') + ' GB' : Math.max(1, Math.round(b / 1e6)) + ' MB'; }
   function version(v) { return v === '?' ? 'Not specified' : /^\d{5,}$/.test(v) ? 'v' + v : v; }
   /** Versiones del juego que admite el kit, la mejor probada primero. */
   function versiones(lista) {
@@ -130,21 +109,106 @@
     var a = tamano(z[0]), b = tamano(z[1]);
     return a === b ? a : a + ' to ' + b;
   }
-  function queVersion(j) {
-    var l = versiones(j.v), t = l.length > 2 ? l[0] + ' or ' + (l.length - 1) + ' more' : l.join(' or ');
-    return [t && (/^base/i.test(t) ? '' : 'Version ') + t, pesa(j.z).replace('About', t ? 'about' : 'About')].filter(Boolean).map(function (x) { return h('span', {}, x); });
+  // Una celda: su título (a la vista en las fichas del móvil; en la tabla lo dice la cabecera), el dato y un detalle.
+  function celda(clase, titulo, dato, detalle) {
+    return h('div.celda.' + clase, {}, h('span.rotulo', {}, titulo), dato, detalle ? h('span.detalle', {}, detalle) : null);
+  }
+  // Sin dato: una raya a la vista y la razón para quien usa lector de pantalla.
+  function nada(texto) { return h('span.nada-aqui', {}, h('span', { 'aria-hidden': 'true' }, '–'), h('span.oculto', {}, texto)); }
+  function breve(texto) { return texto.replace('About ', '~').replace(/( [GM]B)?( to )([\d.]+)( [GM]B)?/, function (x, u, a, n, v) { return (u && u !== v ? u : '') + '–' + n + (v || ''); }); }
+  function etiqueta(r) { var x = RESULTADO[r]; return h('span.resultado.r-' + x[1], {}, r === 'played' ? 'Played' : soloInicio(r) ? 'Start only' : x[0]); }
+  function cifra(texto) { return h('strong.cifra-celda', {}, texto); }
+
+  function deJugadores(a) { // [_, _, jugadores, "Perfect", "Playable"]
+    var m = mayoria(a), n = m === 'Perfect' ? a[3] : m === 'Playable' ? a[3] + a[4] : a[2] - a[3] - a[4];
+    return [etiqueta(m), n + ' of ' + a[2]];
+  }
+  function deKits(a, uno) { return [etiqueta(a[0]), cuenta(a[1], uno, uno + 's')]; }
+
+  // En la cuadrícula, cada juego es una tarjeta: portada, estado y lo justo para decidir.
+  function carta(j, gpu, dato, en) {
+    var est = estimado(j, gpu), mal = problemas(j, gpu), r = j.r, a = !r ? null : gpu ? r.g[gpu] : [r.b, r.k, r.w, r.p, r.q];
+    var ded = est && deducidos(j.h, gpu), t = gpu ? medidos(j.h, gpu) : tope(r && r.f, j.h) ? tope(r && r.f, j.h) + ' fps' : '';
+    function par(clase, titulo, valor, detalle) { return h('div.' + clase, {}, h('span.etiqueta', {}, titulo), valor, detalle ? h('span.detalle', {}, detalle) : null); }
+    var w = a && a[2] ? deJugadores(a) : null, k = a && a[1] ? deKits(a, 'test') : null;
+    return h('a.carta', { href: Comun.enlace(j) },
+      Comun.portada(Comun.mini(j), j.n, false, j.pg || (j.nueva ? '' : 'data/portadas/' + j.id + '.webp'), '(max-width: 619px) 46vw, 230px', j.p), esNuevo(j.i) ? h('span.nuevo', {}, 'New') : null,
+      est ? placaEstimado() : mal ? placaProblemas() : funciona(j, gpu) ? placaFunciona() : Comun.estado(j.e),
+      h('div.nombre', {}, h('h3', {}, j.n), h('p.id-juego', {}, h('span.codigo', {}, j.id), j.c ? h('span.con-companion', { title: 'Has a companion app' }, h('span.dos-pantallas', { 'aria-hidden': 'true' }), h('span.oculto', {}, 'Has a companion app')) : null), dato ? h('p.dato', {}, dato) : null),
+      h('div.datos-carta', {},
+        par('de-prueba', 'Player reports', w ? w[0] : nada('No reports'), w && w[1]), par('de-prueba', j.e === 'Next' ? 'Early tests' : 'Kit tests', k ? k[0] : nada('No tests'), k && k[1]),
+        par('de-cifra', gpu ? 'Speed' : 'Top speed', ded ? cifra(ded.fps === 60 ? '60 fps' : '30+ fps') : t ? cifra(breve(t)) : nada('Not measured'), ded ? 'Estimated' : ''),
+        par('de-cifra', 'Metascore', j.m ? cifra(String(j.m)) : nada('None'))));
+  }
+  function celdaVelocidad(j, gpu, est) {
+    var d = est && deducidos(j.h, gpu);
+    if (d) return celda('c-fps.supuesta', 'Speed', cifra(d.fps === 60 ? '60 fps' : '30+ fps'), 'Estimated');
+    var v = gpu ? medidos(j.h, gpu) : tope(j.r && j.r.f, j.h) ? tope(j.r && j.r.f, j.h) + ' fps' : '';
+    return celda('c-fps', gpu ? 'Speed' : 'Top speed', v ? cifra(breve(v)) : nada('Not measured'));
   }
 
-  function fila(j, gpu) {
-    var p = resumen(j, gpu);
-    var est = estimado(j, gpu), mal = problemas(j, gpu);
-    return h('a.fila', { href: 'game.html?id=' + j.id }, est ? placaEstimado() : mal ? placaProblemas() : funciona(j, gpu) ? placaFunciona() : Comun.estado(j.e), Comun.portada(j.p, j.n), h('h3', {}, j.n),
-      h('p.prueba', {}, gpu && j.r && j.r.g[gpu] ? placa(junto(j.r.g[gpu])) : h('strong', {}, p[0]), p[1] ? h('span', {}, p[1]) : null),
-      h('p.gpus', {}, est ? enOtros(j) : mal ? Comun.ESTADOS[j.e].nombre + ' in general' : dondeSeProbo(j, gpu)),
-      h('p.alta' + (esNuevo(j.i) ? '.nueva' : ''), {}, j.i ? (esNuevo(j.i) ? 'New, added ' : 'Added ') + tiempo(j.i) + ' ago' : ''),
-      h('p.tipo', {}, j.s || 'Type unknown'),
-      h('p.pesa', {}, queVersion(j)),
-      h('p.critica', {}, j.m ? [h('b', {}, String(j.m)), h('span', {}, 'Metascore')] : ''));
+  function celdaVersion(j) {
+    var l = versiones(j.v);
+    return celda('c-version', 'Version required', l.length ? cifra(l.length > 2 ? l[0] + ' +' + (l.length - 1) : l.join(' or ')) : nada('Not specified'));
   }
-  raiz.Pruebas = { ESCALA: ESCALA, RESULTADO: RESULTADO, procesador: procesador, junto: junto, rango: rango, falla: falla, mayoria: mayoria, COMO: COMO, FUNCIONA: FUNCIONA, funciona: funciona, placaFunciona: placaFunciona, detalle: detalle, medidos: medidos, deducidos: deducidos, aviso: aviso, PROBLEMAS: PROBLEMAS, problemas: problemas, placaProblemas: placaProblemas, ESTIMADO: ESTIMADO, estimado: estimado, placaEstimado: placaEstimado, cuenta: cuenta, tiempo: tiempo, esNuevo: esNuevo, jugadores: jugadores, placa: placa, tamano: tamano, version: version, versiones: versiones, pesa: pesa, fila: fila };
+
+  /** Si tiene companion app: 'yes', 'no' o '' si su kit aún no ha salido y no se sabe. */
+  function companion(j) { return j.c ? 'yes' : j.e === 'Next' || !j.k ? '' : 'no'; }
+  function celdaCompanion(j) {
+    var c = companion(j);
+    return celda('c-companion', 'Companion app', c === 'yes' ? h('strong.tiene', {}, h('span', { 'aria-hidden': 'true' }, '✓ '), 'Yes') : c ? h('span.nada-aqui', {}, 'No') : nada('Not known yet'));
+  }
+
+  /** Un juego en la lista. dato: lo que decide el orden elegido, si no tiene columna (una fecha, por ejemplo). en: el dispositivo, si los datos son solo de él. */
+  function fila(j, gpu, dato, en) {
+    var est = estimado(j, gpu), mal = problemas(j, gpu), r = j.r, nuevo = esNuevo(j.i), uno = 'test';
+    var a = !r ? null : gpu ? r.g[gpu] : [r.b, r.k, r.w, r.p, r.q], w = a && a[2] ? deJugadores(a) : null, k = a && a[1] ? deKits(a, uno) : null;
+    return h('a.fila', { href: Comun.enlace(j) },
+      est ? placaEstimado() : mal ? placaProblemas() : funciona(j, gpu) ? placaFunciona() : Comun.estado(j.e), Comun.portada(Comun.mini(j), j.n, false, '', '', j.p),
+      h('div.quien-es', {}, h('h3', {}, j.n), h('p.id-juego', {}, h('span.codigo', {}, j.id), nuevo ? h('span.nuevo', {}, 'New') : null), dato ? h('p.dato', {}, dato) : null),
+      h('div.celdas' + (w || k || est || (gpu ? medidos(j.h, gpu) : tope(r && r.f, j.h)) ? '' : '.sin-pruebas'), {}, gpu ? h('p.sobre', {}, 'On ' + (en || procesador(gpu))) : null,
+        celda('c-jugadores', 'Player reports', w ? w[0] : nada(est ? 'Not tested' : 'No reports'), w && w[1]),
+        celda('c-kits', j.e === 'Next' ? 'Early tests' : 'Kit tests', k ? k[0] : nada(est ? 'Not tested' : j.e === 'Next' ? 'In preparation' : !r && j.e !== 'Untested' ? 'Not published' : 'No tests'), k && k[1]),
+        celdaVelocidad(j, gpu, est), celdaVersion(j), celdaCompanion(j), celda('c-peso', 'Size', j.z ? cifra(breve(pesa(j.z))) : nada('Not known')),
+        celda('c-critica', 'Metascore', j.m ? h('strong.metascore', {}, String(j.m)) : nada('None'))));
+  }
+
+  // Lo que cuenta cada columna al ordenar: una lista de números, más es más. null = sin dato, que va siempre al final.
+  function valor(col, j, gpu) {
+    var r = j.r, a = !r ? null : gpu ? r.g[gpu] : [r.b, r.k, r.w, r.p, r.q], m;
+    if (col === 'players') { if (!a || !a[2]) return null; m = mayoria(a); return [-rango(m), m === 'Perfect' ? a[3] : m === 'Playable' ? a[3] + a[4] : a[4] + a[3] - a[2]]; }
+    if (col === 'kits') return a && a[1] ? [-ESCALA.indexOf(a[0]), a[1]] : null;
+    if (col === 'speed') {
+      if (!gpu) return tope(r && r.f, j.h) ? [tope(r && r.f, j.h)] : null;
+      if (j.h && j.h.m[gpu]) return [j.h.m[gpu][1], j.h.m[gpu][0]];
+      var d = estimado(j, gpu) && deducidos(j.h, gpu);
+      return d ? [d.fps] : null;
+    }
+    if (col === 'size') return j.z ? [Array.isArray(j.z) ? j.z[1] : j.z] : null;
+    return j.m ? [j.m] : null; // meta
+  }
+
+  // Columnas que ordenan: título y cómo se llama cada sentido (el primero, al pulsar por primera vez).
+  var COLUMNAS = {
+    status: ['Status', 'best status first', 'worst status first'], game: ['Game', 'from A to Z', 'from Z to A'],
+    players: ['Player reports', 'best player reports first', 'worst player reports first'], kits: ['Kit tests', 'best kit tests first', 'worst kit tests first'],
+    speed: ['Speed', 'fastest first', 'slowest first'],
+    size: ['Size', 'largest first', 'smallest first'], meta: ['Metascore', 'highest Metascore first', 'lowest Metascore first']
+  };
+  // Títulos de las columnas. Los tres primeros datos son del procesador elegido; se dice encima.
+  function cabecera(gpu, col, alReves, en, conCompanion) {
+    var sigue = conCompanion === 'yes' ? 'Show only games without one' : conCompanion ? 'Show all games' : 'Show only games with one';
+    var filtro = h('button.filtra' + (conCompanion ? '.puesto' : ''), { type: 'button', title: sigue, 'aria-label': 'Companion app' + (conCompanion === 'yes' ? ', now only games with one' : conCompanion ? ', now only games without one' : '') + '. ' + sigue },
+      'Companion', conCompanion ? h('span.cual', { 'aria-hidden': 'true' }, conCompanion === 'yes' ? '✓' : '✕') : h('span.embudo', { 'aria-hidden': 'true' }));
+    function titulo(c) {
+      var x = COLUMNAS[c], activa = c === col;
+      return h('button.ordena' + (activa ? alReves ? '.al-reves' : '.al-derecho' : ''), { type: 'button', 'data-col': c, title: 'Sort: ' + x[activa && !alReves ? 2 : 1],
+        'aria-label': x[0] + (activa ? ', now ' + x[alReves ? 2 : 1] : '') + '. Sort: ' + x[activa && !alReves ? 2 : 1] }, c === 'speed' && !gpu ? 'Top speed' : x[0], h('span.flecha', { 'aria-hidden': 'true' }));
+    }
+    return [h('span.t-estado', {}, titulo('status'), Pruebas.duda('status', 'each status')), h('span.t-juego', {}, titulo('game')),
+      gpu ? h('span.t-grupo', {}, 'On ' + (en || procesador(gpu))) : null,
+      h('span.t-prueba.t-1', {}, titulo('players'), Pruebas.duda('player-report', 'player reports')), h('span.t-prueba.t-2', {}, titulo('kits'), Pruebas.duda('kit-test', 'kit tests')), h('span.t-prueba.t-3', {}, titulo('speed'), Pruebas.duda('fps', 'speed')),
+      h('span.t-version', {}, 'Version required', Pruebas.duda('version', 'version required')), h('span.t-companion', {}, filtro, Pruebas.duda('companion', 'companion app')), h('span.t-peso', {}, titulo('size'), Pruebas.duda('size', 'game size')), h('span.t-critica', {}, titulo('meta'))].filter(Boolean);
+  }
+  raiz.Pruebas = { nada: nada, companion: companion, tope: tope, COLUMNAS: COLUMNAS, ESCALA: ESCALA, RESULTADO: RESULTADO, procesador: procesador, junto: junto, rango: rango, falla: falla, mayoria: mayoria, COMO: COMO, FUNCIONA: FUNCIONA, funciona: funciona, placaFunciona: placaFunciona, detalle: detalle, medidos: medidos, deducidos: deducidos, aviso: aviso, PROBLEMAS: PROBLEMAS, problemas: problemas, placaProblemas: placaProblemas, ESTIMADO: ESTIMADO, estimado: estimado, placaEstimado: placaEstimado, cuenta: cuenta, tiempo: tiempo, esNuevo: esNuevo, jugadores: jugadores, placa: placa, tamano: tamano, version: version, versiones: versiones, pesa: pesa, fila: fila, carta: carta, cabecera: cabecera, valor: valor, COLUMNAS: COLUMNAS };
 })(window);

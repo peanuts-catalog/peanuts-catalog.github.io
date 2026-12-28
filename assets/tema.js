@@ -19,6 +19,12 @@
     var nuevo = raiz.dataset.modo === 'dark' ? 'light' : 'dark';
     elegido = nuevo === delSistema() ? '' : nuevo; // si coincide con el dispositivo, vuelve a seguirlo
     try { if (elegido) localStorage.setItem('modo', elegido); else localStorage.removeItem('modo'); } catch (x) { /* sin almacenamiento */ }
-    pintar();
+    pintar(); rotular();
   });
+  // El botón es solo un icono: al pasar el ratón dice a qué modo cambia.
+  function rotular() { document.querySelectorAll('.modo').forEach(function (b) { b.title = raiz.dataset.modo === 'dark' ? 'Light mode' : 'Dark mode'; }); }
+  document.addEventListener('DOMContentLoaded', rotular);
+  sistema.addEventListener('change', rotular);
+  addEventListener('storage', rotular);
+  addEventListener('pageshow', rotular);
 })();

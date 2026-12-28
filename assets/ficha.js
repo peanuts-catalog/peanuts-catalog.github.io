@@ -2,7 +2,9 @@
 (function () {
   'use strict';
   var h = Comun.h, raiz = document.getElementById('ficha');
-  var id = (new URLSearchParams(location.search).get('id') || '').toUpperCase();
+  var id = (document.documentElement.dataset.juego || new URLSearchParams(location.search).get('id') || '').toUpperCase();
+  // Los enlaces de antes (game.html?id=…) pasan a la página propia del juego, que es la que se comparte bien.
+  if (CATALOGO.paginas && !document.documentElement.dataset.juego && CATALOGO.juegos.some(function (j) { return j.id === id; })) { location.replace('games/' + id + '/'); return; }
   var volver = '';
   try { volver = sessionStorage.getItem('volver') || ''; } catch (e) { /* sin almacenamiento */ }
   document.getElementById('volver').href = 'index.html' + volver;
@@ -34,11 +36,11 @@
     lista.forEach(function (p) { if (p[1]) dl.append(h('div', {}, h('dt', {}, p[0]), h('dd', {}, p[1]))); });
     return dl;
   }
-  function numero(n) { return Number(n).toLocaleString('en'); }
+  function numero(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, ','); }
   var tamano = Pruebas.tamano;
   function fecha(f) {
     var d = new Date(f + 'T12:00:00');
-    return isNaN(d) ? f : d.toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric' });
+    return isNaN(d) ? f : Comun.fecha(d);
   }
   function jugadores(j) { return !j ? '' : j[0] === j[1] ? (j[1] === 1 ? '1 player' : j[1] + ' players') : j[0] + ' to ' + j[1] + ' players'; }
 
@@ -70,7 +72,7 @@
     }
     caja.append(mc && mc.nota ? nota(String(mc.nota), '', 'Metacritic, critics', 'Out of 100, average of ' + numero(mc.criticas) + ' reviews', mc.url)
       : nota('–', '.nula', 'Metacritic, critics', mc ? 'Not enough reviews yet' : 'No data', mc && mc.url));
-    caja.append(mc && mc.usuarios ? nota(mc.usuarios.toLocaleString('en', { minimumFractionDigits: 1 }), '', 'Metacritic, players', 'Out of 10' + (mc.votos ? ', ' + numero(mc.votos) + ' ratings' : ''), mc.url)
+    caja.append(mc && mc.usuarios ? nota(mc.usuarios.toFixed(1), '', 'Metacritic, players', 'Out of 10' + (mc.votos ? ', ' + numero(mc.votos) + ' ratings' : ''), mc.url)
       : nota('–', '.nula', 'Metacritic, players', 'No data'));
     if (st) caja.append(st.positivas ? nota(st.positivas + '%', '', 'Steam', st.veredicto + ', ' + numero(st.resenas) + ' reviews', st.url)
       : nota('–', '.nula', 'Steam', 'Not enough reviews yet', st.url));
@@ -144,30 +146,47 @@
     return funciona(f) ? h('p.de-otros', {}, Comun.estado('Experimental'), h('span', {}, h('strong', {}, 'is its official status. '), 'peanuts-kits does not count player reports, only kit tests.')) : null;
   }
 
+  // Datos de la cabecera que no se enseñan. Para recuperar uno, basta con quitarlo de aquí.
+  var OCULTOS = ['mejor-kit', 'jugadores', 'version-kit'];
+  // Si hay companion app para la segunda pantalla, dicho siempre: que sí, con icono y marca; que no, solo el texto.
+  function companion(f) {
+    if (f.estado === 'Next') return null; // su kit aún no está
+    return h('button.insignia' + (f.companion ? '' : '.no'), { type: 'button', 'aria-haspopup': 'dialog', onclick: function () { Pruebas.ayuda('companion'); } },
+      f.companion ? h('span.dos-pantallas', { 'aria-hidden': 'true' }) : null, h('span.que', {}, f.companion ? 'Has a companion app' : 'No companion app'), f.companion ? h('span', { 'aria-hidden': 'true' }, '✓') : null);
+  }
+
+  // El título va casi tan grande como el estado; con su largo y el de su palabra más larga, el CSS lo achica lo justo para que quepa.
+  function largo(nombre) {
+    function mide(t) { return t.length + (t.match(/[A-Z0-9&]/g) || []).length * .2; } // las mayúsculas ocupan más
+    return '--largo:' + mide(nombre).toFixed(1) + ';--palabra:' + Math.max.apply(null, nombre.split(/\s+/).map(mide)).toFixed(1);
+  }
+  function fecha(f, mes) { return Comun.fecha(f, mes === 'short'); }
+
   // Lo primero de la ficha: el estado, a todo color.
   function banda(f) {
     var R = f.reportes || { kits: [], web: [] }, nombre = funciona(f) ? Pruebas.FUNCIONA.nombre : Comun.ESTADOS[f.estado].nombre;
-    var fps = Math.max.apply(null, [0].concat(R.web.map(function (r) { return r.fps || 0; })));
+    var fps = Pruebas.tope(Math.max.apply(null, [0].concat(R.web.map(function (r) { return r.fps || 0; }))), f.fps);
     var ded = mia && Pruebas.deducidos(f.fps, mia, porProcesador(R).get(mia)), velocidad = mia ? Pruebas.medidos(f.fps, mia) || (ded ? 'Estimated ' + (ded.fps === 60 ? '60 fps' : '30 fps or more') + '. It may run slower or not at all' : '') : '';
     var enMia = mia && porProcesador(R).get(mia), t = f.estado === 'Next' ? 'early test' : 'kit test';
     function dicen(l) { return Pruebas.jugadores(l.length, l.filter(function (r) { return r.r === 'Perfect'; }).length, l.some(function (r) { return r.r === 'Playable'; })); }
     return h('header.banda.e-' + (funciona(f) ? 'Works' : f.estado), {}, h('div.ancho', {},
-      h('div.quien', {}, Comun.portada(f.portada, f.nombre, true), h('div', {}, h('h1', {}, f.nombre), f.subgenero ? h('p', {}, f.subgenero) : null)),
+      h('div.quien', {}, Comun.portada(Comun.mini({ id: f.id, p: f.portada }), f.nombre, true, '', '', f.portada), h('div', {}, h('div.titulo', { style: largo(f.nombre) }, h('h1', {}, f.nombre), f.lanzado ? h('span.anio', { title: 'Year of the Switch release' }, h('span.oculto', {}, 'Switch release: '), f.lanzado.slice(0, 4)) : null),
+        h('p.senas', {}, h('span.id-ficha', {}, h('span.oculto', {}, 'Title ID '), h('span.codigo', {}, f.id)), companion(f)))),
       h('p.palabra', {}, nombre),
       oficial(f), deOtros(f, enMia),
       h('p.dice', {}, h('strong', {}, 'Why “' + nombre + '”? '), porque(f), desde(f), ' ', Pruebas.termino('status', 'How a game gets its status')),
       pares('hechos', [
         [mia ? 'On ' + Pruebas.procesador(mia) : '', !mia || f.estado === 'Next' ? '' : enMia ? Pruebas.detalle(enMia, t) : 'Not tested yet'],
-        [Pruebas.termino('kit-test', f.estado === 'Next' ? 'Best early test' : 'Best kit test'), R.kits.length ? RESULTADO[mejor(R.kits)][0] + ', ' + cuenta(R.kits.length, 'test', 'tests') : ''],
-        [Pruebas.termino('player-report', 'Players say'), R.web.length ? dicen(R.web) : ''],
-        [Pruebas.termino('added', 'Added'), f.llegada ? Pruebas.tiempo(f.llegada.f) + ' ago' : ''],
+        [Pruebas.termino('kit-test', f.estado === 'Next' ? 'Best early test' : 'Best kit test'), R.kits.length ? RESULTADO[mejor(R.kits)][0] + ', ' + cuenta(R.kits.length, 'test', 'tests') : '', 'mejor-kit'],
+        [Pruebas.termino('player-report', 'Players say'), R.web.length ? dicen(R.web) : '', 'jugadores'],
+        [Pruebas.termino('added', 'Added'), f.llegada ? [h('time', { datetime: f.llegada.f }, fecha(f.llegada.f, 'short')), h('span.hace', {}, ' (' + Pruebas.tiempo(f.llegada.f) + ' ago)')] : ''],
         [mia && f.estado !== 'Next' ? 'Speed on ' + Pruebas.procesador(mia) : '', velocidad],
         ['Frame rate', fps ? 'Up to ' + fps + ' fps' : ''],
         [Pruebas.termino('version', 'Game version needed'), Pruebas.versiones(f.versiones).join(', ').replace(/, ([^,]*)$/, ' or $1')],
         [Pruebas.termino('size', 'Game size'), Pruebas.pesa(ListaPeanuts.peso(f))],
         ['App required', f.minApp && f.estado !== 'Next' ? 'Peanuts Native ' + f.minApp + ' or later' : ''],
-        [Pruebas.termino('kit', 'Kit version'), f.kit]
-      ].filter(function (p) { return p[0]; }))));
+        [Pruebas.termino('versions', 'Kit version'), f.kit, 'version-kit']
+      ].filter(function (p) { return p[0] && OCULTOS.indexOf(p[2]) < 0; }))));
   }
 
   // El estado es el mejor resultado entre todas las GPU: aquí se ve qué pasó en cada procesador, con las dos fuentes juntas.
@@ -217,7 +236,7 @@
     var hechas = (f.funciones || []).map(function (x) { return FUNCIONES[x]; }).filter(Boolean), gpus = new Map();
     (f.gpus || []).forEach(function (g) { var m = g.match(/^(.*?)(?: \((.*)\))?$/); gpus.set(m[1], (gpus.get(m[1]) || []).concat(m[2] || [])); });
     return seccion('The kit', 'b-kit', filas([
-      ['Added', f.llegada ? h('span', {}, new Date(f.llegada.f).toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric' }), ', in ', fuera(f.llegada.u, f.llegada.n)) : ''],
+      ['Added', f.llegada ? h('span', {}, fecha(f.llegada.f, 'long'), ', in ', fuera(f.llegada.u, f.llegada.n)) : ''],
       [f.versiones.length > 1 ? 'Game versions' : 'Game version', h('ul.lista', {}, f.versiones.map(function (v) {
         var d = desglose(f, v.v);
         return h('li', {}, Pruebas.version(v.v), f.versiones.length > 1 ? h('span.tenue', {}, ', ' + (Comun.ESTADOS[v.e] || Comun.ESTADOS.Untested).nombre.toLowerCase()) : null, d ? h('span.peso', {}, d) : null);
@@ -229,15 +248,18 @@
     ]), f.estado === 'Next' ? h('p.fuente', {}, 'See ', fuera('https://github.com/davdxpx/peanuts-kits#coming-next', 'the games coming next'), ' or ', fuera(KIT + f.id, 'the kit in progress'), '.') : h('p.fuente', {}, 'peanuts-kits sets the status from the best result among all the GPUs tested. See ', fuera(DOC, 'how it is decided'), ' or ', fuera(KIT + f.id, 'this game’s kit'), '.'));
   }
 
-  function reporte(r, original, deWeb) {
-    var nada = h('span.tenue', {}, 'Not recorded'), driver = (r.driver || '').split(' · ');
-    var equipo = [['Processor', r.gpu ? [Pruebas.procesador(r.gpu), Pruebas.procesador(r.gpu) !== r.gpu ? h('span.version', {}, r.gpu) : null] : r.chip || nada], ['Driver', r.driver ? [driver[0], driver.length > 1 ? h('span.version', {}, driver.slice(1).join(', ')) : null] : nada.cloneNode(true)]];
-    var cifras = [['Game', r.juego !== '?' && r.juego], ['App', r.app], ['Kit', r.kit], ['Played', r.min && r.min + ' min'], ['Frame rate', r.fps && r.fps + ' fps']];
-    var dia = !r.fecha ? 'No date' : deWeb ? new Date(r.fecha + 'T12:00:00').toLocaleDateString('en', { month: 'long', year: 'numeric' }) : fecha(r.fecha);
+  function reporte(r, original, deWeb, repetido) {
+    function que(titulo, cual) { return [titulo, Pruebas.duda(cual, titulo.toLowerCase(), repetido)]; }
+    // Todos los reportes de una fuente llevan los mismos datos en el mismo sitio; lo que nadie anotó, una raya.
+    function dato(x) { return x || Pruebas.nada('Not recorded'); }
+    var driver = (r.driver || '').split(' · ');
+    var equipo = [[que('Processor', 'gpu'), r.gpu ? [Pruebas.procesador(r.gpu), Pruebas.procesador(r.gpu) !== r.gpu ? h('span.version', {}, r.gpu) : null] : dato(r.chip)], [que('Driver', 'driver'), r.driver ? [driver[0], driver.length > 1 ? h('span.version', {}, driver.slice(1).join(', ')) : null] : dato('')]];
+    var cifras = [[que('Game version', 'versions'), dato(r.juego !== '?' && r.juego)], [que('App version', 'versions'), dato(r.app)]].concat(deWeb ? [[que('Frame rate', 'fps'), dato(r.fps && r.fps + ' fps')]] : [[que('Kit version', 'versions'), dato(r.kit)], [que('Played', 'played'), dato(r.min && r.min + ' min')]]);
+    var dia = !r.fecha ? 'No date' : deWeb ? Comun.fecha(r.fecha + 'T12:00:00').replace(/ \d+,/, '') : fecha(r.fecha);
     return h('li.reporte', {},
       Pruebas.placa(r.r),
       h('div.r-cuerpo', {}, h('div.r-cabeza', {}, h('strong', {}, r.disp || 'Device not specified'), h('span.tenue', {}, dia)),
-      pares('equipo', equipo), cifras.some(function (c) { return c[1]; }) ? pares('cifras', cifras) : null,
+      pares('equipo', equipo), pares('cifras', cifras),
       r.problema ? h('p', {}, 'Problem: ' + r.problema) : null,
       r.nota ? h('p.r-nota', {}, '“' + r.nota + '”') : null,
         r.r === 'played' ? h('p.tenue', {}, 'peanuts-kits files this test as “ingame”, its result for games with a serious fault, but the note describes none.') : null,
@@ -247,7 +269,7 @@
   // Cada fuente dice arriba si cuenta para el estado: es la diferencia que más se confunde.
   function fuente(titulo, decide, lista, url, texto, vacio, deWeb) {
     var orden = lista.slice().sort(function (a, b) { return (b.fecha || '').localeCompare(a.fecha || ''); });
-    var li = orden.map(function (r) { return reporte(r, deWeb ? 'https://peanuts-native.dev/reports/' + r.num : '', deWeb); });
+    var li = orden.map(function (r, i) { return reporte(r, deWeb ? 'https://peanuts-native.dev/reports/' + r.num : '', deWeb, i > 0); });
     return h('div.fuente-reportes', {}, h('div.f-titulo', {}, h('h3', {}, titulo), decide ? h('span.papel' + (deWeb ? '' : '.decide'), {}, decide) : null),
       h('p.tenue', {}, texto, ' ', li.length ? [(deWeb ? cuentaDe(li.length) : cuenta(li.length, 'test', 'tests')) + '. ', fuera(url, 'See the source')] : h('strong', {}, vacio)),
       li.length ? h('ul', {}, li.slice(0, 3)) : null,
@@ -294,6 +316,7 @@
   }
 
   function pintar(f, porId) {
+    (f.cerca || []).forEach(function (j) { porId.set(j.id, j); }); // en lo publicado, los parecidos vienen con el juego
     document.title = f.nombre + ' · Peanuts Catalog';
     var parecidos = (f.parecidos || []).map(function (x) { return porId.get(x); }).filter(Boolean);
     var busca = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(f.nombre.replace(/\s*\(.*\)$/, '') + ' Nintendo Switch trailer');

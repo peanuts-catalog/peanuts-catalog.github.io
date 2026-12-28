@@ -4,7 +4,7 @@
 
 A static site with every game in [peanuts-kits](https://github.com/davdxpx/peanuts-kits): what kind of game it is, how it scores, and whether it runs on Android with [Peanuts Native](https://peanuts-native.dev/).
 
-- `index.html`: the catalog, with search and filters.
+- `index.html`: the catalog, as a list or as cards, with search, sorting and filters. Visitors can look up their device to see what was tested on it or on its processor.
 - `game.html?id=<Title ID>`: one page per game.
 
 Both follow the light or dark mode of the device, and a button switches between them.
@@ -58,9 +58,10 @@ To publish your own copy, create a public repository, push to `main`, and choose
 
 ## Speed
 
-- Covers in the list are 168 px WebP thumbnails (about 7 KB instead of 95 KB), made by `scripts/miniaturas.mjs`. They load only as you scroll near them.
+- Covers are WebP copies made by `scripts/miniaturas.mjs`: 168 px for the list and the game page (about 7 KB instead of 95 KB), and up to 360 px for the cards. They load only as you scroll near them.
 - Fonts are served from the site itself, with a fallback of the same width, so the text does not move when they arrive.
-- The first rows are drawn at once and the rest in the background.
+- The first rows are drawn at once, and the rest as you get near them or while the browser is idle.
+- `scripts/sitio.mjs` removes comments and indentation from the published code, and gives each game its own page with only the data it needs.
 
 ## Correcting a game
 
@@ -70,6 +71,7 @@ These files are edited by hand:
 |---|---|
 | `config/correcciones.json` | A game that shows another game's score, or that is not on Steam and needs a type. The key is the name as written in the peanuts-kits README. |
 | `config/procesadores.json` | Which processor each GPU belongs to, example devices, and `p`, its graphics power. High-end values are the 3DMark (UL) median, and the rest come from Notebookcheck, matched at the Adreno 750. Add new processors here. |
+| `assets/dispositivos.js` | The devices of each processor, for the device search. `scripts/probados.mjs` matches them with the device names written in the reports and lists the ones it does not recognize. |
 | `config/sin-fallo.json` | `ingame` reports whose note describes no fault. The site shows them as “Played, no fault described”. |
 | `config/fallo-inicio.json` | `boots` and `menus` reports whose note does describe a fault. The site shows them as “Problems at the start”, and all others as “Only the start tested”. |
 

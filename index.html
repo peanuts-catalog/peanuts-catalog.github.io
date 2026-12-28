@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peanuts Catalog: games for Peanuts Native</title>
 <meta name="description" content="Every game with a kit for Peanuts Native: what it is like, how it scores and whether it runs on Android.">
+<link rel="canonical" href="https://peanuts-catalog.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Peanuts Catalog">
+<meta property="og:title" content="Peanuts Catalog">
+<meta property="og:description" content="Which Switch games run on your Android device with Peanuts Native.">
+<meta property="og:url" content="https://peanuts-catalog.github.io/">
+<meta property="og:image" content="https://peanuts-catalog.github.io/assets/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Peanuts Catalog">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icono.svg" type="image/svg+xml">
 <script src="assets/tema.js"></script>
 <link rel="stylesheet" href="assets/estilos.css">
@@ -14,7 +25,7 @@
 <form id="filtros" role="search">
   <header class="portadilla">
     <h1>Peanuts Catalog</h1>
-    <p>Does it run on your Android device with Peanuts Native? Start there, then see what kind of game it is.</p>
+    <p>Which Switch games run on your Android device with Peanuts Native.</p>
     <button class="boton modo" type="button">
       <svg class="a-oscuro" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.9 8.9 0 1 0 11.1 11.1Z"/></svg>
       <svg class="a-claro" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></svg>
@@ -29,22 +40,28 @@
     <label class="opcion placa e-Untested"><input type="checkbox" name="e" value="Untested"><output></output><span>Untested</span></label>
     <label class="opcion placa e-Broken"><input type="checkbox" name="e" value="Broken"><output></output><span>Broken</span></label>
     <label class="opcion placa e-Next"><input type="checkbox" name="e" value="Next"><output></output><span>Coming soon</span></label>
+  </div>
+  <div class="de-tuyo">
     <label class="opcion placa e-Problems" id="problemas" hidden><input type="checkbox" name="e" value="Problems"><output></output><span>Problems on yours</span></label>
     <label class="opcion placa e-Estimated" id="estimados" hidden><input type="checkbox" name="e" value="Estimated"><output></output><span>Estimated, not tested</span></label>
   </div></fieldset>
-  <div class="mandos-lista">
-    <label class="buscar"><span>Search</span><input id="q" type="search" placeholder="Zelda, Snapdragon 865, horror…" autocomplete="off"></label>
-    <label><span>Your processor</span><select id="gpu" name="gpu"><option value="">Any processor</option></select></label>
-    <label><span>Sort by</span><select id="orden"><option value="">Compatibility</option><option value="tests">Most tested</option><option value="added">Recently added</option><option value="date">Game release</option><option value="name">Name</option><option value="critics">Critic score</option><option value="players">Player score</option></select></label>
-    <button id="abrir" class="boton" type="button" aria-expanded="false" aria-controls="panel">Game filters</button>
+  <div class="aparato">
+    <div class="campo-aparato"><label for="dispositivo">What device do you have?</label>
+      <div class="caja-aparato"><input id="dispositivo" type="text" role="combobox" aria-expanded="false" aria-controls="sugerencias" aria-autocomplete="list" aria-describedby="dispositivo-aviso" placeholder="Odin 2, Galaxy S24 Ultra…" autocomplete="off" spellcheck="false"><button id="quitar-dispositivo" type="button" aria-label="Clear device" hidden>✕</button>
+        <ul id="sugerencias" role="listbox" aria-label="Devices" hidden></ul></div>
+    </div>
+    <label class="campo-chip"><span>Or choose its processor</span><select id="gpu" name="gpu"><option value="">Any processor</option></select></label>
+    <p class="sin-lista"><button type="button" data-ayuda="not-listed">What if my device isn’t listed?</button></p>
+    <p id="dispositivo-aviso" role="status"></p>
   </div>
   <div id="velo"></div>
-  <div id="panel" role="group" aria-label="Game filters">
-    <div class="titulo-panel"><h2>Game filters</h2><button id="cerrar" class="boton" type="button">Close</button></div>
+  <div id="panel" role="dialog" aria-modal="true" aria-labelledby="titulo-panel">
+    <div class="titulo-panel"><h2 id="titulo-panel">Game filters</h2><button id="cerrar" class="boton" type="button">Close</button></div>
     <fieldset><legend>Player reports</legend>
       <label class="opcion"><input type="checkbox" name="web" value="1"><span>“Perfect” for most players on peanuts-native.dev</span></label></fieldset>
     <fieldset><legend>Type of game</legend><div id="generos"></div></fieldset>
     <fieldset class="selectores"><legend>More details</legend>
+      <label>Companion app<select name="companion"><option value="">Any</option><option value="yes">Has one</option><option value="no">Doesn’t have one</option></select></label>
       <label>Players<select name="players"><option value="">Any</option><option value="2">2 or more</option><option value="4">4 or more</option></select></label>
       <label>Metascore<select name="score"><option value="">Any</option><option value="90">90 or more</option><option value="80">80 or more</option><option value="70">70 or more</option></select></label>
       <label>Difficulty<select name="difficulty"><option value="">Any</option><option value="easy">Accessible</option><option value="hard">Demanding</option></select></label>
@@ -54,12 +71,18 @@
   </div>
 </form>
 <main class="catalogo">
-  <p class="clave-lista">Every status except “Works for players” comes only from <span data-ayuda="kit-test">kit tests</span>, detailed tests sent to the peanuts-kits project. <span data-ayuda="player-report">Player reports</span> are quick ratings from peanuts-native.dev and do not change the official status. <span data-ayuda="status">How a game gets its status</span></p>
-  <div class="cuenta"><p id="cuenta" role="status"></p><button class="boton limpiar" type="button" hidden>Clear filters</button></div>
+  <div class="cuenta" id="mandos" tabindex="-1"><p id="cuenta" role="status" tabindex="-1"></p>
+    <input id="q" type="search" form="filtros" aria-label="Search" placeholder="Search games, genres…" autocomplete="off">
+    <button class="boton limpiar" type="button" hidden>Clear filters</button>
+    <div class="ajustes"><label class="ordenar"><span>Sort by</span><select id="orden" form="filtros"><option value="">Compatibility</option><option value="tests">Most tested</option><option value="added">Recently added</option><option value="date">Game release</option><option value="name">Name</option><option value="critics">Critic score</option><option value="players">Player score</option><option value="fastest">Fastest first</option><option value="largest">Largest first</option><option value="smallest">Smallest first</option><option id="orden-columna" value="columna" hidden></option></select></label><button id="abrir" class="boton" type="button" aria-expanded="false" aria-controls="panel">Game filters</button><div class="vista" role="group" aria-label="View">
+      <button id="ver-lista" type="button" aria-pressed="true" title="List"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M2 3h4v4H2zM8 4h10v2H8zM2 8.5h4v4H2zM8 9.500h10v2H8zM2 14h4v4H2zM8 15h10v2H8z"/></svg><span class="oculto">List</span></button>
+      <button id="ver-cartas" type="button" aria-pressed="false" title="Grid"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M2 2h7v7H2zM11 2h7v7h-7zM2 11h7v7H2zM11 11h7v7h-7z"/></svg><span class="oculto">Grid</span></button></div><label class="interruptor" id="agrupa"><input id="agrupar" type="checkbox" role="switch"><span>Group by status</span></label><label class="interruptor"><input id="solo" type="checkbox" role="switch"><span>Only tested on my device <span id="solo-cuantos"></span></span></label></div>
+    <p id="detalle" role="status"></p></div>
   <div id="rejilla" tabindex="-1"></div>
-  <div id="vacio" class="vacio" hidden><p>No game matches all of that at once</p><button class="boton limpiar" type="button">Clear filters</button></div>
+  <div id="vacio" class="vacio" hidden><p id="vacio-texto"></p><button id="ver-todos" class="boton" type="button" hidden></button><button class="boton limpiar" type="button">Clear filters</button></div>
   <noscript><p>This page needs JavaScript to show the catalog.</p></noscript>
 </main>
+<button id="subir" class="boton" type="button" hidden><span aria-hidden="true">↑</span> Filters</button>
 <footer class="pie-pagina">
   <div class="pie-columnas">
     <section>
@@ -101,7 +124,7 @@
       <li><strong>No games here.</strong> There are no games, keys or firmware to download. You need your own copy of each game, dumped from your own console.</li>
       <li><strong>No guarantees.</strong> A status shows what others saw in their tests. The same game can run differently on your device, and estimated fps may not be reached.</li>
       <li><strong>Images and names.</strong> Game titles, images, descriptions and scores belong to their owners and are shown only to identify each game.</li>
-      <li><strong>Privacy.</strong> This site has no accounts, ads or trackers of its own. The processor and the light or dark mode you choose are saved only in your browser. Screenshots and the live list load from Nintendo, Steam and GitHub.</li>
+      <li><strong>Privacy.</strong> This site has no accounts, ads or trackers of its own. The device and the light or dark mode you choose are saved only in your browser. Screenshots and the live list load from Nintendo, Steam and GitHub.</li>
     </ul>
   </section>
   <p id="frescura"></p>
@@ -111,6 +134,9 @@
 <script src="assets/comun.js"></script>
 <script src="assets/pruebas.js"></script>
 <script src="assets/ayuda.js"></script>
+<script src="assets/dispositivos.js"></script>
+<script src="data/probados.js"></script>
+<script src="assets/dispositivo.js"></script>
 <script src="assets/catalogo.js"></script>
 </body>
 </html>

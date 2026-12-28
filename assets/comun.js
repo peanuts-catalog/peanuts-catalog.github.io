@@ -29,31 +29,51 @@
 
   function norm(s) { return s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[™®©'’]/g, ''); }
 
+  // Fechas en inglés sin toLocaleDateString: la primera vez que se usa, un móvil lento tarda casi una décima de segundo.
+  var MESES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function fecha(d, corta) { d = new Date(d); return (corta ? MESES[d.getMonth()].slice(0, 3) : MESES[d.getMonth()]) + ' ' + d.getDate() + ', ' + d.getFullYear(); }
+
   function estado(e) {
     var x = ESTADOS[e] || ESTADOS.Untested;
     return h('span.estado.e-' + e, {}, h('span.icono', { 'aria-hidden': 'true' }, x.icono), x.nombre);
   }
 
-  function portada(url, nombre, ansiosa) {
+  // grande: la misma portada en más resolución, para donde se enseña a más de 168 px (medida). El navegador baja la que le hace falta.
+  // original: la de su web, por si falta la nuestra.
+  function portada(url, nombre, ansiosa, grande, medida, original) {
     var caja = h('div.portada');
     function sinImagen() { caja.replaceChildren(h('span.sin-portada', { 'aria-hidden': 'true' }, nombre)); }
     if (!url) { sinImagen(); return caja; }
     // "loading" va antes que "src": si no, algunos navegadores empiezan a bajar la imagen sin esperar.
-    var img = h('img', { loading: ansiosa ? 'eager' : 'lazy', decoding: 'async', width: 168, height: 168, alt: '', src: url });
-    img.addEventListener('error', sinImagen);
+    var img = h('img', { loading: ansiosa ? 'eager' : 'lazy', decoding: ansiosa ? 'sync' : 'async', fetchpriority: ansiosa ? 'high' : null, width: 168, height: 168, alt: '', sizes: grande ? medida : null, srcset: grande ? url + ' 168w, ' + grande + ' 360w' : null, src: url });
+    img.addEventListener('error', function () {
+      if (!original || original === url) { sinImagen(); return; }
+      img.removeAttribute('srcset'); img.src = original; original = '';
+    });
     caja.append(img);
     return caja;
   }
+
+  // La portada de 168 px. En lo publicado ya viene en j.p; al abrir la página desde la carpeta se pone aquí, porque
+  // descomprimir las originales, de 500 px, para enseñarlas a 80 hacía que el desplazamiento fuera a tirones.
+  function mini(j) { return CATALOGO.paginas || !j.p ? j.p : 'data/mini/' + j.id + '.webp'; }
 
   // Bajo la carátula: la nota de la prensa, siempre en tinta, y el estado, lo único con color.
   function tira(nota, e) {
     return h('div.tira', {}, nota ? h('span.nota', { title: 'Metascore' }, h('span.oculto', {}, 'Metascore '), String(nota)) : null, estado(e));
   }
 
+  // En lo publicado cada juego tiene su página, con vista previa al compartirla (scripts/sitio.mjs). Sin publicar,
+  // o si acaba de llegar por la lista en vivo, lo enseña game.html.
+  function enlace(j) { return CATALOGO.paginas && !j.nueva ? 'games/' + j.id + '/' : 'game.html?id=' + j.id; }
+
   function tarjeta(j) {
-    return h('a.tarjeta', { href: 'game.html?id=' + j.id },
+    return h('a.tarjeta', { href: enlace(j) },
       portada(j.p, j.n), tira(j.m, j.e), h('h3', {}, j.n), h('p.tipo', {}, j.s || 'Type unknown'));
   }
+
+  // Lo que no hace falta para ver la página espera a que haya cargado.
+  function cargada() { return new Promise(function (r) { if (document.readyState === 'complete') r(); else addEventListener('load', function () { setTimeout(r); }); }); }
 
   // Lista en vivo del README; se guarda 10 minutos para no pedirla en cada página.
   function enVivo() {
@@ -61,7 +81,7 @@
       var g = JSON.parse(sessionStorage.getItem('lista'));
       if (g && Date.now() - g.t < 600000) return Promise.resolve(g.j);
     } catch (e) { /* sin almacenamiento: se pide otra vez */ }
-    return fetch(ListaPeanuts.URL, { signal: AbortSignal.timeout(15000) }).then(function (r) {
+    return cargada().then(function () { return fetch(ListaPeanuts.URL, { signal: AbortSignal.timeout(15000) }); }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.text();
     }).then(function (t) {
@@ -72,5 +92,22 @@
     });
   }
 
-  raiz.Comun = { ESTADOS: ESTADOS, h: h, norm: norm, tira: tira, estado: estado, portada: portada, tarjeta: tarjeta, enVivo: enVivo };
+  // Al abrir un juego o volver a la lista se nota al momento: gira una rueda en su portada y avanza una barra arriba.
+  // La página que se abre sigue con la barra hasta que se pinta (estilos.css).
+  if (typeof document !== 'undefined') {
+    var fin, quitar = function () {
+      clearTimeout(fin); document.documentElement.classList.remove('cargando');
+      document.querySelectorAll('.abriendo').forEach(function (a) { a.classList.remove('abriendo'); });
+    };
+    addEventListener('click', function (e) { // el último en enterarse, por si alguien anuló el clic
+      var a = e.target.closest && e.target.closest('a.fila, a.carta, a.breve, #volver, .marca');
+      if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      quitar();
+      a.classList.add('abriendo'); document.documentElement.classList.add('cargando');
+      fin = setTimeout(quitar, 10000); // si se cancela la carga, no se queda girando
+    });
+    addEventListener('pageshow', quitar); // al volver atrás, la página puede venir tal como se dejó
+  }
+
+  raiz.Comun = { enlace: enlace, fecha: fecha, ESTADOS: ESTADOS, h: h, norm: norm, tira: tira, estado: estado, portada: portada, mini: mini, tarjeta: tarjeta, enVivo: enVivo };
 })(window);

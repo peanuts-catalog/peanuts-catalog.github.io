@@ -46,6 +46,7 @@ jobs:
         run: |
           cp data/catalogo.js "$RUNNER_TEMP/anterior.js"
           node --max-old-space-size=6000 scripts/actualizar.mjs --notas=60
+          node scripts/probados.mjs
           node scripts/miniaturas.mjs
           if [ "$ACEPTAR_BAJADA" = true ]; then node scripts/comprobar.mjs; else node scripts/comprobar.mjs "$RUNNER_TEMP/anterior.js"; fi
         env:
