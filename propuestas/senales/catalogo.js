@@ -41,7 +41,7 @@
     ['e', 'g', 'english', 'web'].forEach(function (k) { f[k].forEach(function (v) { q.append(k, v); }); });
     CAMPOS.forEach(function (k) { if (f[k]) q.set(k, f[k]); });
     var s = q.toString() ? '?' + q : '';
-    try { history.replaceState(null, '', location.pathname + s); sessionStorage.setItem('volver', s); } catch (e) { /* file:// en algunos navegadores */ }
+    try { if (location.search !== s) history.replaceState(null, '', location.pathname + s); sessionStorage.setItem('volver', s); } catch (e) { /* file:// en algunos navegadores */ }
   }
 
   // Con un procesador elegido: los probados en él y, en un grupo aparte, los que se deducen de uno más lento.
@@ -165,15 +165,29 @@
     try { if (f.gpu) localStorage.setItem('gpu', f.gpu); else if (tocada) localStorage.removeItem('gpu'); } catch (e) { /* sin almacenamiento */ }
   }
 
+  // Si la lista cambia entre que se aprieta y se suelta sobre un juego, el navegador descarta el clic.
+  // Lo que llega solo (la búsqueda y la lista en vivo) espera a que se suelte.
+  var pulsando = false, falta = false;
+  function repintar() { if (pulsando) falta = true; else pintar(); }
+  function soltar() {
+    if (!pulsando) return;
+    setTimeout(function () { pulsando = false; if (falta) { falta = false; pintar(); } }, 50); // después del clic
+  }
+  rejilla.addEventListener('pointerdown', function () { pulsando = true; });
+  document.addEventListener('pointerup', soltar);
+  document.addEventListener('pointercancel', soltar);
+  rejilla.addEventListener('click', function () { if (falta) escribirURL(filtros()); }); // para volver a la misma búsqueda
+
   function limpiar() {
     var orden = $('orden').value;
     form.reset(); $('orden').value = orden; pintar();
   }
   $('gpu').addEventListener('change', function () { tocada = true; });
-  form.addEventListener('change', pintar);
+  // El buscador ya avisa con cada letra: su "change" llega al pulsar un juego y repintaría en mitad del clic.
+  form.addEventListener('change', function (e) { if (e.target !== $('q')) pintar(); });
   form.addEventListener('submit', function (e) { e.preventDefault(); panel(false); });
   var espera;
-  $('q').addEventListener('input', function () { clearTimeout(espera); espera = setTimeout(pintar, 120); });
+  $('q').addEventListener('input', function () { clearTimeout(espera); espera = setTimeout(repintar, 120); });
   document.querySelectorAll('.limpiar').forEach(function (b) { b.addEventListener('click', limpiar); });
 
   function panel(abierto) {
@@ -200,7 +214,7 @@
       if (j.e !== v.estado) { j.e = v.estado; tarjetas.clear(); cambios++; }
       return j;
     });
-    if (nuevos || cambios || juegos.length !== antes.size) pintar();
+    if (nuevos || cambios || juegos.length !== antes.size) repintar();
     $('frescura').textContent = 'List and compatibility checked just now. Game details from ' + dia + '.';
   }).catch(function () {
     $('frescura').textContent = 'The live list could not be checked. Data from ' + dia + '.';
