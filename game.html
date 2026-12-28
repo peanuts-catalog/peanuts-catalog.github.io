@@ -2,12 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<base href="../../">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Game · Peanuts Catalog</title>
 <link rel="icon" href="assets/icono.svg" type="image/svg+xml">
-<script src="propuestas/senales/tema.js"></script>
-<link rel="stylesheet" href="propuestas/senales/estilos.css">
+<script src="assets/tema.js"></script>
+<link rel="stylesheet" href="assets/estilos.css">
 <script>
 // Pide ya los datos de este juego, sin esperar a los demás archivos.
 (function () { var m = /[?&]id=([0-9A-Fa-f]{16})(&|$)/.exec(location.search); if (!m) return; var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = 'data/juegos/' + m[1].toUpperCase() + '.js'; document.head.append(l); })();
@@ -76,8 +75,8 @@
 <script src="assets/lista.js"></script>
 <script src="data/catalogo.js"></script>
 <script src="assets/comun.js"></script>
-<script src="propuestas/senales/pruebas.js"></script>
-<script src="propuestas/senales/ayuda.js"></script>
-<script src="propuestas/senales/ficha.js"></script>
+<script src="assets/pruebas.js"></script>
+<script src="assets/ayuda.js"></script>
+<script src="assets/ficha.js"></script>
 </body>
 </html>

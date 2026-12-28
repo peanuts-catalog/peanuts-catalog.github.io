@@ -1,14 +1,10 @@
 #!/usr/bin/env node
-// Prepara en _site/ solo lo que se publica: el diseño elegido en config/sitio.json y los datos.
+// Prepara en _site/ solo lo que se publica: las páginas y los datos.
 //   node scripts/sitio.mjs
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
-const { diseno } = JSON.parse(await readFile('config/sitio.json', 'utf8'));
-const DISENOS = (await readdir('propuestas', { withFileTypes: true })).filter(d => d.isDirectory()).map(d => d.name);
-if (!DISENOS.includes(diseno)) throw new Error(`config/sitio.json: "${diseno}" no es un diseño. Los que hay: ${DISENOS.join(', ')}`);
-
 await rm('_site', { recursive: true, force: true });
 await mkdir('_site/data', { recursive: true });
 await cp('assets', '_site/assets', { recursive: true });
@@ -28,15 +24,9 @@ await pasar('data/catalogo.js', 'CATALOGO', c => c.juegos.forEach(j => { j.p = p
 await mkdir('_site/data/juegos');
 await Promise.all((await readdir('data/juegos')).map(a => pasar(`data/juegos/${a}`, 'FICHA', f => { f.portada = pequena(f.id, f.portada); })));
 
-// El diseño vive dos carpetas más abajo (de ahí su <base>): aquí pasa a la raíz.
 for (const pagina of ['index.html', 'game.html']) {
-  const html = (await readFile(`propuestas/${diseno}/${pagina}`, 'utf8'))
-    .replace(/<base href="\.\.\/\.\.\/">\r?\n/, '');
-  const locales = [...html.matchAll(/(?:src|href)="((?:assets|data|propuestas)\/[^"]+)"/g)].map(m => m[1]);
-  for (const r of locales.filter(r => r.startsWith('propuestas/'))) await cp(r, `_site/${r.replace('propuestas/', 'diseno/')}`);
-  const final = html.replaceAll('"propuestas/', '"diseno/');
-  if (/<base |propuestas\//.test(final)) throw new Error(`${pagina}: quedan restos de la carpeta de propuestas`);
-  for (const r of locales) await readFile(`_site/${r.replace('propuestas/', 'diseno/')}`); // falla si falta un archivo
-  await writeFile(`_site/${pagina}`, final);
+  const html = await readFile(pagina, 'utf8');
+  for (const [, r] of html.matchAll(/(?:src|href)="((?:assets|data)\/[^"]+)"/g)) await readFile(`_site/${r}`); // falla si falta un archivo
+  await writeFile(`_site/${pagina}`, html);
 }
-console.log(`Sitio listo en _site/ con el diseño "${diseno}"`);
+console.log('Sitio listo en _site/');

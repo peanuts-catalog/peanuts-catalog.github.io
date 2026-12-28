@@ -5,12 +5,6 @@ node_modules/
 
 # Solo en el PC del autor: notas de trabajo, capturas y los diseños que se descartaron
 /capturas/
+/descartados/
 /docs/
 /.better-web-ui.md
-/index.html
-/game.html
-/assets/estilos.css
-/assets/catalogo.js
-/assets/ficha.js
-/propuestas/*
-!/propuestas/senales/

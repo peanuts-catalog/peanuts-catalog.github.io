@@ -40,7 +40,7 @@ npm run build      # puts the site in _site/, exactly as it is published
 
 To try a code change without downloading everything again, run `node scripts/actualizar.mjs --rapido`.
 
-The pages, styles and scripts of the site are in `propuestas/senales/`, and the pieces they share with the data are in `assets/`. You can also open `propuestas/senales/index.html` with a double click, without building.
+The styles and scripts of the site are in `assets/`. You can also open `index.html` with a double click, without building.
 
 ## Updates and publishing
 
@@ -76,7 +76,7 @@ Entries in the last two files stop applying if the note changes, and the script 
 
 ## “Works for players”
 
-This group belongs to this site, not to peanuts-kits. It holds games that are officially Experimental but work (Perfect or Playable) for more than half of their players on peanuts-native.dev. When a processor is chosen, only players with that processor count. The game page still shows the official status. The rule is `funciona()` in `propuestas/senales/pruebas.js`.
+This group belongs to this site, not to peanuts-kits. It holds games that are officially Experimental but work (Perfect or Playable) for more than half of their players on peanuts-native.dev. When a processor is chosen, only players with that processor count. The game page still shows the official status. The rule is `funciona()` in `assets/pruebas.js`.
 
 ## Credits
 
