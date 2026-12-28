@@ -1,0 +1,21 @@
+[
+  {"id":"01000EA014150000","juego":"FINAL FANTASY (Pixel Remaster)","gpu":"Adreno 740","nota":"Short sessions without crash, but graphical glitches; how far is not said."},
+  {"id":"0100316025376000","juego":"Dome Keeper","gpu":"Adreno 740","nota":"The keeper, the dome and other sprites are missing on the loadout screen. Not played further. Use Turnip."},
+  {"id":"01003D100E9C6000","juego":"The Witcher 3: Wild Hunt - Complete Edition","gpu":"Adreno 740","nota":"Opening at about 38 fps with wrong shading: hair flat white, body nearly black."},
+  {"id":"01003DC0144B6000","juego":"Outer Wilds","gpu":"Adreno 830","nota":"Short run without a crash. Title screen colours are wrong."},
+  {"id":"01004BD017080000","juego":"Suikoden I&II HD Remaster","gpu":"Adreno 740","nota":"Runs at 30 fps, but text flickers in menus and settings."},
+  {"id":"010051F0207B2000","juego":"Tomodachi Life: Living the Dream","gpu":"Adreno 740","nota":"Mii model empty in the creator before a fix; not retested on this device."},
+  {"id":"0100563010E0C000","juego":"WarioWare: Get It Together!","gpu":"Adreno 740","nota":"No crash, but about 41 fps instead of 60. How far it was played is not stated."},
+  {"id":"01006A800016E000","juego":"Super Smash Bros. Ultimate","gpu":"Adreno 740","nota":"PurpleVK build: one crash after DLC unlocks and Challenges board; next launch ran 80 s at 60 fps, cause open."},
+  {"id":"01006F8002326000","juego":"Animal Crossing: New Horizons","gpu":"Adreno 740","nota":"[build-log-01006F8002326000-20261225-095627-ec40818fd98244999e6da73dd0e84d5b.zip]( Not sure what else to provide lmk. Game crashes in specific areas like the top beach e"},
+  {"id":"010089B01AB44000","juego":"SPY×ANYA: Operation Memories","gpu":"Adreno 740","nota":"Characters drew as dark silhouettes with only their eyes."},
+  {"id":"010089B01AB44000","juego":"SPY×ANYA: Operation Memories","gpu":"Adreno 740","nota":"From the dash tutorial on, newly shown text loses letters."},
+  {"id":"0100965017338000","juego":"Super Mario Party Jamboree","gpu":"Adreno 830","nota":"The resolution drops significantly and automatically; in the \"balloon\" selection menu, the game freezes when the camera is turned to the right or left. Please help"},
+  {"id":"0100B36008F90000","juego":"INAZUMA ELEVEN: Victory Road","gpu":"","nota":"School scene was washed out white; fixed in the host, fix not confirmed on this driver."},
+  {"id":"0100BB8017F24000","juego":"Teenage Mutant Ninja Turtles: Shredder's Revenge","gpu":"Adreno 830","nota":"Picture was black until shaders were added; no run yet confirms the fix."},
+  {"id":"0100C49025D3E000","juego":"EA Sports FC 27","gpu":"","nota":"Connecting a second controller ended the game; fix not yet rerun on a phone."},
+  {"id":"0100C9302832C000","juego":"K-Pop Rising - Dream to Shine","gpu":"Adreno 740","nota":"Reached a fresh game; black patches on the opening stage."},
+  {"id":"0100C99024EDE000","juego":"Mega Man Star Force Legacy Collection","gpu":"Adreno 740","nota":"3D background stays black behind the menus on the system driver. Use Turnip."},
+  {"id":"0100D7C01F254000","juego":"DRAGON QUEST I & II HD-2D Remake","gpu":"Adreno 740","nota":"Launches, but the scene is severely overexposed. Use Turnip."},
+  {"id":"0100DA201EBF8000","juego":"Disney Epic Mickey: Rebrushed","gpu":"Adreno 740","nota":"Crashed about 4 minutes in, during the opening cutscenes: SIGSEGV (read of 0xa8) at vulkan.adreno.so+0x1ed124. 32 fps average (30 fps cutscenes). One run only; gameplay not reached on this driver."}
+]

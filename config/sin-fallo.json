@@ -1,0 +1,4 @@
+[
+  { "id": "010029A0250DE000", "juego": "Dark Auction", "gpu": "Adreno 740", "nota": "Carried over from README.md: 8.5 minutes in the entrance hall at 60.0 fps on test app of dev a046ee3ef; wider progression not yet tested." },
+  { "id": "0100A9D01C446000", "juego": "DRAGON QUEST VII Reimagined", "gpu": "Adreno 750", "nota": "From igawa6/peanuts-native#1566: Runs well at its own 30 fps, no crash and no wrong picture. How far it was played is not said." }
+]

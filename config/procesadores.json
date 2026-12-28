@@ -1,0 +1,23 @@
+{
+  "Adreno 740": { "p": 213, "n": "Snapdragon 8 Gen 2", "d": ["AYN Thor", "AYN Odin 2", "Retroid Pocket 6", "Retroid Pocket Nova"], "chips": ["Snapdragon 8 Gen 2"] },
+  "Adreno 830": { "p": 355, "n": "Snapdragon 8 Elite", "d": ["AYN Odin 3", "Galaxy S25 Ultra"], "chips": ["Snapdragon 8 Elite"] },
+  "Adreno 750": { "p": 247, "n": "Snapdragon 8 Gen 3", "d": ["AYANEO Pocket S2", "Galaxy S24 Ultra", "OnePlus 13R"], "chips": ["Snapdragon 8 Gen 3"] },
+  "Adreno 650": { "p": 88, "n": "Snapdragon 865 / 870", "d": ["Retroid Pocket 5", "Retroid Pocket Flip 2", "AYN Thor Lite", "POCO F3"], "chips": ["Snapdragon 865 / 865+", "Snapdragon 870"] },
+  "Adreno 735": { "p": 176, "n": "Snapdragon G2 Gen 2 / 8s Gen 3", "d": ["Retroid Pocket G2", "POCO F6"], "chips": ["Snapdragon 8s Gen 3", "Snapdragon G2 Gen 2"] },
+  "Adreno 722": { "p": 124, "n": "Qualcomm Q-7790 / Snapdragon 7 Gen 4", "d": ["Retroid Pocket Duo"], "chips": ["Snapdragon 7 Gen 4"], "otros": ["Retroid Pocket Duo"] },
+  "Adreno 825": { "p": 254, "n": "Snapdragon 8s Gen 4", "d": ["POCO F7"], "chips": ["Snapdragon 8s Gen 4"], "otros": ["POCO F7", "POCO F7 8s Gen 4", "POCO F7 (Snapdragon 8s Gen 4)"] },
+  "Adreno 840": { "p": 399, "n": "Snapdragon 8 Elite Gen 5", "d": ["Galaxy Z Fold 8", "Legion Y700 Gen 5"], "chips": ["Snapdragon 8 Elite Gen 5"] },
+  "Adreno 829": { "p": 294, "n": "Snapdragon 8 Gen 5", "d": ["Motorola Signature"], "chips": ["Snapdragon 8 Gen 5"] },
+  "Adreno 730": { "p": 143, "n": "Snapdragon 8 Gen 1 / 8+ Gen 1", "d": ["Galaxy Tab S8+", "POCO F4 GT"], "chips": ["Snapdragon 8 Gen 1", "Snapdragon 8+ Gen 1"] },
+  "Adreno 732": { "p": 191, "n": "Snapdragon 7+ Gen 3", "d": ["Xiaomi Pad 7"], "chips": ["Snapdragon 7+ Gen 3"] },
+  "Adreno 725": { "p": 137, "n": "Snapdragon 7+ Gen 2", "d": ["POCO F5"], "chips": ["Snapdragon 7+ Gen 2"] },
+  "Adreno 720": { "p": 84, "n": "Snapdragon 7 Gen 3", "d": [], "chips": ["Snapdragon 7 Gen 3"] },
+  "Adreno 810": { "p": 62, "n": "Snapdragon 7s Gen 3 / 7s Gen 4 / 6 Gen 4", "d": [], "chips": ["Snapdragon 7s Gen 3", "Snapdragon 7s Gen 4", "Snapdragon 6 Gen 4"] },
+  "Adreno 710": { "p": 53, "n": "Snapdragon 7s Gen 2 / 6 Gen 3 / 6 Gen 1", "d": [], "chips": ["Snapdragon 7s Gen 2", "Snapdragon 6 Gen 3", "Snapdragon 6 Gen 1"] },
+  "Adreno 660": { "p": 95, "n": "Snapdragon 888", "d": [], "chips": ["Snapdragon 888", "Snapdragon 888 / 888+"] },
+  "Adreno 644": { "p": 65, "n": "Snapdragon 7 Gen 1", "d": [], "chips": ["Snapdragon 7 Gen 1"] },
+  "Adreno 619": { "p": 34, "n": "Snapdragon 695 and similar", "d": ["moto g34 5G"], "chips": ["Snapdragon 695"] },
+  "Mali-G720": { "p": 187, "n": "Mali-G720", "d": ["POCO X7 Pro"], "chips": [], "otros": ["POCO X7 Pro"] },
+  "Mali-G615": { "p": 56, "n": "Mali-G615", "d": [], "chips": [] },
+  "Xclipse 540": { "p": 85, "n": "Xclipse 540", "d": ["Galaxy A56"], "chips": [], "otros": ["Samsung Galaxy A56"] }
+}

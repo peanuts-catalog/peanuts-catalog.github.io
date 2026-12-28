@@ -1,0 +1,79 @@
+name: Actualizar y publicar
+
+on:
+  schedule:
+    # Cada día a las 07:17 UTC. GitHub puede retrasarlo; a en punto es cuando más carga tiene.
+    - cron: '17 7 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      aceptar_bajada:
+        description: Publicar aunque los datos nuevos traigan bastante menos información
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # Copia de las descargas grandes, por si una fuente no responde hoy.
+      - uses: actions/cache@v6
+        with:
+          path: .cache
+          key: descargas-${{ github.run_id }}
+          restore-keys: descargas-
+      # Con cada push solo se rehace la página; los datos se descargan una vez al día o al lanzarlo a mano.
+      - name: Actualizar datos
+        if: github.event_name != 'push'
+        run: |
+          cp data/catalogo.js "$RUNNER_TEMP/anterior.js"
+          node --max-old-space-size=6000 scripts/actualizar.mjs --notas=60
+          if [ "$ACEPTAR_BAJADA" = true ]; then node scripts/comprobar.mjs; else node scripts/comprobar.mjs "$RUNNER_TEMP/anterior.js"; fi
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ACEPTAR_BAJADA: ${{ inputs.aceptar_bajada }}
+      - name: Preparar sitio
+        run: node scripts/sitio.mjs
+      - name: Guardar datos
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "Datos del $(date -u +%F)"
+          git pull --rebase
+          git push
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  publicar:
+    needs: datos
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v6
+      - id: pages
+        uses: actions/deploy-pages@v5

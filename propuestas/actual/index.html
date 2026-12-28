@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peanuts Catalog: games for Peanuts Native</title>
+<meta name="description" content="Every game with a kit for Peanuts Native: what it is like, how it scores and whether it runs on Android.">
+<meta name="theme-color" content="#ffc91f">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@900&family=Sofia+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#rejilla">Skip to the games</a>
+<header class="portadilla">
+  <h1>Peanuts Catalog</h1>
+  <p>What each game is like, how it scores and whether it runs on Android with Peanuts Native. <span id="resumen"></span></p>
+</header>
+<div class="busqueda" role="search">
+  <input id="q" type="search" placeholder="Zelda, turn-based, horror…" aria-label="Search by name or type of game" autocomplete="off">
+  <button id="abrir" class="boton" type="button" aria-expanded="false" aria-controls="filtros">Filters</button>
+</div>
+<main class="catalogo">
+  <div id="velo"></div>
+  <form id="filtros" aria-label="Filters">
+    <div class="titulo-panel"><h2>Filters</h2><button id="cerrar" class="boton" type="button">Close</button></div>
+    <fieldset><legend>Does it run on Android?</legend><div id="estados"></div>
+      <label class="opcion aparte"><input type="checkbox" name="web" value="1"><span>“Perfect” according to players on peanuts-native.dev</span></label></fieldset>
+    <fieldset><legend>Type of game</legend><div id="generos"></div></fieldset>
+    <fieldset class="selectores"><legend>More details</legend>
+      <label>Players<select name="players"><option value="">Any</option><option value="2">2 or more</option><option value="4">4 or more</option></select></label>
+      <label>Metascore<select name="score"><option value="">Any</option><option value="90">90 or more</option><option value="80">80 or more</option><option value="70">70 or more</option></select></label>
+      <label>Difficulty<select name="difficulty"><option value="">Any</option><option value="easy">Accessible</option><option value="hard">Demanding</option></select></label>
+      <label class="opcion"><input type="checkbox" name="english" value="1"><span>With English text</span></label>
+    </fieldset>
+    <button class="boton limpiar" type="button" hidden>Clear filters</button>
+    <button class="boton principal-movil" type="submit">Show games</button>
+  </form>
+  <section class="resultados" aria-label="Games">
+    <div class="orden"><p id="cuenta" role="status"></p>
+      <label><span class="orden-texto">Sort by </span><select id="orden"><option value="">Critic score</option><option value="players">Player score</option><option value="compatibility">Compatibility</option><option value="date">Newest</option><option value="name">Name</option></select></label></div>
+    <div id="rejilla" tabindex="-1"></div>
+    <div id="vacio" class="vacio" hidden><p>No game matches all of that at once</p><button class="boton limpiar" type="button">Clear filters</button></div>
+    <noscript><p>This page needs JavaScript to show the catalog.</p></noscript>
+  </section>
+</main>
+<footer class="pie-pagina">
+  <p id="frescura"></p>
+  <p>List: <a href="https://github.com/davdxpx/peanuts-kits">peanuts-kits</a>. Reports: peanuts-kits and <a href="https://peanuts-native.dev/games">peanuts-native.dev</a>. Game details: Nintendo, titledb, Steam and Metacritic. Unofficial project, not affiliated with Nintendo or Peanuts Native. Images and texts belong to their owners. There are no games to download here: you need your own copy.</p>
+</footer>
+<script src="assets/lista.js"></script>
+<script src="data/catalogo.js"></script>
+<script src="assets/comun.js"></script>
+<script src="assets/catalogo.js"></script>
+<script src="propuestas/selector.js" data-v="actual"></script>
+</body>
+</html>
