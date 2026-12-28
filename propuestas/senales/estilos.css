@@ -13,7 +13,7 @@
 @font-face { font-family: "Barlow provisional"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Roboto-Regular"); size-adjust: 96.1%; ascent-override: 104.1%; descent-override: 20.8%; line-gap-override: 0%; }
 @font-face { font-family: "Barlow provisional"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 92.0%; ascent-override: 108.7%; descent-override: 21.7%; line-gap-override: 0%; }
 :root {
-  color-scheme: light dark;
+  color-scheme: light dark; /* tema.js lo fija en uno de los dos */
   --papel: light-dark(#fff, #14171c); --papel-2: light-dark(#eceef2, #1f242b); --linea: light-dark(#cfd3da, #373d47);
   --tinta: light-dark(#14171c, #f1f3f5); --tinta-2: light-dark(#4d535e, #b3b9c4); --sobre-tinta: light-dark(#fff, #14171c);
   --titulos: "Barlow Condensed", "Barlow Condensed provisional", "Arial Narrow", "Roboto Condensed", sans-serif; --cuerpo: "Barlow", "Barlow provisional", "Segoe UI", system-ui, sans-serif;
@@ -60,10 +60,18 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px;
 @media (hover: hover) { .boton:hover { background: var(--tinta); color: var(--sobre-tinta); } }
 
 /* Catálogo: primero el tablero de estados */
+/* Botón de modo: enseña el modo al que se cambia. Sin JavaScript no sirve, así que no aparece */
+:root[data-modo=light] { color-scheme: light; } :root[data-modo=dark] { color-scheme: dark; }
+:root[data-modo=light] .a-claro, :root[data-modo=dark] .a-oscuro, :root:not([data-modo]) .modo { display: none; }
+.modo { gap: .5rem; flex: none; min-width: 46px; }
+@media (max-width: 859px) { .modo { padding: 0; } .modo span, .barra .resto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+@media (min-width: 480px) { .barra .resto { position: static; width: auto; height: auto; clip-path: none; overflow: visible; } }
+
 .portadilla { padding: clamp(1.25rem, 3vw, 2.25rem) var(--margen) 1.25rem; display: grid; gap: .5rem 3rem; }
 .portadilla h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: .95; }
 .portadilla p { font-size: 1.1875rem; line-height: 1.4; max-width: 52ch; }
-@media (min-width: 860px) { .portadilla { grid-template-columns: auto minmax(0, 1fr); align-items: end; } .portadilla p { justify-self: end; } }
+@media (max-width: 859px) { .portadilla { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 1rem; } .portadilla h1 { font-size: clamp(2.1rem, 10.5vw, 2.5rem); } .portadilla p { grid-area: 2 / 1 / auto / -1; } }
+@media (min-width: 860px) { .portadilla { grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; } .portadilla p { justify-self: end; } }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .tablero { padding-inline: var(--margen); }
 /* Siete cuadros. Los propios del procesador (problemas, estimados) van en franjas finas; el último, solo cuando no cabe en la fila */
@@ -193,6 +201,8 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 /* Ficha */
 .barra { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 60px; padding-inline: var(--margen); }
+.barra #volver { margin-left: auto; } .barra .marca { white-space: nowrap; }
+@media (max-width: 400px) { .barra { gap: .75rem; } }
 .barra a { display: inline-flex; align-items: center; min-height: 44px; }
 .marca { font: 700 1.75rem/1 var(--titulos); text-decoration: none; }
 #ficha { min-height: 70vh; }

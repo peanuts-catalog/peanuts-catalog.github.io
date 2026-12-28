@@ -1,4 +1,4 @@
-// Catálogo con la compatibilidad por delante. Parte de assets/catalogo.js.
+// Catálogo con la compatibilidad por delante.
 (function () {
   'use strict';
   var h = Comun.h, $ = function (id) { return document.getElementById(id); };

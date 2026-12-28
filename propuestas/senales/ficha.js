@@ -1,4 +1,4 @@
-// Ficha con la compatibilidad por delante. Parte de assets/ficha.js.
+// Ficha con la compatibilidad por delante.
 (function () {
   'use strict';
   var h = Comun.h, raiz = document.getElementById('ficha');

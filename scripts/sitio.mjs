@@ -28,14 +28,14 @@ await pasar('data/catalogo.js', 'CATALOGO', c => c.juegos.forEach(j => { j.p = p
 await mkdir('_site/data/juegos');
 await Promise.all((await readdir('data/juegos')).map(a => pasar(`data/juegos/${a}`, 'FICHA', f => { f.portada = pequena(f.id, f.portada); })));
 
-// Las propuestas viven dos carpetas más abajo y llevan la barra para compararlas: aquí pasan a la raíz y sin barra.
+// El diseño vive dos carpetas más abajo (de ahí su <base>): aquí pasa a la raíz.
 for (const pagina of ['index.html', 'game.html']) {
   const html = (await readFile(`propuestas/${diseno}/${pagina}`, 'utf8'))
-    .replace(/<base href="\.\.\/\.\.\/">\r?\n/, '').replace(/<script src="propuestas\/selector\.js"[^>]*><\/script>\r?\n/, '');
+    .replace(/<base href="\.\.\/\.\.\/">\r?\n/, '');
   const locales = [...html.matchAll(/(?:src|href)="((?:assets|data|propuestas)\/[^"]+)"/g)].map(m => m[1]);
   for (const r of locales.filter(r => r.startsWith('propuestas/'))) await cp(r, `_site/${r.replace('propuestas/', 'diseno/')}`);
   const final = html.replaceAll('"propuestas/', '"diseno/');
-  if (/<base |selector\.js|propuestas\//.test(final)) throw new Error(`${pagina}: quedan restos de la carpeta de propuestas`);
+  if (/<base |propuestas\//.test(final)) throw new Error(`${pagina}: quedan restos de la carpeta de propuestas`);
   for (const r of locales) await readFile(`_site/${r.replace('propuestas/', 'diseno/')}`); // falla si falta un archivo
   await writeFile(`_site/${pagina}`, final);
 }

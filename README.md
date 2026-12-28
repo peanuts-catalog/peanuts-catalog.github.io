@@ -7,6 +7,8 @@ A static site with every game in [peanuts-kits](https://github.com/davdxpx/peanu
 - `index.html`: the catalog, with search and filters.
 - `game.html?id=<Title ID>`: one page per game.
 
+Both follow the light or dark mode of the device, and a button switches between them.
+
 This is an unofficial fan project. It is not affiliated with Peanuts Native or Nintendo, and there are no games, keys or firmware here.
 
 ## How it works
@@ -38,7 +40,7 @@ npm run build      # puts the site in _site/, exactly as it is published
 
 To try a code change without downloading everything again, run `node scripts/actualizar.mjs --rapido`.
 
-`propuestas/` holds the designs that were compared. `config/sitio.json` says which one is published. Each one also opens with a double click on its `index.html`.
+The pages, styles and scripts of the site are in `propuestas/senales/`, and the pieces they share with the data are in `assets/`. You can also open `propuestas/senales/index.html` with a double click, without building.
 
 ## Updates and publishing
 
