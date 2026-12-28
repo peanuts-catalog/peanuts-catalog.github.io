@@ -109,13 +109,20 @@
     return [r.k === 1 ? RESULTADO[r.b][0] + ' in 1 ' + t : RESULTADO[r.b][0] + (soloInicio(r.b) ? ' in ' : ' at best in ') + r.k + ' ' + t + 's', j.e === 'Next' ? 'Not in the app yet' : 'No player reports'];
   }
 
+  // En cuántos procesadores hay pruebas, sin nombrarlos: con un nombre delante parecía que solo funcionaba en ese.
+  function dondeSeProbo(j, gpu) {
+    var g = j.r ? j.r.g : {}, enEste = Boolean(gpu && g[gpu]), n = Object.keys(g).length - (enEste ? 1 : 0);
+    if (!n) return '';
+    if (enEste) return 'Also tested on ' + n + ' more';
+    return (j.e === 'Untested' ? 'Tried by players on ' : 'Tested on ') + n + (gpu ? ' other' : '') + (n === 1 ? ' processor' : ' processors');
+  }
+
   function fila(j, gpu) {
-    function total(g) { return g === gpu ? 1e6 : j.r.g[g][1] + j.r.g[g][2]; }
-    var p = resumen(j, gpu), gpus = j.r ? Object.keys(j.r.g).sort(function (a, b) { return total(b) - total(a); }) : [];
+    var p = resumen(j, gpu);
     var est = estimado(j, gpu), mal = problemas(j, gpu);
     return h('a.fila', { href: 'game.html?id=' + j.id }, est ? placaEstimado() : mal ? placaProblemas() : funciona(j, gpu) ? placaFunciona() : Comun.estado(j.e), Comun.portada(j.p, j.n), h('h3', {}, j.n),
       h('p.prueba', {}, gpu && j.r && j.r.g[gpu] ? placa(junto(j.r.g[gpu])) : h('strong', {}, p[0]), p[1] ? h('span', {}, p[1]) : null),
-      h('p.gpus', {}, est ? enOtros(j) : mal ? Comun.ESTADOS[j.e].nombre + ' in general' : gpus.length ? procesador(gpus[0]) + (gpus.length > 1 ? ' and ' + (gpus.length - 1) + ' more' : '') : ''),
+      h('p.gpus', {}, est ? enOtros(j) : mal ? Comun.ESTADOS[j.e].nombre + ' in general' : dondeSeProbo(j, gpu)),
       h('p.alta' + (esNuevo(j.i) ? '.nueva' : ''), {}, j.i ? (esNuevo(j.i) ? 'New, added ' : 'Added ') + tiempo(j.i) + ' ago' : ''),
       h('p.tipo', {}, j.s || 'Type unknown'),
       h('p.critica', {}, j.m ? [h('b', {}, String(j.m)), h('span', {}, 'Metascore')] : ''));

@@ -244,6 +244,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .resultados.dos { row-gap: .5rem; }
 .fps { font-weight: 600; }
 .aviso { max-width: 75ch; margin-top: .75rem; padding: .8rem 1rem; border: 2px solid #ffb648; border-radius: 4px; line-height: 1.45; }
+.falta { margin-top: 1.25rem; max-width: 62ch; }
 .deduce { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px dashed var(--tinta-2); }
 .deduce dl { display: grid; gap: .75rem; margin-top: .75rem; }
 .deduce dl > div { display: grid; gap: .1rem 1rem; }

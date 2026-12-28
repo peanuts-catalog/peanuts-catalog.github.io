@@ -198,7 +198,9 @@
         var v = Pruebas.medidos(f.fps, x[0]);
         return h('li' + (x[0] === mia ? '.tuya' : ''), {}, Pruebas.placa(Pruebas.junto(x[1])), h('div', {}, h('strong', {}, nombre), x[0] === mia ? h('span.tuyo', {}, 'Yours') : null,
           v ? h('p.fps', {}, v) : null, h('p.tenue', {}, Pruebas.detalle(x[1], t))));
-      })), deducciones(f));
+      })),
+      f.estado === 'Next' || filas.some(function (x) { return x[0] === mia; }) ? null : h('p.falta', {}, h('strong', {}, 'Yours isn’t listed?'), ' Nobody has reported this game on it yet. That doesn’t mean it won’t run.'),
+      deducciones(f));
   }
 
   function elKit(f) {
