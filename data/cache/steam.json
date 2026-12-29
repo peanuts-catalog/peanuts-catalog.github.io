@@ -117,7 +117,8 @@
    4136,
    1698,
    1719,
-   1664
+   1664,
+   44868
   ],
   "creadores": [
    "CAPCOM Co., Ltd.",
@@ -238,7 +239,7 @@
    1663,
    4345,
    1774,
-   21978
+   3859
   ],
   "creadores": [
    "Creative Assembly",
@@ -254,7 +255,7 @@
    "Feral Interactive (Linux)"
   ],
   "positivas": 92,
-  "resenas": 49323,
+  "resenas": 49401,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/214490/header.jpg?t=1793034411"
  },
@@ -491,7 +492,7 @@
    "System Era Softworks"
   ],
   "positivas": 91,
-  "resenas": 121461,
+  "resenas": 121554,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/361420/9a8a3fd6647673e32beed65fb82347d195598712/header_alt_assets_0.jpg?t=1797445319"
  },
@@ -981,8 +982,8 @@
    1697,
    4182,
    4158,
-   1751,
    5613,
+   1751,
    1742,
    4166,
    1743,
@@ -1971,7 +1972,7 @@
    "Extremely OK Games, Ltd."
   ],
   "positivas": 97,
-  "resenas": 135783,
+  "resenas": 136314,
   "veredicto": "Overwhelmingly Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/504230/header.jpg?t=1714089525"
  },
@@ -2146,8 +2147,8 @@
    7702,
    17389,
    11014,
-   5030,
    31275,
+   5030,
    492,
    6815,
    1755,
@@ -2167,7 +2168,7 @@
    "Jump Over The Age"
   ],
   "positivas": 92,
-  "resenas": 8600,
+  "resenas": 8627,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1578650/header.jpg?t=1797545899"
  },
@@ -2247,7 +2248,7 @@
    "Blue Backpack"
   ],
   "positivas": 82,
-  "resenas": 3100,
+  "resenas": 3138,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2313700/header.jpg?t=1796380245"
  },
@@ -2336,8 +2337,8 @@
    "Hardsuit Labs",
    "Iron Galaxy Studios"
   ],
-  "positivas": 86,
-  "resenas": 4232,
+  "positivas": 85,
+  "resenas": 4257,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1378990/header.jpg?t=1755191015"
  },
@@ -2652,7 +2653,7 @@
    "Red Hook Studios"
   ],
   "positivas": 74,
-  "resenas": 24959,
+  "resenas": 24962,
   "veredicto": "Mostly Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1940340/header.jpg?t=1759351183"
  },
@@ -2960,7 +2961,7 @@
    "Media.Vision Inc."
   ],
   "positivas": 89,
-  "resenas": 16399,
+  "resenas": 16411,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1984270/723bccb3bf302c7c065201b578fbc7030b4e3c41/header.jpg?t=1790325181"
  },
@@ -3003,7 +3004,7 @@
    "CAPCOM Co., Ltd."
   ],
   "positivas": 93,
-  "resenas": 20315,
+  "resenas": 20462,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/631510/header.jpg?t=1790561218"
  },
@@ -3077,7 +3078,7 @@
    "Gameloft"
   ],
   "positivas": 92,
-  "resenas": 22931,
+  "resenas": 22954,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1401590/75d93354f2e88500f256a1cd75ef8c6d25591d14/header.jpg?t=1796825933"
  },
@@ -3194,7 +3195,7 @@
    "AdHoc Studio"
   ],
   "positivas": 97,
-  "resenas": 179269,
+  "resenas": 179883,
   "veredicto": "Overwhelmingly Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2592160/header.jpg?t=1796288533"
  },
@@ -3272,7 +3273,7 @@
    "Bippinbits"
   ],
   "positivas": 92,
-  "resenas": 20046,
+  "resenas": 20198,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1637320/334439c379674a719de3f12028f76977aeb176c6/header.jpg?t=1793963388"
  },
@@ -3476,8 +3477,8 @@
   "desarrolla": [
    "YUKE’S"
   ],
-  "positivas": 64,
-  "resenas": 162,
+  "positivas": 65,
+  "resenas": 166,
   "veredicto": "Mixed",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3012220/ac0ef70f2c173e927adf9584c56657f774de31b8/header.jpg?t=1788400187"
  },
@@ -3796,8 +3797,8 @@
    "Square Enix",
    "TOSE CO., LTD."
   ],
-  "positivas": 64,
-  "resenas": 770,
+  "positivas": 63,
+  "resenas": 779,
   "veredicto": "Mixed",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3681610/54837fa7088e8e51dcb4852f017cd14e3e68e6c3/header.jpg?t=1796736542"
  },
@@ -4236,7 +4237,7 @@
    "LEVEL5 Inc."
   ],
   "positivas": 91,
-  "resenas": 11853,
+  "resenas": 11854,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2993780/header.jpg?t=1749900924"
  },
@@ -4603,7 +4604,7 @@
    "Square Enix"
   ],
   "positivas": 91,
-  "resenas": 4766,
+  "resenas": 4789,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1173820/header.jpg?t=1773825867"
  },
@@ -5203,7 +5204,7 @@
    "Supergiant Games"
   ],
   "positivas": 97,
-  "resenas": 289570,
+  "resenas": 289804,
   "veredicto": "Overwhelmingly Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145360/header.jpg?t=1758127023"
  },
@@ -5242,7 +5243,7 @@
    "Supergiant Games"
   ],
   "positivas": 95,
-  "resenas": 117705,
+  "resenas": 117817,
   "veredicto": "Overwhelmingly Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/91ac334a2c137d08968ccc0bc474a02579602100/header.jpg?t=1779901265"
  },
@@ -5428,7 +5429,7 @@
    1664,
    1756,
    4342,
-   44868
+   5350
   ],
   "creadores": [
    "Avalanche Software",
@@ -5438,7 +5439,7 @@
    "Avalanche Software"
   ],
   "positivas": 89,
-  "resenas": 282142,
+  "resenas": 282266,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/be2971b1023bccb04f993887d70ef4d2060262cf/header.jpg?t=1790708992"
  },
@@ -5706,7 +5707,7 @@
    4434,
    3934,
    1254552,
-   44868
+   12095
   ],
   "creadores": [
    "LEVEL5 Inc.",
@@ -5716,7 +5717,7 @@
    "LEVEL5 Inc."
   ],
   "positivas": 88,
-  "resenas": 11330,
+  "resenas": 11339,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2799860/d7e5240b6182e4a085a365503b22aefd2e6ae6cf/header.jpg?t=1764296831"
  },
@@ -6189,7 +6190,7 @@
    "Coatsink"
   ],
   "positivas": 89,
-  "resenas": 33912,
+  "resenas": 34008,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/701160/d72cfd4ce3ae1d24e54bf05d6255d56b6e20d5b5/header.jpg?t=1796200664"
  },
@@ -6441,7 +6442,7 @@
    "Traveller's Tales"
   ],
   "positivas": 91,
-  "resenas": 7647,
+  "resenas": 7650,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578330/header.jpg?t=1780600124"
  },
@@ -6636,7 +6637,7 @@
    "Tarsier Studios"
   ],
   "positivas": 92,
-  "resenas": 51122,
+  "resenas": 51143,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/860510/header.jpg?t=1730127763"
  },
@@ -6885,7 +6886,7 @@
    "Re,AER"
   ],
   "positivas": 96,
-  "resenas": 31637,
+  "resenas": 31659,
   "veredicto": "Overwhelmingly Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3101040/header.jpg?t=1798311888"
  },
@@ -7388,7 +7389,7 @@
    "Double Eleven"
   ],
   "positivas": 64,
-  "resenas": 12111,
+  "resenas": 12193,
   "veredicto": "Mixed",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1912410/86cbba83c1aaffa0b0efa4197ce29c2264ea9dc2/header.jpg?t=1796114035"
  },
@@ -7466,7 +7467,7 @@
    "CAPCOM Co., Ltd."
   ],
   "positivas": 84,
-  "resenas": 82593,
+  "resenas": 82676,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1446780/header.jpg?t=1792548454"
  },
@@ -8150,7 +8151,7 @@
    "PlatinumGames Inc."
   ],
   "positivas": 88,
-  "resenas": 117389,
+  "resenas": 117494,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/524220/header.jpg?t=1796386144"
  },
@@ -8230,7 +8231,7 @@
    "PlatinumGames Inc."
   ],
   "positivas": 88,
-  "resenas": 117389,
+  "resenas": 117494,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/524220/header.jpg?t=1796386144"
  },
@@ -8818,7 +8819,7 @@
    "Mobius Digital"
   ],
   "positivas": 95,
-  "resenas": 92898,
+  "resenas": 93009,
   "veredicto": "Overwhelmingly Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/753640/079ae4a7ff4b5875adc5c63c4c0b84e5a3e6966b/header.jpg?t=1785424341"
  },
@@ -9015,8 +9016,8 @@
   "desarrolla": [
    "3DClouds"
   ],
-  "positivas": 65,
-  "resenas": 20,
+  "positivas": 61,
+  "resenas": 21,
   "veredicto": "Mixed",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3525790/22a983742995beba253cfd2910eaaaae937b193a/header.jpg?t=1795432935"
  },
@@ -9756,7 +9757,7 @@
    "Wishfully"
   ],
   "positivas": 93,
-  "resenas": 10099,
+  "resenas": 10224,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1608230/afc987687f2f80c5c4a93293f2f0f53a62032212/header.jpg?t=1772728759"
  },
@@ -9999,9 +10000,9 @@
    "LEVEL5 Inc."
   ],
   "positivas": 71,
-  "resenas": 646,
+  "resenas": 657,
   "veredicto": "Mostly Positive",
-  "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3384600/7ca8815e48a947c0b2890a56fb115f03d1cf02c9/header.jpg?t=1797579352"
+  "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3384600/7ca8815e48a947c0b2890a56fb115f03d1cf02c9/header.jpg?t=1798518470"
  },
  "01007BA01B9B2000": {
   "appid": 880940,
@@ -10425,7 +10426,7 @@
    "Capcom"
   ],
   "positivas": 77,
-  "resenas": 53347,
+  "resenas": 53478,
   "veredicto": "Mostly Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/header.jpg?t=1768960676"
  },
@@ -10591,8 +10592,8 @@
    5708,
    4172,
    4182,
-   5608,
    4085,
+   5608,
    6691,
    4325,
    4947
@@ -11049,7 +11050,7 @@
    "Sabotage Studio"
   ],
   "positivas": 87,
-  "resenas": 12441,
+  "resenas": 12463,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1244090/2e96ccd2714fafb5a8df7ddd97ff01fef2096b29/header.jpg?t=1796951944"
  },
@@ -11057,7 +11058,7 @@
   "appid": 2061250,
   "visto": 1798435381349,
   "nombre": "Shin chan: Me and the Professor on Summer Vacation The Endless Seven-Day Journey",
-  "resumen": "Shin chan: Summer Vacation Experience [/b]",
+  "resumen": "Shin chan: Summer Vacation Experience ",
   "etiquetas": [
    21,
    4166,
@@ -11366,7 +11367,7 @@
    "Firaxis Games"
   ],
   "positivas": 48,
-  "resenas": 46362,
+  "resenas": 46377,
   "veredicto": "Mixed",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1295660/header.jpg?t=1792718077"
  },
@@ -11523,7 +11524,7 @@
    "Friedemann"
   ],
   "positivas": 93,
-  "resenas": 7872,
+  "resenas": 7935,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3631290/e6717abc9fe7d15049543614ffd69317b9e1e4b4/header.jpg?t=1795178832"
  },
@@ -11601,7 +11602,7 @@
    "Sonic Team"
   ],
   "positivas": 92,
-  "resenas": 12574,
+  "resenas": 12632,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2486820/e7b86da4d077e016da7f888bb1618a9fce2159be/header_alt_assets_22.jpg?t=1797974667"
  },
@@ -11640,7 +11641,7 @@
    "SEGA"
   ],
   "positivas": 68,
-  "resenas": 3083,
+  "resenas": 3105,
   "veredicto": "Mixed",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2022670/header.jpg?t=1783397336"
  },
@@ -13761,7 +13762,7 @@
    "Telltale Games"
   ],
   "positivas": 97,
-  "resenas": 54466,
+  "resenas": 54491,
   "veredicto": "Overwhelmingly Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/207610/header.jpg?t=1729702559"
  },
@@ -14644,7 +14645,7 @@
    "Nippon Ichi Software, Inc."
   ],
   "positivas": 92,
-  "resenas": 906,
+  "resenas": 908,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3934250/249570c99b6528f64c49459f96311d4404667bca/header.jpg?t=1794364512"
  },
@@ -14999,9 +15000,9 @@
    4182,
    4166,
    1719,
-   9551,
    4434,
-   4175
+   9551,
+   12095
   ],
   "creadores": [
    "RGG Studio",
@@ -15011,7 +15012,7 @@
    "RGG Studio"
   ],
   "positivas": 83,
-  "resenas": 2400,
+  "resenas": 2544,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3717330/07bf98df23eb154febbf878a79ff02b915b6cc43/header.jpg?t=1796997636"
  },
@@ -15225,7 +15226,7 @@
    "peropero"
   ],
   "positivas": 91,
-  "resenas": 114201,
+  "resenas": 114207,
   "veredicto": "Very Positive",
   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/774171/header.jpg?t=1797229345"
  },
