@@ -8932,5 +8932,253 @@
   "fecha": "2018-10-05",
   "url": "https://www.metacritic.com/game/super-mario-party/",
   "visto": 1798441439843
+ },
+ "01007CD01FAE0000": {
+  "slug": "bakeru",
+  "nombre": "BAKERU",
+  "nota": 81,
+  "criticas": 20,
+  "usuarios": 7.5,
+  "votos": 32,
+  "genero": "3D Platformer",
+  "plataformas": [
+   "Nintendo Switch",
+   "PC"
+  ],
+  "fecha": "2024-09-03",
+  "url": "https://www.metacritic.com/game/bakeru/",
+  "visto": 1798643873582
+ },
+ "01006B7014156000": {
+  "slug": "final-fantasy-ii-pixel-remaster",
+  "nombre": "Final Fantasy II Pixel Remaster",
+  "nota": 77,
+  "criticas": 10,
+  "usuarios": 5.9,
+  "votos": 115,
+  "genero": "JRPG",
+  "plataformas": [
+   "PC",
+   "iOS (iPhone/iPad)",
+   "Nintendo Switch",
+   "PlayStation 4",
+   "Xbox Series X"
+  ],
+  "fecha": "2021-07-28",
+  "url": "https://www.metacritic.com/game/final-fantasy-ii-pixel-remaster/",
+  "visto": 1798643873582
+ },
+ "0100FA401961E000": {
+  "slug": "disney-illusion-island",
+  "nombre": "Disney Illusion Island",
+  "nota": 73,
+  "criticas": 74,
+  "usuarios": 6.4,
+  "votos": 85,
+  "genero": "Metroidvania",
+  "plataformas": [
+   "Nintendo Switch",
+   "PlayStation 5",
+   "Xbox Series X",
+   "PC"
+  ],
+  "fecha": "2023-07-28",
+  "url": "https://www.metacritic.com/game/disney-illusion-island/",
+  "visto": 1798643873582
+ },
+ "01002E2014158000": {
+  "slug": "final-fantasy-iii-pixel-remaster",
+  "nombre": "Final Fantasy III Pixel Remaster",
+  "nota": 79,
+  "criticas": 10,
+  "usuarios": 6.4,
+  "votos": 98,
+  "genero": "JRPG",
+  "plataformas": [
+   "iOS (iPhone/iPad)",
+   "PC",
+   "Nintendo Switch",
+   "PlayStation 4",
+   "Xbox Series X"
+  ],
+  "fecha": "2021-07-28",
+  "url": "https://www.metacritic.com/game/final-fantasy-iii-pixel-remaster/",
+  "visto": 1798643873582
+ },
+ "01004B301415A000": {
+  "slug": "final-fantasy-iv-pixel-remaster",
+  "nombre": "Final Fantasy IV Pixel Remaster",
+  "nota": 83,
+  "criticas": 9,
+  "usuarios": 8,
+  "votos": 105,
+  "genero": "JRPG",
+  "plataformas": [
+   "PC",
+   "iOS (iPhone/iPad)",
+   "Nintendo Switch",
+   "PlayStation 4",
+   "Xbox Series X"
+  ],
+  "fecha": "2021-09-08",
+  "url": "https://www.metacritic.com/game/final-fantasy-iv-pixel-remaster/",
+  "visto": 1798643873582
+ },
+ "01004C80299B6000": {
+  "slug": "look-outside",
+  "nombre": "Look Outside",
+  "nota": 83,
+  "criticas": 14,
+  "usuarios": 8.7,
+  "votos": 111,
+  "genero": "JRPG",
+  "plataformas": [
+   "PC",
+   "Nintendo Switch",
+   "PlayStation 5",
+   "PlayStation 4",
+   "Nintendo Switch 2"
+  ],
+  "fecha": "2025-03-21",
+  "url": "https://www.metacritic.com/game/look-outside/",
+  "visto": 1798643873582
+ },
+ "01003DA010E8A000": {
+  "slug": "miitopia",
+  "nombre": "Miitopia",
+  "nota": 71,
+  "criticas": 61,
+  "usuarios": 8.1,
+  "votos": 239,
+  "genero": "RPG",
+  "plataformas": [
+   "3DS",
+   "Nintendo Switch"
+  ],
+  "fecha": "2021-05-21",
+  "url": "https://www.metacritic.com/game/miitopia/",
+  "visto": 1798643873582
+ },
+ "010040601FFDE000": {
+  "slug": "mysims",
+  "nombre": "MySims",
+  "nota": 68,
+  "criticas": 38,
+  "usuarios": 6.9,
+  "votos": 33,
+  "genero": "Virtual Life",
+  "plataformas": [
+   "Wii",
+   "DS",
+   "PC",
+   "iOS (iPhone/iPad)"
+  ],
+  "fecha": "2007-09-18",
+  "url": "https://www.metacritic.com/game/mysims/",
+  "visto": 1798643873582
+ },
+ "0100C8B00C4AE000": {
+  "slug": "speedrunners",
+  "nombre": "SpeedRunners",
+  "nota": 84,
+  "criticas": 11,
+  "usuarios": null,
+  "votos": 0,
+  "genero": "2D Platformer",
+  "plataformas": [
+   "PC",
+   "Xbox One",
+   "PlayStation 4",
+   "Nintendo Switch"
+  ],
+  "fecha": "2016-04-19",
+  "url": "https://www.metacritic.com/game/speedrunners/",
+  "visto": 1798643873582
+ },
+ "0100E6701DF4E000": {
+  "slug": "ravenswatch",
+  "nombre": "Ravenswatch",
+  "nota": 84,
+  "criticas": 11,
+  "usuarios": 6.9,
+  "votos": 124,
+  "genero": "Roguelike",
+  "plataformas": [
+   "PlayStation 5",
+   "Xbox Series X",
+   "PC",
+   "Nintendo Switch",
+   "PlayStation 4",
+   "Xbox One",
+   "Nintendo Switch 2"
+  ],
+  "fecha": "2024-09-26",
+  "url": "https://www.metacritic.com/game/ravenswatch/",
+  "visto": 1798643873582
+ },
+ "010054400D2E6000": {
+  "slug": null,
+  "visto": 1798643873582
+ },
+ "01004CC023582000": {
+  "slug": "speedrunners-2-king-of-speed",
+  "nombre": "SpeedRunners 2: King of Speed",
+  "nota": null,
+  "criticas": 0,
+  "usuarios": 4.7,
+  "votos": 7,
+  "genero": "2D Platformer",
+  "plataformas": [
+   "PlayStation 5",
+   "Xbox Series X",
+   "PC",
+   "Nintendo Switch"
+  ],
+  "fecha": "2026-09-03",
+  "url": "https://www.metacritic.com/game/speedrunners-2-king-of-speed/",
+  "visto": 1798643873582
+ },
+ "0100E000276F6000": {
+  "slug": "the-wolf-among-us-remastered",
+  "nombre": "The Wolf Among Us Remastered",
+  "nota": 82,
+  "criticas": 15,
+  "usuarios": 8.2,
+  "votos": 86,
+  "genero": "Point-and-Click",
+  "plataformas": [
+   "PC",
+   "Nintendo Switch 2",
+   "PlayStation 5",
+   "Xbox One",
+   "Nintendo Switch"
+  ],
+  "fecha": "2026-10-29",
+  "url": "https://www.metacritic.com/game/the-wolf-among-us-remastered/",
+  "visto": 1798643873582
+ },
+ "010019C00E9CC000": {
+  "slug": null,
+  "visto": 1798643873582
+ },
+ "01001DD020796000": {
+  "slug": "the-expanse-a-telltale-series",
+  "nombre": "The Expanse: A Telltale Series",
+  "nota": 75,
+  "criticas": 25,
+  "usuarios": 6.2,
+  "votos": 159,
+  "genero": "Third-Person Adventure",
+  "plataformas": [
+   "PC",
+   "PlayStation 4",
+   "PlayStation 5",
+   "Xbox One",
+   "Xbox Series X",
+   "Nintendo Switch"
+  ],
+  "fecha": "2023-11-20",
+  "url": "https://www.metacritic.com/game/the-expanse-a-telltale-series/",
+  "visto": 1798643873582
  }
 }

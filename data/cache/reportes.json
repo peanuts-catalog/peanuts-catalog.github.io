@@ -59,8 +59,22 @@
    "lista": []
   },
   "010005501E68C000": {
-   "sha": "e330bc52084bf37d74294631510ef56444fe3a41",
-   "lista": []
+   "sha": "fd9f93283d320fd53cd818e6ec8337e15badbbb5",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip Adreno Driver T30 (@Mr_Purple_666) (26.3.0-T30-1.4.359)",
+     "juego": "1.0.0.2",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 13,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": "No issues."
+    }
+   ]
   },
   "0100A83022A22000": {
    "sha": "e330bc52084bf37d74294631510ef56444fe3a41",
@@ -190,7 +204,7 @@
    ]
   },
   "010075D00E8BA000": {
-   "sha": "df385cb12291536890817ef4900f3858d894ee50",
+   "sha": "f094d6c28ebd524dba5ea35f72dd89a901836e9e",
    "lista": [
     {
      "r": "playable",
@@ -204,6 +218,32 @@
      "fecha": "",
      "log": "",
      "nota": "Carried over from README.md: boots through all seven intro movies and title screen into gameplay at 60.0 fps, 0 failed pipelines, no crash."
+    },
+    {
+     "r": "playable",
+     "disp": "AYANEO Pocket FIT",
+     "gpu": "Adreno 750",
+     "driver": "Qualcomm 43c70540de",
+     "juego": "1.1",
+     "kit": "",
+     "app": "",
+     "min": 0,
+     "fecha": "",
+     "log": "",
+     "nota": "Kit 1.0.1, Android 14, 0.3.0.6-core.1.6 with the launch metadata workaround described in README.md. Reached Explore the Torrens with lighting and controls. At frame 6300, 260 graphics and 2 compute pipelines, 0 failed. Only the opening room was tested."
+    },
+    {
+     "r": "playable",
+     "disp": "AYANEO Pocket FIT",
+     "gpu": "Adreno 750",
+     "driver": "Turnip 27.0.0-R4-patched",
+     "juego": "1.1",
+     "kit": "",
+     "app": "",
+     "min": 0,
+     "fecha": "",
+     "log": "",
+     "nota": "Kit 1.0.1, Android 14, 0.3.0.6-core.1.6 with the launch metadata workaround described in README.md. Reached Explore the Torrens with lighting and controls. At frame 6000, 541 graphics and 6 compute pipelines, 0 failed. Only the opening room was tested."
     }
    ]
   },
@@ -470,7 +510,7 @@
    ]
   },
   "010086A022444000": {
-   "sha": "a0d8ff0b566fd24c6b846a71c645b6d864ff9ede",
+   "sha": "75ac1b25facfdcc9a353ee1f4ad43cdac75fcc02",
    "lista": [
     {
      "r": "playable",
@@ -497,6 +537,19 @@
      "fecha": "",
      "log": "",
      "nota": "Reaches a dive at 60 fps, but a moving grid of black or stale square blocks covers the picture."
+    },
+    {
+     "r": "ingame",
+     "disp": "Google Pixel 9",
+     "gpu": "Mali-G715",
+     "driver": "Mali malisx2 0.8.1 (62af14b8d4) (44.1.0)",
+     "juego": "1.308",
+     "kit": "1.0.3",
+     "app": "0.2.3",
+     "min": 21,
+     "fecha": "2026-12-26",
+     "log": "",
+     "nota": "60 fps at 1080p with 1 % lows of 45 fps, but the sprites are not drawn right. The game calls itself 1.308e, its build ID is the one of 1.308."
     }
    ]
   },
@@ -876,8 +929,22 @@
    ]
   },
   "010040801A4C8000": {
-   "sha": "e330bc52084bf37d74294631510ef56444fe3a41",
-   "lista": []
+   "sha": "76c6621ebe931100c6a69d95ff3b6b85fcd34cdd",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)",
+     "juego": "1.0.8",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": ""
+    }
+   ]
   },
   "010081A00EE62000": {
    "sha": "d4fa3ed67e2a8e8dec285f377b3c3f035ef7f8ab",
@@ -1168,7 +1235,7 @@
    ]
   },
   "0100BF00112C0000": {
-   "sha": "9a4d03c08060b8040eba9cf77216f0873d507fb7",
+   "sha": "f2d6d5c84279042bf0c394bc2138cfd3eaad9b54",
    "lista": [
     {
      "r": "ingame",
@@ -1195,6 +1262,19 @@
      "fecha": "2026-12-26",
      "log": "https://github.com/user-attachments/files/36856770/build-log-0100BF00112C0000-20261226-000454-63aca181c08246fda865852cb5e7b4d0.zip",
      "nota": "El juego funciona, pero no carga las escenas, se quedan constantes pero no cambian"
+    },
+    {
+     "r": "ingame",
+     "disp": "OPPO PHY110",
+     "gpu": "Adreno 750",
+     "driver": "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)",
+     "juego": "1.0.1a",
+     "kit": "1.0.1",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-29",
+     "log": "",
+     "nota": "When I play the game, the character controls work fine, but the in-game cinematic sequences don't display properly, forcing me to skip them; the animated segments have audio but no visuals."
     }
    ]
   },
@@ -1563,7 +1643,7 @@
    ]
   },
   "01002E7016C46000": {
-   "sha": "1924a1c72347704c9f1ce96dc3853aee9e535dfa",
+   "sha": "9974ada325657a56dcb238ce1d733272ed6117d6",
    "lista": [
     {
      "r": "ingame",
@@ -1590,6 +1670,19 @@
      "fecha": "",
      "log": "",
      "nota": "Inventory menu draws right on the system driver; progress not stated."
+    },
+    {
+     "r": "broken",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)",
+     "juego": "1.5.28",
+     "kit": "1.0.3",
+     "app": "0.2.3",
+     "min": 1,
+     "fecha": "2026-12-29",
+     "log": "https://github.com/user-attachments/files/36978905/01002E7016C46000-20261229-123516.log",
+     "nota": "Closes when a button is pressed on the start screen: the game stops itself (nn::diag abort, main+0x6ec61c)."
     }
    ]
   },
@@ -1718,7 +1811,7 @@
    ]
   },
   "0100E5E01C098000": {
-   "sha": "e032fb05815ad23dff56bf8bbc4e16016c25e36e",
+   "sha": "26042720c022f612b14b68387401331e403822ba",
    "lista": [
     {
      "r": "playable",
@@ -1797,6 +1890,19 @@
      "fecha": "2026-12-27",
      "log": "https://github.com/user-attachments/files/36886589/oneplus13s-1.1.0-play.log",
      "nota": "From the start of a run to the Shambler in The Tangled. Built from the 1.1.0 .pnk in 40 s: the shader scan read 11 of 1,159 files, its tables the kit's byte for byte. 57.9 fps on average, 1% low 22 fps; the chip reached 104 C."
+    },
+    {
+     "r": "playable",
+     "disp": "ayn Odin3",
+     "gpu": "Adreno 830",
+     "driver": "Turnip Gen8 V39-patched (Vulkan 1.4.367)",
+     "juego": "1.1.1",
+     "kit": "1.1.0",
+     "app": "0.2.3",
+     "min": 9,
+     "fecha": "2026-12-28",
+     "log": "https://github.com/user-attachments/files/36935238/0100E5E01C098000-20261228-163702.log",
+     "nota": "With its DLC."
     }
    ]
   },
@@ -1925,7 +2031,7 @@
    ]
   },
   "0100AD80208A8000": {
-   "sha": "3f6a0f1d33d8de86f04555152ff8b889e787c3df",
+   "sha": "cf30ffb6c09f21c9c6731a1ddc4ec8208a4fdab4",
    "lista": [
     {
      "r": "menus",
@@ -1952,6 +2058,19 @@
      "fecha": "",
      "log": "",
      "nota": "Driver crashes after rendering the rooftop scene."
+    },
+    {
+     "r": "ingame",
+     "disp": "TECNO CL8",
+     "gpu": "Mali-G610",
+     "driver": "PanVK faux123 universal v2.0.0 (26.3.0-devel)",
+     "juego": "1.80",
+     "kit": "1.1.4",
+     "app": "0.2.3",
+     "min": 1,
+     "fecha": "2026-12-29",
+     "log": "",
+     "nota": "Runs, but closes at a certain place. The player thinks the phone runs out of memory."
     }
    ]
   },
@@ -2772,7 +2891,7 @@
    ]
   },
   "0100A9D01C446000": {
-   "sha": "debc7844bfb263d332178cfca9e600382f6f5ee2",
+   "sha": "f9a022b0c53b96dd1d925f7aab03bb8f9c5cf9ad",
    "lista": [
     {
      "r": "ingame",
@@ -2799,6 +2918,19 @@
      "fecha": "2026-12-25",
      "log": "",
      "nota": ""
+    },
+    {
+     "r": "playable",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)",
+     "juego": "1.1.0",
+     "kit": "1.0.2",
+     "app": "0.2.3",
+     "min": 1,
+     "fecha": "2026-12-26",
+     "log": "",
+     "nota": "In first minutes into cutscene, there's a bit of loading graphic before it could run smoothly. But after that it's all good and playable"
     }
    ]
   },
@@ -2901,7 +3033,7 @@
    ]
   },
   "01008C8012920000": {
-   "sha": "e03fc2604cc3d41a7f82f2c9108ad049b670e9ca",
+   "sha": "e235c9c807a11d8cdda351033b36f9e1720f4f98",
    "lista": [
     {
      "r": "menus",
@@ -2915,6 +3047,19 @@
      "fecha": "",
      "log": "",
      "nota": "Reported run without log: reaches the Tower's first room at 60 fps."
+    },
+    {
+     "r": "menus",
+     "disp": "AYN Odin2 Portal",
+     "gpu": "Adreno 740",
+     "driver": "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)",
+     "juego": "1.0.5",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 1,
+     "fecha": "2026-12-29",
+     "log": "https://github.com/user-attachments/files/36959620/01008C8012920000-20261229-094733.log.txt",
+     "nota": "The Title boots into main menu, freezes after selecting new game for the first time, then freezes multiple times a few seconds into the first cutscene. Freeze after going into \"personal achievements\" tab in menu."
     }
    ]
   },
@@ -3069,7 +3214,7 @@
    ]
   },
   "01000EA014150000": {
-   "sha": "4bbbc81b629c4fc9b00e73dbb1a7fb5c96004d8e",
+   "sha": "5bb1c70ef79348e31593132b55b6310d6f5d8d56",
    "lista": [
     {
      "r": "playable",
@@ -3096,6 +3241,19 @@
      "fecha": "",
      "log": "",
      "nota": "Short sessions without crash, but graphical glitches; how far is not said."
+    },
+    {
+     "r": "playable",
+     "disp": "Retroid Pocket 6",
+     "gpu": "Adreno 740",
+     "driver": "Turnip 26.3.0-devel",
+     "juego": "1.2.0",
+     "kit": "1.1.0",
+     "app": "0.2.3",
+     "min": 15,
+     "fecha": "2026-12-29",
+     "log": "https://github.com/user-attachments/files/36951447/ff1-kit-1.1.0-retroid-pocket-6.log",
+     "nota": "Update v196608. Up to the rebuilt bridge after Garland: battles, saving, reloading and a game over, nothing looked wrong. App built from source (0.2.3-dev), Mr. Purple's T30 driver."
     }
    ]
   },
@@ -3202,7 +3360,7 @@
    ]
   },
   "0100BC300CB48000": {
-   "sha": "dde701ce3247abeb01db98e72d220f585dc86de1",
+   "sha": "ade07fb0d9d485995ad8436ddd29a35a456c84a8",
    "lista": [
     {
      "r": "playable",
@@ -3229,6 +3387,19 @@
      "fecha": "2026-12-02",
      "log": "",
      "nota": "FFX played with no flicker; loading slows down. X-2 not checked."
+    },
+    {
+     "r": "ingame",
+     "disp": "Nothing A059P",
+     "gpu": "Adreno 810",
+     "driver": "Turnip_A8xx_P1-Fix (Vulkan 1.4.370)",
+     "juego": "1.0.0",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 6,
+     "fecha": "2026-12-29",
+     "log": "https://github.com/user-attachments/files/36971321/0100BC300CB48000-20261229-151000.log",
+     "nota": "Runs fine in general, but sooner or later closes when a battle starts, earlier in heavy areas (SIGSEGV, write of nro705+0x2000)."
     }
    ]
   },
@@ -3503,7 +3674,7 @@
    ]
   },
   "0100535012974000": {
-   "sha": "e7fa25821fddd87e33d4b7bf1178bc1b1d089fd3",
+   "sha": "87dd27f399ab27bdb81016635acbfe0311ccef45",
    "lista": [
     {
      "r": "playable",
@@ -3565,7 +3736,7 @@
    ]
   },
   "0100F7E00C70E000": {
-   "sha": "09760b24e7f2885682b81c16de6103ea5200ee06",
+   "sha": "3ce478f8587992ba527b5b9128df616e34c01de2",
    "lista": [
     {
      "r": "playable",
@@ -3670,6 +3841,45 @@
      "fecha": "2026-12-26",
      "log": "",
      "nota": "Game is playable on ayn odin2 portal 8gb ram. But after awhile roughly after half an hour slowly it is getting twitchy the fps getting lower and lower until the game crash. I suspect the ram usage keep increasing until it max out without the ability to flush out unused old files / textures on the ra"
+    },
+    {
+     "r": "playable",
+     "disp": "LENOVO TB321FU",
+     "gpu": "Adreno 750",
+     "driver": "Turnip Mesa Turnip v27.0.0-20261227-r2 (Vulkan 1.4.370)",
+     "juego": "1.0.5",
+     "kit": "1.1.5",
+     "app": "0.2.3",
+     "min": 250,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": "Smooth ,thx dev"
+    },
+    {
+     "r": "ingame",
+     "disp": "samsung SM-S928B",
+     "gpu": "Adreno 750",
+     "driver": "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)",
+     "juego": "1.0.5",
+     "kit": "1.1.5",
+     "app": "0.2.3",
+     "min": 1,
+     "fecha": "2026-12-29",
+     "log": "",
+     "nota": "Lighting bugs since version 0.2.3"
+    },
+    {
+     "r": "playable",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip 27.0.0-R2",
+     "juego": "1.0.5",
+     "kit": "1.1.6",
+     "app": "0.2.3-dev",
+     "min": 10,
+     "fecha": "2026-12-29",
+     "log": "",
+     "nota": "Local kit on 3086b518 with Native #3920, #4140 and #4141. Try anyway for two shaders. Flew in from South Hogwarts, landed and walked past the Bell Tower in daylight. The ground stayed visible on foot and on a broom past the Quidditch pitch. Mostly 30 fps with a few short pauses."
     }
    ]
   },
@@ -3731,7 +3941,7 @@
    ]
   },
   "010013C00E930000": {
-   "sha": "4446dbc63f010078dfe5a9df7aa0368949e48e8d",
+   "sha": "7eb1df1e50f9956c1d85d30d6d9627ba33ec3f8c",
    "lista": [
     {
      "r": "playable",
@@ -3810,6 +4020,19 @@
      "fecha": "2026-12-24",
      "log": "",
      "nota": "A 75 % save from The Abyss at 59.5 fps, no crash. The areas the update adds were not checked."
+    },
+    {
+     "r": "playable",
+     "disp": "AYN Odin2 Portal",
+     "gpu": "Adreno 740",
+     "driver": "Turnip Adreno Driver T30 (@Mr_Purple_666) (26.3.0-T30-1.4.359)",
+     "juego": "1.1.33182",
+     "kit": "1.3.0",
+     "app": "0.2.3",
+     "min": 4,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": "Runs like butter"
     }
    ]
   },
@@ -3951,7 +4174,7 @@
    ]
   },
   "0100AE00096EA000": {
-   "sha": "0e4643aefbe480c6d9aac40a3a188f1a8f66abf9",
+   "sha": "1d9a97100d5e12102c38812847b183ad0f449744",
    "lista": [
     {
      "r": "playable",
@@ -3991,6 +4214,19 @@
      "fecha": "2026-12-25",
      "log": "",
      "nota": "It plays really well, although I noticed an instant of enemies being replaced by black rectangles for a second"
+    },
+    {
+     "r": "ingame",
+     "disp": "samsung SM-F936U1",
+     "gpu": "Adreno 730",
+     "driver": "Turnip Adreno Driver T30 (@Mr_Purple_666) (26.3.0-T30-1.4.359)",
+     "juego": "1.0.1",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-25",
+     "log": "https://github.com/user-attachments/files/36850855/0100AE00096EA000-20261225-142205.log",
+     "nota": "Plays well, but text is missing: dialogue in cutscenes, tips on loading screens and descriptions in menus."
     }
    ]
   },
@@ -4137,7 +4373,7 @@
    ]
   },
   "010092A0172E4000": {
-   "sha": "6cb6256acd94edfef9a9ce5ef7fd028a8b07ef0b",
+   "sha": "e2b9c5a48430c8cded5e7cc230f041429c4da998",
    "lista": [
     {
      "r": "playable",
@@ -4151,6 +4387,19 @@
      "fecha": "",
      "log": "",
      "nota": "Carried over from README.md: 816 s run at 120 fps cap with sound and player control, no problem reported."
+    },
+    {
+     "r": "playable",
+     "disp": "Moorechip Retroid Pocket 6",
+     "gpu": "Adreno 740",
+     "driver": "Turnip v27.0.0-R4-patched (Vulkan 1.4.370)",
+     "juego": "1.0.2",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 7,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": ""
     }
    ]
   },
@@ -4648,7 +4897,7 @@
    ]
   },
   "0100DD301A686000": {
-   "sha": "98abff2c60a832ff60cde5160240cf5b077db39e",
+   "sha": "d84821b6a7fc8f114a5b69fc919c8e55f85618ff",
    "lista": [
     {
      "r": "ingame",
@@ -4662,11 +4911,24 @@
      "fecha": "2026-12-15",
      "log": "",
      "nota": "First stage plays without crash but only 17 to 27 fps, and the phone runs very hot."
+    },
+    {
+     "r": "ingame",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip v42 (Mesa 2648b2059f)",
+     "juego": "1.0.0",
+     "kit": "",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": "Reaches the frame loop, then closes every time (SIGSEGV, read of 0x1a4, main+0x1139b7c, RenderThread 0). The issue quotes the crash, the full log is not attached."
     }
    ]
   },
   "0100DCA0064A6000": {
-   "sha": "db6b99e0322bcd1a64bc0202839a93b48f18c2f7",
+   "sha": "c49e83b65958439b33776369c3f47652e070811b",
    "lista": [
     {
      "r": "playable",
@@ -4691,6 +4953,19 @@
      "app": "0.2.3",
      "min": 5,
      "fecha": "2026-12-25",
+     "log": "",
+     "nota": ""
+    },
+    {
+     "r": "playable",
+     "disp": "samsung SM-S948B",
+     "gpu": "Adreno 840",
+     "driver": "Turnip Adreno Driver T30 (@Mr_Purple_666) (26.3.0-T30-1.4.359)",
+     "juego": "1.4.0",
+     "kit": "1.1.9",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-29",
      "log": "",
      "nota": ""
     }
@@ -4754,7 +5029,7 @@
    ]
   },
   "0100317013770000": {
-   "sha": "49240ed667b293978d05c54b89b359cfd0600fef",
+   "sha": "d40c960fbc472a3b490eb6dad17040a814a59862",
    "lista": [
     {
      "r": "ingame",
@@ -4834,7 +5109,7 @@
    ]
   },
   "01006FE013472000": {
-   "sha": "70d0e3d9430cc147c57d3f18d7960b1bd188f2bd",
+   "sha": "5bbdd0994ed62aa70c9a59c150e10990fd7eeff0",
    "lista": [
     {
      "r": "playable",
@@ -4848,6 +5123,19 @@
      "fecha": "2026-12-26",
      "log": "",
      "nota": ""
+    },
+    {
+     "r": "ingame",
+     "disp": "samsung SM-S938B",
+     "gpu": "Adreno 830",
+     "driver": "Turnip Gen8 V41 (Vulkan 1.4.370)",
+     "juego": "1.1.1",
+     "kit": "1.0.1",
+     "app": "0.2.3",
+     "min": 44,
+     "fecha": "2026-12-28",
+     "log": "https://github.com/user-attachments/files/36948669/01006FE013472000-20261228-204536.log.txt",
+     "nota": "Closed after 45 minutes (SIGSEGV, read of 0). Water in Puddle Paddle is black while it moves, Bowser's Big Blast shows black squares and white parts, Paths of Peril stays under 45 fps."
     }
    ]
   },
@@ -4940,7 +5228,7 @@
    ]
   },
   "010060700AC50000": {
-   "sha": "ae67b8bbfc28d1f13848e2775e5d66b960518173",
+   "sha": "93a8cf290674c9a2fc1fa29a1ef06f0f28c9a387",
    "lista": [
     {
      "r": "playable",
@@ -4979,7 +5267,20 @@
      "min": 12,
      "fecha": "2026-12-28",
      "log": "https://github.com/user-attachments/files/36907883/010060700AC50000-20261228-105306.log",
-     "nota": "Nothings wrong, but it become too hot at nebula battle, i think because of the frame lock at 60fps it become playable but too hot if you dont have coolers. [build-log-010060700AC50000-20261228-110952-f4b9ecdb97b648dead2b6cb8eb512a4c.zip]("
+     "nota": "Nothings wrong, but it become too hot at nebula battle, i think because of the frame lock at 60fps it become playable but too hot if you dont have coolers."
+    },
+    {
+     "r": "playable",
+     "disp": "OPPO PLE110",
+     "gpu": "Adreno 825",
+     "driver": "Turnip Gen8 V41 (Vulkan 1.4.370)",
+     "juego": "4.0.1",
+     "kit": "1.0.1",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": "Playable, the phone gets hot. The app asked to prepare it again, and that stopped with 50 shaders missing."
     }
    ]
   },
@@ -5312,7 +5613,7 @@
    ]
   },
   "0100B04011742000": {
-   "sha": "4669474314608035d79b5cab3a1f4fcd0e07c010",
+   "sha": "bfca67657022f88408e9dca4e02ae8233822ea36",
    "lista": [
     {
      "r": "broken",
@@ -5378,6 +5679,32 @@
      "fecha": "2026-12-25",
      "log": "https://github.com/user-attachments/files/36844028/DOC-20261225-WA0031.txt",
      "nota": "GPU hang (vkWaitSemaphores -4, device lost) right when entering the 3D title screen. With DM_VK_HANG_EXIT=0 I loaded my save blindly by audio and the game runs at 60 FPS in Kamura Village, but the screen stays black because shaders (d34641bcd0cfed07, e518cc4bb621d34e, e979ea498d821808) bind a 0xa000"
+    },
+    {
+     "r": "broken",
+     "disp": "Xiaomi M2012K11AG",
+     "gpu": "Adreno 650",
+     "driver": "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)",
+     "juego": "16.0.2",
+     "kit": "1.0.2",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-25",
+     "log": "https://github.com/user-attachments/files/36844382/0100B04011742000-20261225-021851.log",
+     "nota": "GPU hang on the 3D title screen. With DM_VK_HANG_EXIT=0 the game goes on with sound and 60 fps in Kamura, but the screen stays black."
+    },
+    {
+     "r": "broken",
+     "disp": "POCO F4",
+     "gpu": "Adreno 650",
+     "driver": "Turnip T31v2 (27.0.0)",
+     "juego": "16.0.2",
+     "kit": "",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": "Closes while loading, before the Capcom logo. The same with T30, T31, 27.0.0-R1 and WN-Turnip 1.16-b, and with the system driver."
     }
    ]
   },
@@ -5667,7 +5994,7 @@
    ]
   },
   "010056B015FE8000": {
-   "sha": "bf291d7502ab31cf031a561215753e8004f64eb4",
+   "sha": "aa818bcb024205475ecc4733017ce13b0d7d8692",
    "lista": [
     {
      "r": "playable",
@@ -5681,6 +6008,19 @@
      "fecha": "",
      "log": "",
      "nota": "Played from a new game past the first boss. No crash. Frame rate drops to about 49 fps at the boss."
+    },
+    {
+     "r": "playable",
+     "disp": "ayn Odin3 Portal",
+     "gpu": "Adreno 830",
+     "driver": "Turnip v27.0.0-R4-patched (Vulkan 1.4.370)",
+     "juego": "1.0.3",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 20,
+     "fecha": "2026-12-29",
+     "log": "https://github.com/user-attachments/files/36949352/010056B015FE8000-20261229-100822.log",
+     "nota": "Runs very well, no bugs."
     }
    ]
   },
@@ -5933,7 +6273,7 @@
    ]
   },
   "0100A3501946E000": {
-   "sha": "395d402e3d8b3049899b57f324c0e5cc015f2018",
+   "sha": "da1f757c91f53e1046ec93274fd74dd09fd2ea30",
    "lista": [
     {
      "r": "broken",
@@ -5960,6 +6300,19 @@
      "fecha": "2026-11-24",
      "log": "",
      "nota": "All openings and first battles at 60 fps; a first launch without pipeline cache can draw Hikari's opening green and white."
+    },
+    {
+     "r": "playable",
+     "disp": "Xiaomi 2602BPC18G",
+     "gpu": "Immortalis-G925",
+     "driver": "PanVK faux123 universal v2.1.0-beta-17 (26.3.0-devel)",
+     "juego": "1.1.1",
+     "kit": "1.0.2",
+     "app": "0.2.3",
+     "min": 35,
+     "fecha": "2026-12-29",
+     "log": "https://github.com/user-attachments/files/36984808/0100A3501946E000-20261229-231059.log",
+     "nota": ""
     }
    ]
   },
@@ -7056,7 +7409,7 @@
    ]
   },
   "01001F5010DFA000": {
-   "sha": "2227cad3a66f823caf945e8e6d90b218e64a8825",
+   "sha": "7a21226fc3edf2c67ec1f6aafd9e80566e2fefa4",
    "lista": [
     {
      "r": "playable",
@@ -7083,6 +7436,19 @@
      "fecha": "",
      "log": "",
      "nota": "Saving works. Field runs at only 35 to 38 fps at the 60 cap. Short check only."
+    },
+    {
+     "r": "ingame",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip Adreno Driver T30 (@Mr_Purple_666) (26.3.0-T30-1.4.359)",
+     "juego": "1.1.1",
+     "kit": "1.2.4",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-28",
+     "log": "https://github.com/user-attachments/files/36952470/01001F5010DFA000-20261228-231941.zip",
+     "nota": "About two hours of play without problems. Then it freezes every time a Pokémon evolves or lost items are claimed, and sometimes when crafting."
     }
    ]
   },
@@ -7322,7 +7688,7 @@
    ]
   },
   "010003F003A34000": {
-   "sha": "cd032e27a0c97ca40f45c18e8cc65b8da0f26001",
+   "sha": "d3adbf8ccad4fe834d5910f005694911a5dd23ce",
    "lista": [
     {
      "r": "playable",
@@ -7349,6 +7715,19 @@
      "fecha": "2026-11-20",
      "log": "",
      "nota": "Black 3D scenes fixed; title and Oak's lab draw, a few dark pixels flicker; intro not rerun."
+    },
+    {
+     "r": "ingame",
+     "disp": "Google Pixel 11",
+     "gpu": "PowerVR CXTP-48-1536",
+     "driver": "PowerVR 26.1@6967606",
+     "juego": "1.0.2",
+     "kit": "1.0.3",
+     "app": "0.2.3",
+     "min": 1,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": "Characters and the start menu are drawn only as dark shapes."
     }
    ]
   },
@@ -7415,7 +7794,7 @@
    ]
   },
   "01007E301AA90000": {
-   "sha": "f99ce126064c70f4655953a9a978ebbaf7bdc194",
+   "sha": "6e0da9fe5b52f37e425e379bffafbcf7014b9e27",
    "lista": [
     {
      "r": "menus",
@@ -7429,6 +7808,19 @@
      "fecha": "",
      "log": "",
      "nota": "Opening and Chapter 1 first auto-save; not yet played past the opening."
+    },
+    {
+     "r": "playable",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip Balemuni Apex v2 ULTIMATE (SD 8 Gen 2 · Adreno 6xx/7xx/8xx · Android 13+) [b9a2bf3] (26.3.0-devel-kgsl-apex-v2-b9a2bf3)",
+     "juego": "1.0.1",
+     "kit": "",
+     "app": "0.2.3",
+     "min": 277,
+     "fecha": "2026-12-23",
+     "log": "",
+     "nota": ""
     }
    ]
   },
@@ -7796,7 +8188,7 @@
    ]
   },
   "0100AE0003424000": {
-   "sha": "c5a089a38ae654dd49776ab5623cb2b8ff5c009d",
+   "sha": "e291cfeb647a3e9b40441a98cce99b76761a01f3",
    "lista": [
     {
      "r": "playable",
@@ -7823,6 +8215,19 @@
      "fecha": "",
      "log": "",
      "nota": "Carried over from README.md: 18.8-minute run (65,100 frames) with 8 saves, no crash."
+    },
+    {
+     "r": "broken",
+     "disp": "Xiaomi 24117RK2CG",
+     "gpu": "Adreno 750",
+     "driver": "Turnip Mesa Turnip v27.0.0-20261110 (Vulkan 1.4.368)",
+     "juego": "1.0.5",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-29",
+     "log": "https://github.com/user-attachments/files/36973097/0100AE0003424000-20261229-040533.digest.txt",
+     "nota": "Closes early: the game writes to a null pointer (subsdk0+0x73b80). The link is the short digest of the log."
     }
    ]
   },
@@ -8134,7 +8539,7 @@
    ]
   },
   "01004AD014BF0000": {
-   "sha": "7ec9d235035ccb78e202ba3c432239bc5386690b",
+   "sha": "171435d58ee544bdd6e5b42cf0101d388e448a49",
    "lista": [
     {
      "r": "ingame",
@@ -8161,6 +8566,32 @@
      "fecha": "",
      "log": "",
      "nota": "Short run only: open zone terrain missing."
+    },
+    {
+     "r": "ingame",
+     "disp": "ayn Odin3",
+     "gpu": "Adreno 830",
+     "driver": "Turnip Gen8 V41 (Vulkan 1.4.370)",
+     "juego": "1.4.1",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": "The stage is dark on the first start. After that the light is wrong: shadows cover Sonic completely, also after the first cyberspace stage. The same without mods, docked and handheld, at 1x and 2x."
+    },
+    {
+     "r": "ingame",
+     "disp": "POCO F5",
+     "gpu": "Adreno 725",
+     "driver": "Turnip 27.0.0-R2",
+     "juego": "1.4.1",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": "Looks right in direct sunlight. In the shade the ground, enemies and characters turn black."
     }
    ]
   },
@@ -8281,8 +8712,22 @@
    ]
   },
   "0100E65002BB8000": {
-   "sha": "e330bc52084bf37d74294631510ef56444fe3a41",
-   "lista": []
+   "sha": "ee07674efb25492521bead2c0a5d136aa8078782",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "samsung SM-S918B",
+     "gpu": "Adreno 740",
+     "driver": "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)",
+     "juego": "1.6.15.13",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 9,
+     "fecha": "2026-12-29",
+     "log": "",
+     "nota": "Its playable and only 30 bat temperature without cooler"
+    }
+   ]
   },
   "010065301A2E0000": {
    "sha": "eb4051d0c8451f846e356737aee185ebfd6285d4",
@@ -8654,7 +9099,7 @@
    "lista": []
   },
   "010028600EBDA000": {
-   "sha": "2b19378666f9e41029bfd69b526befc646820454",
+   "sha": "150503fb57052a61b28dc983827e39874a908efb",
    "lista": [
     {
      "r": "ingame",
@@ -8681,11 +9126,24 @@
      "fecha": "2026-12-13",
      "log": "",
      "nota": "A loaded save on the World 1 map at 59.5 fps. No level and no Bowser's Fury."
+    },
+    {
+     "r": "playable",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)",
+     "juego": "1.1.0",
+     "kit": "1.1.0",
+     "app": "0.2.3",
+     "min": 6,
+     "fecha": "2026-12-28",
+     "log": "https://github.com/user-attachments/files/36950278/010028600EBDA000-20261228-210654.log",
+     "nota": "Rebuilt once after graphics issues. Played well on second build. Played all but one level of first world. No different from switch. Fast and responsive"
     }
    ]
   },
   "010015100B514000": {
-   "sha": "cc05b21473ab602ec7a0f1aa5b36ed6e4ade9306",
+   "sha": "5d7438cc7bb37748de235cd448313ce1ddaab425",
    "lista": [
     {
      "r": "playable",
@@ -8712,11 +9170,24 @@
      "fecha": "",
      "log": "",
      "nota": "Badge House dialogue advanced correctly at 60 fps. Wonder effects, musical levels and Bowser unverified."
+    },
+    {
+     "r": "ingame",
+     "disp": "Moorechip Retroid Pocket 5",
+     "gpu": "Adreno 650",
+     "driver": "Turnip TurnipZ v0.5.0",
+     "juego": "1.2.1",
+     "kit": "2.2.2",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-27",
+     "log": "https://github.com/user-attachments/files/36900050/010015100B514000-20261227-194206.log",
+     "nota": "Rainbow colours flicker in certain levels."
     }
    ]
   },
   "010099C022B96000": {
-   "sha": "5a81069db2136478644ee4b11abd370226408bb1",
+   "sha": "47160aa91df42583f1f71f6c3561b62df50cb4ae",
    "lista": [
     {
      "r": "broken",
@@ -8743,11 +9214,24 @@
      "fecha": "2026-12-28",
      "log": "",
      "nota": "Gives a CPU crash."
+    },
+    {
+     "r": "broken",
+     "disp": "OnePlus 15R",
+     "gpu": "Adreno 829",
+     "driver": "Turnip Gen8 V41 (Vulkan 1.4.370)",
+     "juego": "1.3.1",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-29",
+     "log": "https://github.com/user-attachments/files/36972094/010099C022B96000-20261229-155406.log.txt",
+     "nota": "Closes at the start, before the first picture (SIGILL at main+0x4d26e0)."
     }
    ]
   },
   "0100FD8022DAA000": {
-   "sha": "1324c64d77ac4ae958b3252037d92845a49eb051",
+   "sha": "9fe7d8f6fc058216019fddd9620b84c087cdf301",
    "lista": [
     {
      "r": "broken",
@@ -8774,6 +9258,19 @@
      "fecha": "2026-12-28",
      "log": "",
      "nota": "CPU crash, does not run."
+    },
+    {
+     "r": "broken",
+     "disp": "OnePlus 15R",
+     "gpu": "Adreno 829",
+     "driver": "Turnip Gen8 V41 (Vulkan 1.4.370)",
+     "juego": "1.4.0",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-29",
+     "log": "https://github.com/user-attachments/files/36972332/0100FD8022DAA000-20261229-155608.log.txt",
+     "nota": "Closes at the start, before the first picture (SIGILL at main+0x5c0ac0)."
     }
    ]
   },
@@ -9101,7 +9598,7 @@
    ]
   },
   "0100DE501433A000": {
-   "sha": "5112e0221152d96579961c46cf03284972edf6c7",
+   "sha": "26b00e553b5d8e1c02dd545d0ffbc77c3639097c",
    "lista": [
     {
      "r": "boots",
@@ -9128,6 +9625,19 @@
      "fecha": "",
      "log": "",
      "nota": "From igawa6/peanuts-native#990: Played. The frame rate drops to between 20 and 40 with many pieces on the screen."
+    },
+    {
+     "r": "playable",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip Adreno Driver T30 (@Mr_Purple_666) (26.3.0-T30-1.4.359)",
+     "juego": "2.0.2.2",
+     "kit": "1.0.3",
+     "app": "0.2.3",
+     "min": 10,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": "No issues."
     }
    ]
   },
@@ -9150,7 +9660,7 @@
    ]
   },
   "010036E00FB20000": {
-   "sha": "46c3782f28529d975b7fc64e864bcb2297922f9c",
+   "sha": "bdfdca53b0810295462f50265b7069b17d183086",
    "lista": [
     {
      "r": "playable",
@@ -9164,11 +9674,24 @@
      "fecha": "2026-12-27",
      "log": "https://github.com/user-attachments/files/36898627/010036E00FB20000-20261227-223610.txt",
      "nota": "Three different game episodes were tested over a period of 20 minutes. No issues were found."
+    },
+    {
+     "r": "playable",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip Adreno Driver T30 (@Mr_Purple_666) (26.3.0-T30-1.4.359)",
+     "juego": "1.0.0",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 11,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": "No issues."
     }
    ]
   },
   "01007A3024D10000": {
-   "sha": "cb6fbc2eaec1da9baf6a0f3b1e829f2b9864f8a9",
+   "sha": "d009601579006000872e035c85a360cbadaccf0e",
    "lista": [
     {
      "r": "boots",
@@ -9182,11 +9705,24 @@
      "fecha": "",
      "log": "",
      "nota": "Stated to play at about 55 fps with no crashes; how far is not said."
+    },
+    {
+     "r": "playable",
+     "disp": "ayn Odin3 Portal",
+     "gpu": "Adreno 830",
+     "driver": "Turnip v27.0.0-R4-patched (Vulkan 1.4.370)",
+     "juego": "1.0.0",
+     "kit": "1.0.2",
+     "app": "0.2.3",
+     "min": 13,
+     "fecha": "2026-12-29",
+     "log": "https://github.com/user-attachments/files/36949677/01007A3024D10000-20261229-104328.log",
+     "nota": "Runs well. A and B are the other way round than on an Xbox layout."
     }
    ]
   },
   "010088401495E000": {
-   "sha": "f7b48e585e1da914d85e0f19315c6b3b0d401cb3",
+   "sha": "bf27e99ef279feb70848cb88ee998104d26e454e",
    "lista": [
     {
      "r": "boots",
@@ -9200,6 +9736,19 @@
      "fecha": "",
      "log": "",
      "nota": "Runs with movies and audio at about 60 fps; how far it was played is not said."
+    },
+    {
+     "r": "playable",
+     "disp": "ayn Odin3 Portal",
+     "gpu": "Adreno 830",
+     "driver": "Turnip v27.0.0-R4-patched (Vulkan 1.4.370)",
+     "juego": "1.0.0",
+     "kit": "1.0.2",
+     "app": "0.2.3",
+     "min": 8,
+     "fecha": "2026-12-29",
+     "log": "https://github.com/user-attachments/files/36949914/010088401495E000-20261229-110031.log",
+     "nota": "Run well"
     }
    ]
   },
@@ -9530,7 +10079,7 @@
    ]
   },
   "0100F2C0115B6000": {
-   "sha": "263b744f803d670185976c8e188193fa6b412c05",
+   "sha": "cd6f74edf243820f5f06ea9d474ed7704d0f283f",
    "lista": [
     {
      "r": "playable",
@@ -9609,6 +10158,32 @@
      "fecha": "2026-12-28",
      "log": "",
      "nota": ""
+    },
+    {
+     "r": "playable",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)",
+     "juego": "1.4.3",
+     "kit": "1.1.6",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": ""
+    },
+    {
+     "r": "ingame",
+     "disp": "motorola moto g56 5G",
+     "gpu": "PowerVR BXM-8-256",
+     "driver": "PowerVR 25.1@6715691",
+     "juego": "1.4.3",
+     "kit": "1.1.6",
+     "app": "0.2.3",
+     "min": 16,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": "Reached the Room of Awakening. There a blue and a yellow light cover half of the screen, so it cannot be played further."
     }
    ]
   },
@@ -9685,7 +10260,7 @@
    ]
   },
   "010029200B6AA000": {
-   "sha": "cb49c4b8e594e6cb69e0049123e45fce70eb1103",
+   "sha": "cad476067b0a481146610c83718d7a9bfad5ec29",
    "lista": [
     {
      "r": "playable",
@@ -9712,6 +10287,19 @@
      "fecha": "",
      "log": "",
      "nota": "Episode 1 at 60 fps. Episodes 2 to 5 untested."
+    },
+    {
+     "r": "playable",
+     "disp": "Xiaomi 25097RP43G",
+     "gpu": "Adreno 825",
+     "driver": "Turnip Gen8 V41 (Vulkan 1.4.370)",
+     "juego": "1.0.1",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 47,
+     "fecha": "2026-12-28",
+     "log": "https://github.com/user-attachments/files/36928046/010029200B6AA000-20261228-073441.log",
+     "nota": "Episode 1 from start to end without errors. The first half at 30 fps with ZeroFG, the second at 60 fps."
     }
    ]
   },
@@ -9734,7 +10322,7 @@
    ]
   },
   "0100E67012924000": {
-   "sha": "7991f743a7484888bf1485ce451020079b3768af",
+   "sha": "95fceff59f2b9b90073668b48f7763f249698dcc",
    "lista": [
     {
      "r": "menus",
@@ -9748,6 +10336,19 @@
      "fecha": "2026-12-20",
      "log": "",
      "nota": "Intro, then 30 minutes of control in the first room only, 60 fps, no crash; expansions not started."
+    },
+    {
+     "r": "playable",
+     "disp": "Xiaomi 24069PC21I",
+     "gpu": "Adreno 735",
+     "driver": "Turnip v27.0.0-R4-patched (Vulkan 1.4.370)",
+     "juego": "4.04b",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 11,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": ""
     }
    ]
   },
@@ -9853,7 +10454,7 @@
    ]
   },
   "010051F0207B2000": {
-   "sha": "e02730ac8667285ebacfc28a80e7103f9ccc4320",
+   "sha": "708890428b1216f5c715cd4b242459f69227b784",
    "lista": [
     {
      "r": "playable",
@@ -9919,6 +10520,19 @@
      "fecha": "2026-12-25",
      "log": "",
      "nota": ""
+    },
+    {
+     "r": "ingame",
+     "disp": "Moorechip Retroid Pocket 6",
+     "gpu": "Adreno 740",
+     "driver": "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)",
+     "juego": "1.0.4",
+     "kit": "",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-25",
+     "log": "https://github.com/user-attachments/files/36854986/010051F0207B2000-20261225-173421.log.zip",
+     "nota": "Paint on Mii faces and on made objects shows wrong pixels, and an edited object takes the texture of the one edited before. The same after a rebuild with kit 1.2.5."
     }
    ]
   },
@@ -9941,7 +10555,7 @@
    ]
   },
   "01002C9022770000": {
-   "sha": "f5ed0c322b95145bd5a5adfa398f26cbd472cf7e",
+   "sha": "a4d7bc7e48ae2ac359e52716a17354bbf5d944e8",
    "lista": [
     {
      "r": "playable",
@@ -9994,6 +10608,19 @@
      "fecha": "",
      "log": "",
      "nota": "GPU hangs a few seconds into the field, 2 of 2 runs."
+    },
+    {
+     "r": "ingame",
+     "disp": "Xiaomi 24069PC21G",
+     "gpu": "Adreno 735",
+     "driver": "Qualcomm 762.1",
+     "juego": "1.0.8",
+     "kit": "1.1.3",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-29",
+     "log": "",
+     "nota": ""
     }
    ]
   },
@@ -10526,7 +11153,7 @@
    ]
   },
   "0100FF500E34A000": {
-   "sha": "eb15bfc2394160972ed078b9e2b58ccaea5815bc",
+   "sha": "d52e20cac74673a973b347975c437cac23168531",
    "lista": [
     {
      "r": "playable",
@@ -10592,6 +11219,19 @@
      "fecha": "2026-12-15",
      "log": "",
      "nota": "Holds 60 fps in Colony 9. At 60, party members can fall behind; fix not yet run."
+    },
+    {
+     "r": "playable",
+     "disp": "LENOVO TB322FC",
+     "gpu": "Adreno 830",
+     "driver": "Turnip 710 720 & 722 v4.9 (Mesa 27.0.0 Vulkan 1.4.370)",
+     "juego": "2.0.0",
+     "kit": "1.2.0",
+     "app": "0.2.3",
+     "min": 11,
+     "fecha": "2026-12-28",
+     "log": "https://github.com/user-attachments/files/36928984/0100FF500E34A000-20261228-200328.log.txt",
+     "nota": ""
     }
    ]
   },
@@ -10943,7 +11583,7 @@
    ]
   },
   "0100B51020B68000": {
-   "sha": "ce396cff98d88c8c2e6fd49b9733f0c335696561",
+   "sha": "5536b4ac42773bf72aa8792ad2ea29501bb3af92",
    "lista": [
     {
      "r": "playable",
@@ -10957,6 +11597,19 @@
      "fecha": "2026-12-28",
      "log": "https://github.com/user-attachments/files/36912947/0100B51020B68000-20261227-181158.log",
      "nota": "It worked very well with only the occasional flicker."
+    },
+    {
+     "r": "playable",
+     "disp": "ayn Odin3 Portal",
+     "gpu": "Adreno 830",
+     "driver": "Turnip v27.0.0-R4-patched (Vulkan 1.4.370)",
+     "juego": "1.0.4",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 14,
+     "fecha": "2026-12-29",
+     "log": "https://github.com/user-attachments/files/36950212/0100B51020B68000-20261229-111339.log",
+     "nota": "Runs well"
     }
    ]
   },
@@ -10975,6 +11628,446 @@
      "fecha": "2026-12-28",
      "log": "",
      "nota": "Back screen suara ada"
+    }
+   ]
+  },
+  "010020D01B890000": {
+   "sha": "b6cbc58674b44889f0c57ac1d50909ca5aa2b1c7",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip Adreno Driver T30 (@Mr_Purple_666) (26.3.0-T30-1.4.359)",
+     "juego": "1.0.1",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 10,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": "No issues."
+    }
+   ]
+  },
+  "010042000A986000": {
+   "sha": "481d123011adac3853fcf6eb0cbca2be0fafaeec",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "samsung SM-N981U1",
+     "gpu": "Adreno 650",
+     "driver": "Turnip TurnipZ v0.5.0 (TurnipZ v0.5.0)",
+     "juego": "1.7.3d",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 30,
+     "fecha": "2026-12-29",
+     "log": "https://github.com/user-attachments/files/36973921/010042000A986000-20261229-172340.log",
+     "nota": "Works well, all cutscenes play correctly, passed and finished the totorial into the first island. From 30-40fps stable without any bugs on an SD865. Should be better on devices with better thermals."
+    }
+   ]
+  },
+  "010029D00E740000": {
+   "sha": "ce2270d59c35fd764adfc36c980cd2c5fafbfab2",
+   "lista": [
+    {
+     "r": "broken",
+     "disp": "Xiaomi 2410CRP4CG",
+     "gpu": "Adreno 732",
+     "driver": "Turnip v27.0.0-R4-patched (Vulkan 1.4.370)",
+     "juego": "1.0.5",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-29",
+     "log": "",
+     "nota": "gamecrash at start seems it's not compatible with peanut yet"
+    }
+   ]
+  },
+  "0100FA401961E000": {
+   "sha": "310ca4a61df766e405567e9241f920c32ad3310c",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip_A6xx_A7xx_P1-Fix (Mesa 27.0.0-devel git-2648b2059f)",
+     "juego": "1.3.1",
+     "kit": "",
+     "app": "",
+     "min": 0,
+     "fecha": "2026-12-29",
+     "log": "",
+     "nota": "Reached gameplay on Devnuts at the 60 FPS cap from a cold Vulkan cache. The 785.0 s pacing capture includes startup and movie activity. The log records 34 atomic save commits."
+    }
+   ]
+  },
+  "01002E2014158000": {
+   "sha": "a3056889a09f218e52ac4c513e81a7379dabb15b",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "Retroid Pocket 6",
+     "gpu": "Adreno 740",
+     "driver": "Turnip 26.3.0-devel",
+     "juego": "1.2.0",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 14,
+     "fecha": "2026-12-29",
+     "log": "https://github.com/user-attachments/files/36952807/ff3-kit-1.0.0-retroid-pocket-6.log",
+     "nota": "Update v196608. Played up to getting the airship, nothing looked or sounded wrong. App built from source (0.2.3-dev), Mr. Purple's T30 driver."
+    }
+   ]
+  },
+  "01004B301415A000": {
+   "sha": "67033ca9960b3efd08aa1ea5bc75602daf4cc63c",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "Retroid Pocket 6",
+     "gpu": "Adreno 740",
+     "driver": "Turnip 26.3.0-devel",
+     "juego": "1.2.0",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 7,
+     "fecha": "2026-12-29",
+     "log": "https://github.com/user-attachments/files/36953367/ff4-kit-1.0.0-retroid-pocket-6.log",
+     "nota": "Update v262144. Played from New Game to the overworld and saved. The first loading screen after New Game took about two minutes; about 60 fps after it, and nothing looked or sounded wrong. App built from source (0.2.3-dev), Mr. Purple's T30 driver."
+    }
+   ]
+  },
+  "01006B7014156000": {
+   "sha": "631b43c50c26c0b8cfe301d46ad8e33f4c4284af",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip 26.3.0-devel",
+     "juego": "1.2.0",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 14,
+     "fecha": "2026-12-29",
+     "log": "https://raw.githubusercontent.com/SeverusQT/peanuts-kits/8ef062a90d8a27e3e5194e7582fa20589a8abb7a/ff2-kit-1.0.0-ayn-thor.log",
+     "nota": "Update v196608, Mr. Purple's T30 driver. The first town (shop, inn, menu), the world map around it and more than 10 battles, with the buttons pressed over adb by a script. No crash, nothing looked wrong; sound was not listened to."
+    }
+   ]
+  },
+  "01001C700873E000": {
+   "sha": "12519d564763283ed4b0e248753d62b58e8380a9",
+   "lista": [
+    {
+     "r": "broken",
+     "disp": "ayn Odin3",
+     "gpu": "Adreno 830",
+     "driver": "Turnip Gen8 V39-patched (Vulkan 1.4.367)",
+     "juego": "2.5.1",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-28",
+     "log": "https://github.com/user-attachments/files/36938332/01001C700873E000-20261228-183301.log",
+     "nota": "Dont launch direct crash"
+    }
+   ]
+  },
+  "01007CD01FAE0000": {
+   "sha": "189b5ad299190850ad15d9e1bed338ca67c33231",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip Turnip_A6xx_A7xx_P1-Fix (Mesa 27.0.0-devel)",
+     "juego": "1.0.2.1",
+     "kit": "",
+     "app": "",
+     "min": 10.6,
+     "fecha": "2026-12-29",
+     "log": "",
+     "nota": "Cold-cache run in Devnuts (0.1-bringup / 3086b5186177): ~10.6 min active gameplay past startup/menus (127 x 5.0 s gameplay windows; 152 x 5.0 s active foreground windows total, 45,264 frames presented, 44 dropped) at 59.8 fps median, 0 [RED], 0 failed pipelines (879 graphics + 52 compute)."
+    }
+   ]
+  },
+  "010097100EDD6000": {
+   "sha": "8d3238ab4c288c3251d85284e6f66e7b7e875964",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "samsung SM-G781B",
+     "gpu": "Adreno 650",
+     "driver": "Turnip Adreno Driver T28-toasted (@Mr_Purple_666) (26.2.0-T28-toasted-1.4.348)",
+     "juego": "1.4",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 10,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": "Working well, thank you ❤️"
+    }
+   ]
+  },
+  "01004C80299B6000": {
+   "sha": "2ee20cbcb0694ac7cce43d132295fadba5353884",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "Samsung Galaxy Tab S9",
+     "gpu": "Adreno 740",
+     "driver": "Turnip 27.0.0-T31v2",
+     "juego": "1.0.0",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 10,
+     "fecha": "2026-12-28",
+     "log": "https://gist.github.com/dusphorosia/1227d27dfd006766a3f69dff98e18dea",
+     "nota": "10.7 minutes (38,400 frames) covering save loading, exploration, and combat at steady 60 fps (~1,048 MiB peak footprint, 28+ save commits, 170,000 audio callbacks with 0 underruns). One DrawTexture (op 51) skip logged at Bitmap.snap with no visual defect seen."
+    },
+    {
+     "r": "playable",
+     "disp": "Samsung Galaxy Tab S9",
+     "gpu": "Adreno 740",
+     "driver": "Qualcomm 512.676.1",
+     "juego": "1.0.0",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 10,
+     "fecha": "2026-12-28",
+     "log": "https://gist.github.com/dusphorosia/341ac86ab821ec797cda5d3afdddad83",
+     "nota": "10.2 minutes (36,900 frames) covering save loading, exploration, and combat at steady 60 fps (~1,221 MiB peak footprint, 164,000 audio callbacks with 0 underruns). One DrawTexture (op 51) skip logged at Bitmap.snap with no visual defect seen."
+    }
+   ]
+  },
+  "01003DA010E8A000": {
+   "sha": "4a2994ba11619a0f91386d3a367903d6b6f43d43",
+   "lista": [
+    {
+     "r": "ingame",
+     "disp": "Google Pixel 8",
+     "gpu": "Mali-G715",
+     "driver": "PanVK 27.0.0-devel r11 (f434375)",
+     "juego": "1.0.3",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-27",
+     "log": "",
+     "nota": "Save a Mii in Peanuts before starting, then use Select. Create from scratch crashed with an empty database. With a saved Mii, reached Greenhorne, moved around and spoke to Largo at about 30 FPS. Reloaded the Easin Hills save after restarting. No battle testing."
+    }
+   ]
+  },
+  "010040601FFDE000": {
+   "sha": "a70cf620e923a9d4164cdef7dbd4d16b62d51d9a",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "Google Pixel 8",
+     "gpu": "Mali-G715",
+     "driver": "PanVK 27.0.0-devel r11 (f434375)",
+     "juego": "1.4.643285f",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-27",
+     "log": "",
+     "nota": "Android 17. Built from the base and v327680. Created a Sim, entered Town Hall, moved using the virtual left stick and spoke with Mayor Rosalyn. The log recorded unbound texture warnings for casFaceShiny. No visible failure or crash on this route. Later gameplay and save reload are untested."
+    }
+   ]
+  },
+  "0100CB000A142000": {
+   "sha": "cdb62996b6d0e0219d72946482f90d02e7dfdc20",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip Adreno Driver T30 (@Mr_Purple_666) (26.3.0-T30-1.4.359)",
+     "juego": "1.1.0",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 11,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": ""
+    }
+   ]
+  },
+  "0100E6701DF4E000": {
+   "sha": "1fd0dc4a07219ca2cd1aadb62c46cd80f0dd34c4",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip 27.0.0-R2",
+     "juego": "1.20.0",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 25,
+     "fecha": "2026-12-26",
+     "log": "https://github.com/user-attachments/files/36908117/log-31min-AYN-Thor-Turnip-27.0.0-R2.zip",
+     "nota": "31 minutes in one run, about 25 of them in play. 29.9 fps on average, no crash. The app's frame generation was on."
+    }
+   ]
+  },
+  "010054400D2E6000": {
+   "sha": "371ab98054fb8d81bd956ca5306b1636eafb4021",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "AYN Thor Max",
+     "gpu": "Adreno 740",
+     "driver": "Turnip_A6xx_A7xx_P1-Fix (Mesa 27.0.0-devel git-2648b2059f)",
+     "juego": "1.1.0",
+     "kit": "1.0.0",
+     "app": "0.1-bringup",
+     "min": 9,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": "Cold-cache run in Devnuts 0.1-bringup (peanuts-native-0.2.3-dev, 3086b5186177), built on-device from the unsigned 1.0.0 .pnk. Of 10.50 minutes logged, 9.33 minutes were in 3D racing windows. In-race median was 59.8 fps. Median window p50/p95 were 16.73/20.03 ms. Peak footprint was 2183 MiB and peak GPU memory was 1599 MiB. All 23 shaders loaded and all 22 graphics pipelines compiled. Audio, controls, gameplay, and saves worked on this driver."
+    }
+   ]
+  },
+  "01008F2005154000": {
+   "sha": "ed91c9b518ed7ec5fbd351adda1ec4404701cdc1",
+   "lista": [
+    {
+     "r": "ingame",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)",
+     "juego": "1.05",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 0,
+     "fecha": "2026-12-28",
+     "log": "https://github.com/user-attachments/files/36972656/01008F2005154000-20261228-213452.log",
+     "nota": "Colours are wrong when a manual save is loaded after the second start. Clearing the shaders and building again helps until the next start. Auto save does not work."
+    }
+   ]
+  },
+  "01004CC023582000": {
+   "sha": "321e88df630f154528df312b3574d3ac23270b76",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "AYN Thor Max",
+     "gpu": "Adreno 740",
+     "driver": "Turnip_A6xx_A7xx_P1-Fix (Mesa 27.0.0-devel)",
+     "juego": "1.2.0",
+     "kit": "",
+     "app": "",
+     "min": 8.5,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": "Devnuts 0.1-bringup (3086b5186177), unsigned .pnk. 8.51 min (510.4 s, 29,452 frames) active rendered runtime (excluding 415.6 s initial background pause; includes menus/loading) at 59.8 fps median."
+    }
+   ]
+  },
+  "0100C8B00C4AE000": {
+   "sha": "b316b0c63cc212033cc75f71326689f9154e7377",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip_A6xx_A7xx_P1-Fix (Mesa 27.0.0-devel git-2648b2059f)",
+     "juego": "1.0.0",
+     "kit": "1.0.0",
+     "app": "0.1-bringup",
+     "min": 0,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": "Built on-device from the kit's unsigned .pnk in Devnuts and played the base game. The cold-cache session lasted 650.3 seconds including startup and loading, with a median of 59.8 fps and a clean user exit. Active play time was not measured separately."
+    }
+   ]
+  },
+  "01001DD020796000": {
+   "sha": "105e6152fcf5cdbde6cfe352a044ecd44413859d",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "AYN Thor Max",
+     "gpu": "Adreno 740",
+     "driver": "Turnip 27.0.0-R1",
+     "juego": "1.0.0",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 9,
+     "fecha": "2026-12-29",
+     "log": "https://github.com/user-attachments/files/36977953/play-log-the-expanse.log",
+     "nota": "About 9 minutes in Episode 1 without menus and loading (estimate, cutscenes may be included), in a run of 11 min 9 s. No fault seen in picture or sound, and the save was kept, but it resumed at the start of the episode: a later checkpoint was probably not reached."
+    },
+    {
+     "r": "playable",
+     "disp": "AYN Thor Max",
+     "gpu": "Adreno 740",
+     "driver": "Turnip 27.0.0-R1",
+     "juego": "1.0.0",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 20,
+     "fecha": "2026-12-29",
+     "log": "https://github.com/user-attachments/files/36977951/play-log-the-expanse-2.log",
+     "nota": "About 20 minutes in Episode 1 without menus and loading (estimate, cutscenes may be included), in a second run of 26 min 6 s, past the tutorial. No fault seen. After closing and starting again, the game resumed from the save at the end of the tutorial."
+    }
+   ]
+  },
+  "010019C00E9CC000": {
+   "sha": "dd16b02b5b2b07864e3e362c232e0408083b5b96",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "AYN Thor",
+     "gpu": "Adreno 740",
+     "driver": "Turnip 27.0.0-T31v2",
+     "juego": "4.04d",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 18,
+     "fecha": "2026-12-25",
+     "log": "",
+     "nota": "The prologue and into the open map, saving and loading, no crash. 60 fps does not hold on the open map (40 to 49); played at the 30 cap, median 29.8 with drops to 23 to 28. The .nup came from an importer with a raised limit (README.md)."
+    }
+   ]
+  },
+  "0100E000276F6000": {
+   "sha": "8d0709bfd74848355a78c1f639f3af53aae634d5",
+   "lista": [
+    {
+     "r": "ingame",
+     "disp": "AYN Thor Max",
+     "gpu": "Adreno 740",
+     "driver": "Turnip 27.0.0-R1",
+     "juego": "1.0.0",
+     "kit": "1.0.1",
+     "app": "0.2.3",
+     "min": 15,
+     "fecha": "2026-12-28",
+     "log": "https://github.com/user-attachments/files/36941243/journal-wolf.zip",
+     "nota": "To the start of the second chapter, about 15 minutes of play in a 26 minute run. No fault in picture, sound or controls, but progress is lost with Stop the game: no save is written."
+    }
+   ]
+  },
+  "0100BD401D18A000": {
+   "sha": "839392d877237c6fc159c18353731211bf11e3b1",
+   "lista": [
+    {
+     "r": "playable",
+     "disp": "Xiaomi 23113RKC6G",
+     "gpu": "Adreno 740",
+     "driver": "Turnip Adreno Driver T31v2 (@Mr_Purple_666) (27.0.0-T31v2-1.4.368)",
+     "juego": "1.42",
+     "kit": "1.0.0",
+     "app": "0.2.3",
+     "min": 9,
+     "fecha": "2026-12-28",
+     "log": "",
+     "nota": ""
     }
    ]
   }
@@ -11674,9 +12767,22 @@
    ]
   },
   "0100BA4026E94000": {
-   "n": 4,
-   "visto": 1798436432873,
+   "n": 5,
+   "visto": 1798643873594,
    "lista": [
+    {
+     "num": 455,
+     "r": "Perfect",
+     "disp": "AYN Odin 2 Portal",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.1.0",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-29"
+    },
     {
      "num": 342,
      "r": "Playable",
@@ -13038,9 +14144,22 @@
    ]
   },
   "0100A00019DE0000": {
-   "n": 3,
-   "visto": 1798559483925,
+   "n": 4,
+   "visto": 1798643873594,
    "lista": [
+    {
+     "num": 457,
+     "r": "Perfect",
+     "disp": "AYN Odin 2 Portal",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.0.141667",
+     "kit": "",
+     "fps": 119,
+     "problema": "",
+     "fecha": "2026-12-29"
+    },
     {
      "num": 404,
      "r": "Perfect",
@@ -13699,9 +14818,22 @@
    ]
   },
   "0100152000022000": {
-   "n": 16,
-   "visto": 1798559483925,
+   "n": 17,
+   "visto": 1798643873594,
    "lista": [
+    {
+     "num": 463,
+     "r": "Perfect",
+     "disp": "Retroid Pocket 5",
+     "chip": "Snapdragon 865 / 865+",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "4.0.1",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-30"
+    },
     {
      "num": 447,
      "r": "Perfect",
@@ -13913,9 +15045,22 @@
    ]
   },
   "0100BDE00862A000": {
-   "n": 3,
-   "visto": 1798436432873,
+   "n": 4,
+   "visto": 1798643873594,
    "lista": [
+    {
+     "num": 460,
+     "r": "Playable",
+     "disp": "AYN Odin 2 Portal",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "3.1.0",
+     "kit": "",
+     "fps": 60,
+     "problema": "It runs slowly, stutters or the frame rate drops",
+     "fecha": "2026-12-29"
+    },
     {
      "num": 251,
      "r": "Perfect",
@@ -14580,9 +15725,22 @@
    ]
   },
   "01003DC0144B6000": {
-   "n": 2,
-   "visto": 1798436432873,
+   "n": 3,
+   "visto": 1798643873594,
    "lista": [
+    {
+     "num": 464,
+     "r": "Perfect",
+     "disp": "Retroid Pocket 6",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "TurnipZ · v0.5.0",
+     "app": "0.2.3",
+     "juego": "1.1.15.1027",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-30"
+    },
     {
      "num": 322,
      "r": "Playable",
@@ -14922,9 +16080,22 @@
    ]
   },
   "0100F43008C44000": {
-   "n": 6,
-   "visto": 1798436432873,
+   "n": 7,
+   "visto": 1798643873594,
    "lista": [
+    {
+     "num": 452,
+     "r": "Perfect",
+     "disp": "Ayn Thor Base",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "2.0.2",
+     "kit": "",
+     "fps": 30,
+     "problema": "",
+     "fecha": "2026-12-29"
+    },
     {
      "num": 373,
      "r": "Perfect",
@@ -15544,9 +16715,22 @@
    ]
   },
   "010015100B514000": {
-   "n": 11,
-   "visto": 1798559483925,
+   "n": 12,
+   "visto": 1798643873594,
    "lista": [
+    {
+     "num": 465,
+     "r": "Perfect",
+     "disp": "Motorola Moto G84 5G",
+     "chip": "Other Snapdragon",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.2.1",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-30"
+    },
     {
      "num": 445,
      "r": "Perfect",
@@ -16448,9 +17632,22 @@
    ]
   },
   "0100F2C0115B6000": {
-   "n": 11,
-   "visto": 1798559483925,
+   "n": 12,
+   "visto": 1798643873594,
    "lista": [
+    {
+     "num": 462,
+     "r": "Perfect",
+     "disp": "Motorola moto g stylus 2025",
+     "chip": "Other Snapdragon",
+     "driver": "Other driver",
+     "app": "0.2.3",
+     "juego": "1.4.3",
+     "kit": "",
+     "fps": 25,
+     "problema": "",
+     "fecha": "2026-12-30"
+    },
     {
      "num": 438,
      "r": "Perfect",
@@ -16899,6 +18096,82 @@
      "fps": 60,
      "problema": "",
      "fecha": "2026-12-28"
+    }
+   ]
+  },
+  "010060A00B53C000": {
+   "n": 1,
+   "visto": 1798643873594,
+   "lista": [
+    {
+     "num": 456,
+     "r": "Perfect",
+     "disp": "AYN Odin 2 Portal",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.1.3167",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-29"
+    }
+   ]
+  },
+  "01006AE02236C000": {
+   "n": 1,
+   "visto": 1798643873594,
+   "lista": [
+    {
+     "num": 453,
+     "r": "Perfect",
+     "disp": "Retroid Pocket Duo",
+     "chip": "Other Snapdragon",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.0.0",
+     "kit": "",
+     "fps": 25,
+     "problema": "",
+     "fecha": "2026-12-29"
+    }
+   ]
+  },
+  "010082400BCC6000": {
+   "n": 1,
+   "visto": 1798643873594,
+   "lista": [
+    {
+     "num": 459,
+     "r": "Perfect",
+     "disp": "AYN Odin 2 Portal",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "v458752",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-29"
+    }
+   ]
+  },
+  "0100DA801624E000": {
+   "n": 1,
+   "visto": 1798643873594,
+   "lista": [
+    {
+     "num": 458,
+     "r": "Playable",
+     "disp": "AYN Odin 2 Portal",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.0.3",
+     "kit": "",
+     "fps": 60,
+     "problema": "The game closes or crashes",
+     "fecha": "2026-12-29"
     }
    ]
   }

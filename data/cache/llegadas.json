@@ -20,7 +20,8 @@
   "kits-2026.12.20.2",
   "kits-2026.12.24",
   "v0.2.3-1",
-  "kits-2026.12.27"
+  "kits-2026.12.27",
+  "kits-2026.12.30"
  ],
  "juegos": {
   "01006BB00C6F0000": {
@@ -2592,6 +2593,81 @@
    "f": "2026-12-27T16:49:41Z",
    "n": "kit update 2026.12.27",
    "u": "https://github.com/davdxpx/peanuts-kits/releases/tag/kits-2026.12.27"
+  },
+  "010019C00E9CC000": {
+   "f": "2026-12-30T00:07:03Z",
+   "n": "kit update 2026.12.30",
+   "u": "https://github.com/davdxpx/peanuts-kits/releases/tag/kits-2026.12.30"
+  },
+  "01001DD020796000": {
+   "f": "2026-12-30T00:07:03Z",
+   "n": "kit update 2026.12.30",
+   "u": "https://github.com/davdxpx/peanuts-kits/releases/tag/kits-2026.12.30"
+  },
+  "01006B7014156000": {
+   "f": "2026-12-30T00:07:03Z",
+   "n": "kit update 2026.12.30",
+   "u": "https://github.com/davdxpx/peanuts-kits/releases/tag/kits-2026.12.30"
+  },
+  "01002E2014158000": {
+   "f": "2026-12-30T00:07:03Z",
+   "n": "kit update 2026.12.30",
+   "u": "https://github.com/davdxpx/peanuts-kits/releases/tag/kits-2026.12.30"
+  },
+  "01004B301415A000": {
+   "f": "2026-12-30T00:07:03Z",
+   "n": "kit update 2026.12.30",
+   "u": "https://github.com/davdxpx/peanuts-kits/releases/tag/kits-2026.12.30"
+  },
+  "01004C80299B6000": {
+   "f": "2026-12-30T00:07:03Z",
+   "n": "kit update 2026.12.30",
+   "u": "https://github.com/davdxpx/peanuts-kits/releases/tag/kits-2026.12.30"
+  },
+  "0100C8B00C4AE000": {
+   "f": "2026-12-30T00:07:03Z",
+   "n": "kit update 2026.12.30",
+   "u": "https://github.com/davdxpx/peanuts-kits/releases/tag/kits-2026.12.30"
+  },
+  "01004CC023582000": {
+   "f": "2026-12-30T00:07:03Z",
+   "n": "kit update 2026.12.30",
+   "u": "https://github.com/davdxpx/peanuts-kits/releases/tag/kits-2026.12.30"
+  },
+  "010054400D2E6000": {
+   "f": "2026-12-30T00:07:03Z",
+   "n": "kit update 2026.12.30",
+   "u": "https://github.com/davdxpx/peanuts-kits/releases/tag/kits-2026.12.30"
+  },
+  "01007CD01FAE0000": {
+   "f": "2026-12-30T00:07:03Z",
+   "n": "kit update 2026.12.30",
+   "u": "https://github.com/davdxpx/peanuts-kits/releases/tag/kits-2026.12.30"
+  },
+  "0100FA401961E000": {
+   "f": "2026-12-30T00:07:03Z",
+   "n": "kit update 2026.12.30",
+   "u": "https://github.com/davdxpx/peanuts-kits/releases/tag/kits-2026.12.30"
+  },
+  "0100E6701DF4E000": {
+   "f": "2026-12-30T00:07:03Z",
+   "n": "kit update 2026.12.30",
+   "u": "https://github.com/davdxpx/peanuts-kits/releases/tag/kits-2026.12.30"
+  },
+  "0100E000276F6000": {
+   "f": "2026-12-30T00:07:03Z",
+   "n": "kit update 2026.12.30",
+   "u": "https://github.com/davdxpx/peanuts-kits/releases/tag/kits-2026.12.30"
+  },
+  "010040601FFDE000": {
+   "f": "2026-12-30T00:07:03Z",
+   "n": "kit update 2026.12.30",
+   "u": "https://github.com/davdxpx/peanuts-kits/releases/tag/kits-2026.12.30"
+  },
+  "01003DA010E8A000": {
+   "f": "2026-12-30T00:07:03Z",
+   "n": "kit update 2026.12.30",
+   "u": "https://github.com/davdxpx/peanuts-kits/releases/tag/kits-2026.12.30"
   }
  }
 }
