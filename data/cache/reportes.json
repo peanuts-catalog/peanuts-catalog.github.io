@@ -13487,9 +13487,22 @@
    ]
   },
   "010035F022078000": {
-   "n": 3,
-   "visto": 1798436432873,
+   "n": 4,
+   "visto": 1798730775798,
    "lista": [
+    {
+     "num": 476,
+     "r": "Perfect",
+     "disp": "Galaxy S25 ultra",
+     "chip": "Snapdragon 8 Elite",
+     "driver": "GameHub Adreno 8xx · 842.8",
+     "app": "0.2.3",
+     "juego": "2.0.76",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-30"
+    },
     {
      "num": 243,
      "r": "Perfect",
@@ -13615,9 +13628,22 @@
    ]
   },
   "0100C49025D3E000": {
-   "n": 7,
-   "visto": 1798436432873,
+   "n": 8,
+   "visto": 1798730775798,
    "lista": [
+    {
+     "num": 466,
+     "r": "Perfect",
+     "disp": "Samsung Galaxy S25",
+     "chip": "Snapdragon 8 Elite",
+     "driver": "StevenMXZ Turnip and Qualcomm · Turnip Gen8 V41 / Turnip v27.0.0-R4",
+     "app": "0.2.3",
+     "juego": "1.8f.2caf",
+     "kit": "",
+     "fps": 40,
+     "problema": "",
+     "fecha": "2026-12-30"
+    },
     {
      "num": 394,
      "r": "Perfect",
@@ -14234,9 +14260,22 @@
    ]
   },
   "0100633007D48000": {
-   "n": 1,
-   "visto": 1798436432873,
+   "n": 2,
+   "visto": 1798730775798,
    "lista": [
+    {
+     "num": 470,
+     "r": "Perfect",
+     "disp": "AYN Thor",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.5.12620",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-30"
+    },
     {
      "num": 299,
      "r": "Perfect",
@@ -14253,9 +14292,35 @@
    ]
   },
   "010013C00E930000": {
-   "n": 7,
-   "visto": 1798559483925,
+   "n": 9,
+   "visto": 1798730775798,
    "lista": [
+    {
+     "num": 485,
+     "r": "Perfect",
+     "disp": "Retroid Pocket Duo",
+     "chip": "Other Snapdragon",
+     "driver": "Other driver",
+     "app": "0.2.3",
+     "juego": "?",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-31"
+    },
+    {
+     "num": 471,
+     "r": "Perfect",
+     "disp": "AYN Thor",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.1.33182",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-30"
+    },
     {
      "num": 407,
      "r": "Perfect",
@@ -15180,9 +15245,22 @@
    ]
   },
   "010093801237C000": {
-   "n": 4,
-   "visto": 1798436432873,
+   "n": 5,
+   "visto": 1798730775798,
    "lista": [
+    {
+     "num": 484,
+     "r": "Perfect",
+     "disp": "Retroid Pocket Duo",
+     "chip": "Other Snapdragon",
+     "driver": "Other driver",
+     "app": "0.2.3",
+     "juego": "2.1.0",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-31"
+    },
     {
      "num": 369,
      "r": "Perfect",
@@ -15238,9 +15316,22 @@
    ]
   },
   "0100DCD01F306000": {
-   "n": 2,
-   "visto": 1798436432873,
+   "n": 3,
+   "visto": 1798730775798,
    "lista": [
+    {
+     "num": 480,
+     "r": "Perfect",
+     "disp": "Retroid Pocket Duo",
+     "chip": "Other Snapdragon",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.0.0",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-31"
+    },
     {
      "num": 239,
      "r": "Perfect",
@@ -15385,9 +15476,22 @@
    ]
   },
   "01006C7021024000": {
-   "n": 1,
-   "visto": 1798436432873,
+   "n": 2,
+   "visto": 1798730775798,
    "lista": [
+    {
+     "num": 473,
+     "r": "Perfect",
+     "disp": "9137W",
+     "chip": "Other Snapdragon",
+     "driver": "Other driver",
+     "app": "0.2.3",
+     "juego": "1.0.4",
+     "kit": "",
+     "fps": 0,
+     "problema": "",
+     "fecha": "2026-12-30"
+    },
     {
      "num": 144,
      "r": "Perfect",
@@ -15436,9 +15540,22 @@
    ]
   },
   "0100B8E016F76000": {
-   "n": 7,
-   "visto": 1798559483925,
+   "n": 8,
+   "visto": 1798730775798,
    "lista": [
+    {
+     "num": 468,
+     "r": "Perfect",
+     "disp": "AYN Thor",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.0.3",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-30"
+    },
     {
      "num": 439,
      "r": "Perfect",
@@ -15770,9 +15887,35 @@
    ]
   },
   "0100ECD018EBE000": {
-   "n": 2,
-   "visto": 1798436432873,
+   "n": 4,
+   "visto": 1798730775798,
    "lista": [
+    {
+     "num": 488,
+     "r": "Playable",
+     "disp": "Retroid Pocket Duo",
+     "chip": "Other Snapdragon",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.0.1",
+     "kit": "",
+     "fps": 28.8,
+     "problema": "The game closes or crashes",
+     "fecha": "2026-12-31"
+    },
+    {
+     "num": 487,
+     "r": "Perfect",
+     "disp": "Retroid Pocket Duo",
+     "chip": "Other Snapdragon",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.0.1",
+     "kit": "",
+     "fps": 30,
+     "problema": "The game closes or crashes",
+     "fecha": "2026-12-31"
+    },
     {
      "num": 182,
      "r": "Perfect",
@@ -15834,9 +15977,22 @@
    ]
   },
   "01005CA01580E000": {
-   "n": 10,
-   "visto": 1798436432873,
+   "n": 11,
+   "visto": 1798730775798,
    "lista": [
+    {
+     "num": 479,
+     "r": "Perfect",
+     "disp": "Retroid Pocket Duo",
+     "chip": "Other Snapdragon",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.0.2",
+     "kit": "",
+     "fps": 50,
+     "problema": "",
+     "fecha": "2026-12-31"
+    },
     {
      "num": 360,
      "r": "Won't start",
@@ -16080,9 +16236,22 @@
    ]
   },
   "0100F43008C44000": {
-   "n": 7,
-   "visto": 1798643873594,
+   "n": 8,
+   "visto": 1798730775798,
    "lista": [
+    {
+     "num": 478,
+     "r": "Perfect",
+     "disp": "Galaxy S25 ultra",
+     "chip": "Snapdragon 8 Elite",
+     "driver": "GameHub Adreno 8xx · 842.8",
+     "app": "0.2.3",
+     "juego": "2.0.2",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-30"
+    },
     {
      "num": 452,
      "r": "Perfect",
@@ -16715,9 +16884,35 @@
    ]
   },
   "010015100B514000": {
-   "n": 12,
-   "visto": 1798643873594,
+   "n": 14,
+   "visto": 1798730775798,
    "lista": [
+    {
+     "num": 481,
+     "r": "Perfect",
+     "disp": "RMX3834",
+     "chip": "Other Snapdragon",
+     "driver": "Other driver",
+     "app": "0.2.3",
+     "juego": "?",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-31"
+    },
+    {
+     "num": 472,
+     "r": "Perfect",
+     "disp": "Ayn Odin 3 Portal",
+     "chip": "Snapdragon 8 Elite",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "?",
+     "kit": "",
+     "fps": 120,
+     "problema": "",
+     "fecha": "2026-12-30"
+    },
     {
      "num": 465,
      "r": "Perfect",
@@ -16922,9 +17117,22 @@
    ]
   },
   "0100000000010000": {
-   "n": 15,
-   "visto": 1798559483925,
+   "n": 16,
+   "visto": 1798730775798,
    "lista": [
+    {
+     "num": 477,
+     "r": "Perfect",
+     "disp": "Galaxy S25 ultra",
+     "chip": "Snapdragon 8 Elite",
+     "driver": "GameHub Adreno 8xx · 842.8",
+     "app": "0.2.3",
+     "juego": "1.4.1",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-30"
+    },
     {
      "num": 431,
      "r": "Perfect",
@@ -18081,9 +18289,22 @@
    ]
   },
   "01006000040C2000": {
-   "n": 1,
-   "visto": 1798559483925,
+   "n": 2,
+   "visto": 1798730775798,
    "lista": [
+    {
+     "num": 467,
+     "r": "Playable",
+     "disp": "AYN Odin 2 Portal",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.0.1",
+     "kit": "",
+     "fps": 60,
+     "problema": "It runs slowly, stutters or the frame rate drops",
+     "fecha": "2026-12-30"
+    },
     {
      "num": 422,
      "r": "Perfect",
@@ -18172,6 +18393,82 @@
      "fps": 60,
      "problema": "The game closes or crashes",
      "fecha": "2026-12-29"
+    }
+   ]
+  },
+  "01002B00111A2000": {
+   "n": 1,
+   "visto": 1798730775798,
+   "lista": [
+    {
+     "num": 475,
+     "r": "Perfect",
+     "disp": "AYN Thor",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.4.1",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-30"
+    }
+   ]
+  },
+  "0100B0C0086B0000": {
+   "n": 1,
+   "visto": 1798730775798,
+   "lista": [
+    {
+     "num": 486,
+     "r": "Playable",
+     "disp": "AYN Odin 2 Portal",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.0.1",
+     "kit": "",
+     "fps": 60,
+     "problema": "The device gets hot, or the app says it is too hot",
+     "fecha": "2026-12-31"
+    }
+   ]
+  },
+  "010062B01525C000": {
+   "n": 1,
+   "visto": 1798730775798,
+   "lista": [
+    {
+     "num": 469,
+     "r": "Perfect",
+     "disp": "AYN Thor",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.0.2",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-30"
+    }
+   ]
+  },
+  "0100A3501946E000": {
+   "n": 1,
+   "visto": 1798730775798,
+   "lista": [
+    {
+     "num": 474,
+     "r": "Perfect",
+     "disp": "AYN Thor",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.1.1",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2026-12-30"
     }
    ]
   }
