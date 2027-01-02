@@ -12241,9 +12241,22 @@
    ]
   },
   "010086A022444000": {
-   "n": 2,
-   "visto": 1798818809464,
+   "n": 3,
+   "visto": 1798900725319,
    "lista": [
+    {
+     "num": 538,
+     "r": "Perfect",
+     "disp": "Retroid Pocket Nova",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.308",
+     "kit": "",
+     "fps": 0,
+     "problema": "",
+     "fecha": "2027-01-02"
+    },
     {
      "num": 522,
      "r": "Won't start",
@@ -12331,9 +12344,22 @@
    ]
   },
   "0100E870163CA000": {
-   "n": 3,
-   "visto": 1798436432873,
+   "n": 4,
+   "visto": 1798900725319,
    "lista": [
+    {
+     "num": 527,
+     "r": "Playable",
+     "disp": "AYN Odin 2 Portal",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.0.0",
+     "kit": "",
+     "fps": 54,
+     "problema": "It runs slowly, stutters or the frame rate drops",
+     "fecha": "2027-01-01"
+    },
     {
      "num": 290,
      "r": "Perfect",
@@ -12531,9 +12557,22 @@
    ]
   },
   "0100ACD0163D0000": {
-   "n": 2,
-   "visto": 1798436432873,
+   "n": 3,
+   "visto": 1798900725319,
    "lista": [
+    {
+     "num": 526,
+     "r": "Won't start",
+     "disp": "Xperia 1 IV",
+     "chip": "Snapdragon 8 Gen 1",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.0.5",
+     "kit": "",
+     "fps": 0,
+     "problema": "The game closes or crashes",
+     "fecha": "2027-01-01"
+    },
     {
      "num": 291,
      "r": "Perfect",
@@ -12608,9 +12647,22 @@
    ]
   },
   "01008C2019598000": {
-   "n": 1,
-   "visto": 1798436432873,
+   "n": 2,
+   "visto": 1798900725319,
    "lista": [
+    {
+     "num": 535,
+     "r": "Perfect",
+     "disp": "AYN Odin 2 Portal",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.0.13",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2027-01-01"
+    },
     {
      "num": 53,
      "r": "Perfect",
@@ -12678,9 +12730,22 @@
    ]
   },
   "0100DBF01000A000": {
-   "n": 6,
-   "visto": 1798818809464,
+   "n": 7,
+   "visto": 1798900725319,
    "lista": [
+    {
+     "num": 530,
+     "r": "Perfect",
+     "disp": "AYN Odin 2 Portal",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.0.0",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2027-01-01"
+    },
     {
      "num": 508,
      "r": "Perfect",
@@ -12819,9 +12884,22 @@
    ]
   },
   "0100BA4026E94000": {
-   "n": 5,
-   "visto": 1798643873594,
+   "n": 6,
+   "visto": 1798900725319,
    "lista": [
+    {
+     "num": 540,
+     "r": "Perfect",
+     "disp": "Xiaomi Pad 7",
+     "chip": "Snapdragon 7+ Gen 3",
+     "driver": "Other driver",
+     "app": "0.2.3",
+     "juego": "1.1.0",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2027-01-02"
+    },
     {
      "num": 455,
      "r": "Perfect",
@@ -13565,9 +13643,22 @@
    ]
   },
   "010035F022078000": {
-   "n": 4,
-   "visto": 1798730775798,
+   "n": 5,
+   "visto": 1798900725319,
    "lista": [
+    {
+     "num": 525,
+     "r": "Perfect",
+     "disp": "Iqoo 9 neo pro",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T30-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "2.0.76",
+     "kit": "",
+     "fps": 60,
+     "problema": "Flicker, glow, particles or effects look wrong",
+     "fecha": "2027-01-01"
+    },
     {
      "num": 476,
      "r": "Perfect",
@@ -13706,9 +13797,35 @@
    ]
   },
   "0100C49025D3E000": {
-   "n": 8,
-   "visto": 1798730775798,
+   "n": 10,
+   "visto": 1798900725319,
    "lista": [
+    {
+     "num": 542,
+     "r": "Won't start",
+     "disp": "Vivo v40 lite",
+     "chip": "Other Snapdragon",
+     "driver": "TurnipZ",
+     "app": "0.2.3",
+     "juego": "1.8f.2caf",
+     "kit": "",
+     "fps": 0,
+     "problema": "",
+     "fecha": "2027-01-02"
+    },
+    {
+     "num": 537,
+     "r": "Perfect",
+     "disp": "iphone 18 pro max",
+     "chip": "Other Snapdragon",
+     "driver": "Other driver",
+     "app": "0.2.3",
+     "juego": "1.8f.2caf",
+     "kit": "",
+     "fps": 60,
+     "problema": "The game closes or crashes",
+     "fecha": "2027-01-01"
+    },
     {
      "num": 466,
      "r": "Perfect",
@@ -14138,9 +14255,22 @@
    ]
   },
   "0100535012974000": {
-   "n": 9,
-   "visto": 1798559483925,
+   "n": 10,
+   "visto": 1798900725319,
    "lista": [
+    {
+     "num": 532,
+     "r": "Perfect",
+     "disp": "Poco F7",
+     "chip": "Other Snapdragon",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.0.38233",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2027-01-01"
+    },
     {
      "num": 448,
      "r": "Won't start",
@@ -14659,9 +14789,22 @@
    ]
   },
   "01004D300C5AE000": {
-   "n": 8,
-   "visto": 1798559483925,
+   "n": 9,
+   "visto": 1798900725319,
    "lista": [
+    {
+     "num": 536,
+     "r": "Perfect",
+     "disp": "AYN Thor",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Other driver",
+     "app": "0.3.0",
+     "juego": "1.1.0",
+     "kit": "",
+     "fps": 0,
+     "problema": "The companion on the second screen",
+     "fecha": "2027-01-01"
+    },
     {
      "num": 427,
      "r": "Perfect",
@@ -14897,9 +15040,35 @@
    ]
   },
   "0100DCA0064A6000": {
-   "n": 3,
-   "visto": 1798436432873,
+   "n": 5,
+   "visto": 1798900725319,
    "lista": [
+    {
+     "num": 541,
+     "r": "Perfect",
+     "disp": "S20FE",
+     "chip": "Snapdragon 865 / 865+",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T30-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.4.0",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2027-01-02"
+    },
+    {
+     "num": 524,
+     "r": "Playable",
+     "disp": "AYN Odin 2 Portal",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.4.0",
+     "kit": "",
+     "fps": 60,
+     "problema": "It runs slowly, stutters or the frame rate drops",
+     "fecha": "2027-01-01"
+    },
     {
      "num": 279,
      "r": "Perfect",
@@ -17862,9 +18031,22 @@
    ]
   },
   "01008CF01BAAC000": {
-   "n": 1,
-   "visto": 1798436432873,
+   "n": 2,
+   "visto": 1798900725319,
    "lista": [
+    {
+     "num": 531,
+     "r": "Perfect",
+     "disp": "AYN Thor",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "StevenMXZ Turnip and Qualcomm · Turnip v27.0.0-R4-patched",
+     "app": "0.2.3",
+     "juego": "1.1.0",
+     "kit": "",
+     "fps": 0,
+     "problema": "",
+     "fecha": "2027-01-01"
+    },
     {
      "num": 33,
      "r": "Perfect",
@@ -18927,6 +19109,101 @@
      "fps": 60,
      "problema": "",
      "fecha": "2026-12-31"
+    }
+   ]
+  },
+  "01002EF01A316000": {
+   "n": 1,
+   "visto": 1798900725319,
+   "lista": [
+    {
+     "num": 534,
+     "r": "Perfect",
+     "disp": "AYN Odin 2 Portal",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.1.14.5a",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2027-01-01"
+    }
+   ]
+  },
+  "0100F4300BF2C000": {
+   "n": 1,
+   "visto": 1798900725319,
+   "lista": [
+    {
+     "num": 533,
+     "r": "Perfect",
+     "disp": "AYN Thor Lite",
+     "chip": "Snapdragon 865 / 865+",
+     "driver": "TurnipZ · v0.5.0",
+     "app": "0.2.3",
+     "juego": "?",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2027-01-01"
+    }
+   ]
+  },
+  "010008C00B2F2000": {
+   "n": 1,
+   "visto": 1798900725319,
+   "lista": [
+    {
+     "num": 528,
+     "r": "Perfect",
+     "disp": "AYN Odin 2 Portal",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "1.0.2",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2027-01-01"
+    }
+   ]
+  },
+  "0100599012F08000": {
+   "n": 1,
+   "visto": 1798900725319,
+   "lista": [
+    {
+     "num": 529,
+     "r": "Perfect",
+     "disp": "AYN Odin 2 Portal",
+     "chip": "Snapdragon 8 Gen 2",
+     "driver": "Mr. Purple Turnip · turnip_mrpurple_T31v2-toasted.adpkg",
+     "app": "0.2.3",
+     "juego": "4.0.2",
+     "kit": "",
+     "fps": 60,
+     "problema": "",
+     "fecha": "2027-01-01"
+    }
+   ]
+  },
+  "0100CC80140F8000": {
+   "n": 1,
+   "visto": 1798900725319,
+   "lista": [
+    {
+     "num": 539,
+     "r": "Perfect",
+     "disp": "Poco f6",
+     "chip": "Snapdragon 8s Gen 3",
+     "driver": "TurnipZ · v0.5.0",
+     "app": "0.2.3",
+     "juego": "1.1.1",
+     "kit": "",
+     "fps": 0,
+     "problema": "",
+     "fecha": "2027-01-02"
     }
    ]
   }
